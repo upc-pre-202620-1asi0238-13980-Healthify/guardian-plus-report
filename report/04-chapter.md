@@ -2926,3 +2926,104 @@ En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo,
 Usar colores con mayor contraste entre sí (ej. verde oscuro, celeste y naranja) o agregar un patrón/textura distinto a cada barra además del color, siguiendo WCAG 1.4.1 (no depender únicamente del color para transmitir información).
 
 **Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando se implementen las fases de sueño (US17, Sprint 4).
+
+<div style="page-break-before: always; break-before: page;"></div>
+
+# Conclusiones
+
+En esta sección se presentan las conclusiones y recomendaciones del trabajo, junto con los videos About-the-Product y About-the-Team.
+
+## Conclusiones y recomendaciones
+
+A partir del trabajo realizado, el equipo logró confirmar la vigencia del Problem Statement planteado para Guardian+: tanto los familiares como los cuidadores de personas con necesidades especiales enfrentan dificultades reales para supervisar el bienestar de quienes están a su cargo cuando no pueden estar físicamente presentes, careciendo actualmente de herramientas tecnológicas especializadas que les brinden información oportuna ante emergencias o problemas de salud. Este hallazgo se sustenta directamente en el análisis de entrevistas realizado a ambos segmentos, donde el 100% de los participantes manifestó preocupación por la seguridad de su familiar o paciente durante periodos de ausencia, así como interés en recibir alertas y monitorear indicadores de salud a distancia.
+
+En cuanto a los Assumptions definidos durante el proceso de Lean UX, los User Assumptions y User Outcome Assumptions relacionados con la necesidad de tranquilidad, reducción de la carga de supervisión y acceso a información en tiempo real se vieron reforzados por los resultados del Needfinding, evidenciando que ambos segmentos comparten una motivación común centrada en la seguridad, aunque con matices distintos: los familiares priorizan la tranquilidad de saber a distancia que su familiar se encuentra bien y de ser avisados a tiempo ante una emergencia, mientras que los cuidadores priorizan centralizar el seguimiento de signos vitales, medicación y alertas para reducir la carga que genera la supervisión constante. En cambio, las hipótesis H1 a H4 todavía no se han comprobado: las entrevistas recogen percepciones y sus métricas se medirán en la prueba piloto descrita en la sección 1.2.2.3.
+
+El diseño estratégico con Domain-Driven Design permitió organizar la solución en siete Bounded Contexts, con Emergency & Alerting y Health Monitoring como Core Domain, y definir sus relaciones mediante eventos de integración que mantienen a cada contexto independiente. Este modelo guió tanto el diseño de la aplicación móvil, cuya navegación se organiza en las secciones Inicio, Salud, Alertas, Rutinas y Ubicación, como la estructura de los Web Services, que replican en su código los mismos contextos y capas.
+
+Al cierre del Sprint 1, Guardian+ contaba con el Landing Page desplegado en Cloudflare Pages, con las User Stories US30 a US33 completadas, y con una primera versión de la aplicación móvil. Al cierre del Sprint 2, la aplicación en Kotlin opera con cuentas reales gracias al Bounded Context IAM, que cubre el registro, la verificación del correo y el inicio de sesión con código OTP o con Google; muestra en vivo los cinco signos vitales de la pulsera (US01 a US05), integra al historial las lecturas tomadas sin conexión (US21) y envía las alertas críticas como notificaciones push a todo el Care Circle (US25). Del Sprint 2 se completaron 7 de las 9 User Stories comprometidas, con 26 de 31 Story Points, y US10 y US20 pasan al Sprint 3. Los Web Services, desplegados en Microsoft Azure mediante GitHub Actions, pasaron de 63 a 97 rutas y cuentan con 460 pruebas automatizadas. Además, el equipo inició una segunda implementación de la aplicación en Flutter, que cubre 18 de las 47 pantallas de la versión en Kotlin (38 %), con las secciones Salud y Rutinas, la configuración de alertas y los contactos de emergencia sobre los mismos Web Services.
+
+Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil del Sprint 2 reforzó ese resultado: la entrevistada describió la interfaz como intuitiva y atractiva, propuso distinguir los valores alterados por color y con una alerta, que es como la aplicación ya los presenta, y destacó el registro de la medicación y de las citas, así como la ubicación para acompañar a su familiar cuando se queda solo en casa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación persiste en Kotlin y el gráfico de fases de sueño todavía no se implementa.
+
+A partir de estos resultados, el equipo plantea las siguientes recomendaciones para los próximos Sprints:
+
+- Completar US10 y US20, que quedaron en progreso y pendiente al cierre del Sprint 2, junto con las User Stories del Sprint 3.
+- Corregir el orden de los periodos de exportación en Kotlin y aplicar las recomendaciones de la evaluación heurística a las pantallas que todavía faltan en Flutter y al gráfico de fases de sueño.
+- Llevar la aplicación en Flutter al mismo alcance que la de Kotlin, conectando su inicio de sesión al Bounded Context IAM e implementando la sección Ubicación.
+- Ampliar las entrevistas de validación de la aplicación móvil a más usuarios de ambos segmentos, en especial cuidadores, para contrastar sus flujos con las necesidades identificadas en el Needfinding.
+- Incorporar al Landing Page elementos más dinámicos, como sugirieron los usuarios entrevistados, para captar mejor la atención del visitante.
+
+## Video About-the-Product
+
+El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.46 muestra una captura del video.
+
+<a id="figura-4-46"></a>**Figura 4.46.** Video About-the-Product de Guardian+
+
+![Video About-the-Product](../assets/images/chatper4/about-the-product/about-the-product-video.png)
+
+La Tabla 4.107 presenta el enlace al video.
+
+<a id="tabla-4-107"></a>**Tabla 4.107.** Video About-the-Product
+
+| Recurso | Enlace |
+|---|---|
+| Video About-the-Product | [Guardian+ — About the Product](https://youtu.be/zI62F7bp0og) |
+
+## Video About-the-Team
+
+El video About-the-Team resume el proceso de trabajo del equipo Healthify en los Sprints 1 y 2 de Guardian+. Con narración en off y capturas de las sesiones de trabajo del equipo, muestra la investigación con Lean UX y Needfinding, el EventStorming con el que se definieron los Bounded Contexts, las reuniones de Sprint Planning, el diseño en Figma, el desarrollo de la aplicación móvil y la sesión de QA al cierre del Sprint 1. Al final, cuatro integrantes del equipo presentan su testimonio ante cámara. El video dura 6 minutos y 39 segundos y corresponde a su primera versión.
+
+La Tabla 4.108 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
+
+<a id="tabla-4-108"></a>**Tabla 4.108.** Pauta de secuencias del video About-the-Team
+
+| Inicio | Sección |
+|---|---|
+| 00:00:00 | Presentación de Guardian+ |
+| 00:00:28 | Investigación y User Personas |
+| 00:00:39 | EventStorming y definición de los Bounded Contexts |
+| 00:01:02 | Sprint Planning del Sprint 1 |
+| 00:01:11 | Diseño de wireframes, mock-ups y prototipos en Figma |
+| 00:01:20 | Desarrollo de la aplicación móvil |
+| 00:01:30 | Sesión de QA al cierre del Sprint 1 |
+| 00:01:51 | Sprint Planning del Sprint 2 |
+| 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
+| 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
+
+La Figura 4.47 muestra un cuadro del video, durante la sesión de QA del equipo.
+
+<a id="figura-4-47"></a>**Figura 4.47.** Video About-the-Team de Guardian+
+
+![Video About-the-Team](../assets/images/chatper4/about-the-team/about-the-team-video.png)
+
+La Tabla 4.109 presenta el enlace al video publicado en Microsoft Stream.
+
+<a id="tabla-4-109"></a>**Tabla 4.109.** Video About-the-Team
+
+| Recurso | Enlace |
+|---|---|
+| Video About-the-Team (Microsoft Stream) | [Guardian+ - About the Team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQAi2cFotfazTLisDzPQ-uJcAd5WKLuhr4gcOV-PgepqZU0?e=si4X2r&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+
+<div style="page-break-before: always; break-before: page;"></div>
+
+# Bibliografía
+
+Barrera, M. (2022). Diseño de un sistema de supervisión y control de la salud en el hogar, para adultos mayores en la vereda "La Venta" del municipio de Belén-Boyacá, haciendo uso del internet de las cosas (IoT) [Tesis de licenciatura, Universidad Cooperativa de Colombia]. Repositorio Institucional. [Enlace](https://repository.ucc.edu.co/entities/publication/e41d1244-9d65-4fed-a5e1-177da2504ea8)
+
+Ceroni Gutierrez, D. (2021). Adultos mayores entre el abandono y la soledad en el caso de Lima [Tesis de licenciatura, Pontificia Universidad Católica del Perú]. Repositorio de Tesis PUCP. [Enlace](http://hdl.handle.net/20.500.12404/21233)
+
+Guerrero Tandazo, J. E., & Orellana Pardo, G. E. (2024). Apoyo familiar y su incidencia en los adultos mayores del proyecto Envejeciendo Juntos, Paltas. Revista Científica y Arbitrada de Ciencias Sociales y Trabajo Social: Tejedora, 7(15ep), 223-234. [Enlace](https://doi.org/10.56124/tj.v7i15ep.014)
+
+Instituto Nacional de Estadística e Informática. (2017). Perfil sociodemográfico de la población con discapacidad, 2017: Capítulo III. Resultados generales sobre la población con discapacidad. INEI. [Enlace](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1675/cap03.pdf)
+
+Instituto Nacional de Estadística e Informática. (2014). En el Perú 1 millón 575 mil personas presentan algún tipo de discapacidad [Nota de prensa]. INEI. [Enlace](https://m.inei.gob.pe/prensa/noticias/en-el-peru-1-millon-575-mil-personas-presentan-alg/)
+
+Instituto Nacional de Estadística e Informática. (2017). 47 de cada 100 personas con discapacidad son adultos mayores [Nota de prensa]. INEI. [Enlace](https://m.inei.gob.pe/prensa/noticias/47-de-cada-100-personas-con-discapacidad-son-adultos-mayores-10226/)
+
+Instituto Nacional de Estadística e Informática. (2025). Situación de la población adulta mayor: III trimestre 2025 (Informe Técnico N.° 04). INEI. [Enlace](https://www.inei.gob.pe/media/MenuRecursivo/boletines/situacion-de-la-poblacion-adulta-mayor-iii-trimestre-2025.pdf)
+
+Mestanza Barboza, A. del C., & Rojas Vásquez, A. Y. (2025). Factores de riesgo de accidentes en adultos mayores del caserío San Antonio de la Iraca - Chota 2024 [Tesis de licenciatura, Universidad Nacional Autónoma de Chota]. Repositorio Institucional UNACH. [Enlace](https://repositorio.unach.edu.pe/handle/20.500.14142/673)
+
+Ministerio de Salud. (2018, 13 de diciembre). Uno de cada tres adultos mayores de 65 años sufre una caída. Gob.pe. [Enlace](https://www.gob.pe/institucion/minsa/noticias/23629-uno-de-cada-tres-adultos-mayores-de-65-anos-sufre-una-caida)
+
+Silva Contreras, K., Cabrera Martínez, M., Peña López, M., Salazar Mendoza, J., Conzatti, M. E., López Posadas, J. R., & Almonte García, G. (2023). Impacto del abandono en la salud física y mental del adulto mayor. Ciencia Latina Revista Científica Multidisciplinar, 7(1), 10714-10733. [Enlace](https://doi.org/10.37811/cl_rcm.v7i1.5242)

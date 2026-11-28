@@ -232,11 +232,11 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
     - [4.3.1. Diseño de Entrevistas](04-chapter.md#431-diseño-de-entrevistas)
     - [4.3.2. Registro de Entrevistas](04-chapter.md#432-registro-de-entrevistas)
     - [4.3.3. Evaluaciones según heurísticas](04-chapter.md#433-evaluaciones-según-heurísticas)
-- [Conclusiones](../README.md#conclusiones)
-  - [Conclusiones y recomendaciones](../README.md#conclusiones-y-recomendaciones)
-  - [Video About-the-Product](../README.md#video-about-the-product)
-  - [Video About-the-Team](../README.md#video-about-the-team)
-- [Bibliografía](../README.md#bibliografía)
+- [Conclusiones](04-chapter.md#conclusiones)
+  - [Conclusiones y recomendaciones](04-chapter.md#conclusiones-y-recomendaciones)
+  - [Video About-the-Product](04-chapter.md#video-about-the-product)
+  - [Video About-the-Team](04-chapter.md#video-about-the-team)
+- [Bibliografía](04-chapter.md#bibliografía)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -448,9 +448,9 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 
 **Conclusiones**
 
-- [Tabla 4.107. Video About-the-Product](../README.md#tabla-4-107)
-- [Tabla 4.108. Pauta de secuencias del video About-the-Team](../README.md#tabla-4-108)
-- [Tabla 4.109. Video About-the-Team](../README.md#tabla-4-109)
+- [Tabla 4.107. Video About-the-Product](04-chapter.md#tabla-4-107)
+- [Tabla 4.108. Pauta de secuencias del video About-the-Team](04-chapter.md#tabla-4-108)
+- [Tabla 4.109. Video About-the-Team](04-chapter.md#tabla-4-109)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -657,8 +657,8 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 
 **Conclusiones**
 
-- [Figura 4.46. Video About-the-Product de Guardian+](../README.md#figura-4-46)
-- [Figura 4.47. Video About-the-Team de Guardian+](../README.md#figura-4-47)
+- [Figura 4.46. Video About-the-Product de Guardian+](04-chapter.md#figura-4-46)
+- [Figura 4.47. Video About-the-Team de Guardian+](04-chapter.md#figura-4-47)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
