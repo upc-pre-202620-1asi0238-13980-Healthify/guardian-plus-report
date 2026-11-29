@@ -791,14 +791,14 @@ La Tabla 4.28 presenta las decisiones consideradas en el despliegue.
 
 <a id="tabla-4-28"></a>**Tabla 4.28.** Consideraciones de despliegue
 
-| Decision | Description |
+| Decisión | Descripción |
 |---|---|
-| **Transporte de telemetría** | En la presente iteración, la pulsera es reemplazada por el IoT Simulator, que publica la telemetría y los eventos del dispositivo mediante MQTT en canales independientes (`vitals`, `alerts`, `location`, `activity` y `sleep`), de modo que cada Bounded Context se suscriba únicamente a lo que consume. El broker Mosquitto se despliega en la misma máquina virtual y el backend se suscribe mediante MQTT sobre WebSocket. Las alertas críticas se publican con QoS 1 y la telemetría de rutina con QoS 0. Un broker gestionado, como HiveMQ Cloud o EMQX, podrá reemplazar a Mosquitto cuando se integre la pulsera física, modificando únicamente la dirección configurada en el backend. |
-| **Seguridad del simulador y del broker** | El broker permite conexiones anónimas y la API del simulador no implementa autenticación, además de utilizar el servidor de desarrollo de Flask. Por ello, el acceso se restringe mediante el firewall de la red a las direcciones IP del equipo y del backend, y el simulador se utiliza únicamente como herramienta de desarrollo y validación. |
-| **Ciclo de vida de la infraestructura** | La infraestructura del simulador se encuentra definida como código y puede crearse o destruirse con un solo comando, por lo que se mantiene activa únicamente durante las pruebas y demostraciones. |
-| **Eventos de integración** | Debido a que todos los Bounded Contexts se despliegan dentro de una única REST API monolítica modular en Spring Boot, los eventos de integración entre contextos (como `SafeZoneViolationIntegrationEvent`) se publican en memoria mediante Spring Application Events a través de MobilityEventPublisherAdapter, sin requerir infraestructura adicional. |
-| **Ubicación de los servicios** | La REST API y la base de datos se despliegan en la región Chile Central de Azure, la más cercana a Lima, para reducir la latencia hacia los usuarios y entre ambos servicios. |
-| **Recursos de la máquina virtual** | La máquina virtual de los Web Services cuenta con 1 GiB de RAM, por lo que el contenedor de la API se limita a 768 MB y la JVM utiliza el recolector de basura serial y un máximo del 70 % de esa memoria. |
+| **Transporte de telemetría** | El IoT Simulator publica telemetría en MQTT sobre tópicos independientes (`vitals`, `alerts`, `location`, `activity`, `sleep`); el backend se suscribe al tópico `location` sobre Mosquitto vía MQTT sobre WebSocket con QoS 0 para telemetría de rutina y QoS 1 para alertas críticas. |
+| **Seguridad del simulador y broker** | Mosquitto admite conexiones anónimas y el simulador Flask carece de autenticación, por lo que el acceso se restringe por firewall a las IPs del equipo y del backend exclusivamente en pruebas. |
+| **Ciclo de vida del simulador** | Definido como código y levantado o destruido bajo demanda durante pruebas y demostraciones. |
+| **Eventos de integración** | Publicados en memoria mediante Spring Application Events dentro de la API Spring Boot a través de `MobilityEventOutputPort` y `MobilityEventPublisherAdapter`. |
+| **Ubicación de servicios** | API REST y base de datos PostgreSQL desplegadas en Azure Chile Central. |
+| **Recursos de la VM** | Máquina virtual de 1 GiB de RAM con contenedor limitado a 768 MB, recolector Serial GC y tope del 70 % de memoria asignada. |
 
 #### Deployment Diagram
 
