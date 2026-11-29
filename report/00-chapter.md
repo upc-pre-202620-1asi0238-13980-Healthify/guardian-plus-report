@@ -657,12 +657,17 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.39. Pantalla Nueva toma del módulo de Rutinas](04-chapter.md#figura-4-39)
 - [Figura 4.40. Pantalla Nueva cita del módulo de Rutinas](04-chapter.md#figura-4-40)
 - [Figura 4.41. Pantalla Nueva actividad del módulo de Rutinas](04-chapter.md#figura-4-41)
-- [Figura 4.42. Pantalla Contactos de emergencia](04-chapter.md#figura-4-42)
-- [Figura 4.43. Panel Buscar y filtrar del módulo de Salud](04-chapter.md#figura-4-43)
-- [Figura 4.44. Pantalla Exportar expediente](04-chapter.md#figura-4-44)
-- [Figura 4.45. Pantalla Sueño del módulo de Rutinas](04-chapter.md#figura-4-45)
-- [Figura 4.46. Video About-the-Product de Guardian+](04-chapter.md#figura-4-46)
-- [Figura 4.47. Video About-the-Team de Guardian+](04-chapter.md#figura-4-47)
+- [Figura 4.42. Formulario Nueva toma en la versión implementada](04-chapter.md#figura-4-42)
+- [Figura 4.43. Pantalla Contactos de emergencia](04-chapter.md#figura-4-43)
+- [Figura 4.44. Pantalla Contactos de emergencia en la versión implementada](04-chapter.md#figura-4-44)
+- [Figura 4.45. Panel Buscar y filtrar del módulo de Salud](04-chapter.md#figura-4-45)
+- [Figura 4.46. Panel Buscar y filtrar en la versión implementada](04-chapter.md#figura-4-46)
+- [Figura 4.47. Pantalla Exportar expediente](04-chapter.md#figura-4-47)
+- [Figura 4.48. Exportar expediente en la versión implementada](04-chapter.md#figura-4-48)
+- [Figura 4.49. Pantalla Sueño del módulo de Rutinas](04-chapter.md#figura-4-49)
+- [Figura 4.50. Pantalla Sueño en la versión implementada](04-chapter.md#figura-4-50)
+- [Figura 4.51. Video About-the-Product de Guardian+](04-chapter.md#figura-4-51)
+- [Figura 4.52. Video About-the-Team de Guardian+](04-chapter.md#figura-4-52)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
