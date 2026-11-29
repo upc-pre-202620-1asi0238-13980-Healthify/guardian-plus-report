@@ -7239,13 +7239,13 @@ Las columnas `fragile_citizen_id` y `wearable_device_id` referencian los perfile
 
 ### 2.6.7. Bounded Context: IAM
 
-El Bounded Context **IAM** pertenece al Generic Domain de Guardian+. Su responsabilidad consiste en gestionar la identidad digital de cuidadores y familiares: el registro y la verificación de credenciales mediante correo electrónico, la autenticación en dos pasos con un código OTP y la recuperación segura de la contraseña.
+El Bounded Context **IAM** pertenece al Generic Domain de Guardian+. Su responsabilidad consiste en gestionar la identidad digital de cuidadores y familiares: el registro y la verificación de credenciales mediante correo electrónico, la autenticación en dos pasos con un código OTP, el acceso con Google y la recuperación segura de la contraseña.
 
-En la versión entregada, el código OTP es obligatorio en cada inicio de sesión con correo y contraseña, mientras que el acceso con Google no lo solicita. Los elementos del diseño que permiten habilitar o deshabilitar el segundo factor por cuenta (`twoFactorEnabled`, `EnableTwoFactorCommand`, `DisableTwoFactorCommand`, `TwoFactorSettingChangedEvent` y `PUT /{userAccountId}/two-factor`) corresponden a una opción prevista para versiones posteriores y no forman parte de los Web Services actuales.
+El código OTP es obligatorio en cada inicio de sesión con correo y contraseña, mientras que el acceso con Google no lo solicita, ya que Google ya verificó el correo de la cuenta. La opción de habilitar o deshabilitar el segundo factor por cuenta se contempla para versiones posteriores y no forma parte del modelo actual.
 
-A diferencia de los demás contextos, IAM no consume eventos de integración de ningún otro Bounded Context: es el contexto más upstream del dominio y actúa como Open Host Service (OHS), publicando un Published Language (PL) basado en JSON Web Tokens (JWT) firmados que cada contexto descendente valida localmente, sin consultar la base de datos de identidad.
+A diferencia de los demás contextos, IAM no consume eventos de integración de ningún otro Bounded Context: es el contexto más upstream del dominio y actúa como Open Host Service (OHS), publicando un Published Language (PL) basado en JSON Web Tokens (JWT) firmados con RS256 que cada contexto descendente valida localmente, sin consultar la base de datos de identidad.
 
-La arquitectura táctica se diseñó sobre Java y Spring Boot con la misma estructura de paquetes de cuatro capas que el resto de Bounded Contexts: domain, interfaces, application e infrastructure. Su código se organizará en el paquete `com.healthify.guardian.platform.iam` del repositorio `guardian-plus-platform`, con la siguiente estructura:
+La arquitectura táctica se implementa sobre Java y Spring Boot con la misma estructura de paquetes de cuatro capas que el resto de Bounded Contexts: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.iam` del repositorio `guardian-plus-platform`, con la siguiente estructura:
 
 ```
 com.healthify.guardian.platform.iam/
@@ -7255,14 +7255,13 @@ com.healthify.guardian.platform.iam/
 │   │   ├── commands/
 │   │   ├── events/
 │   │   ├── queries/
-│   │   ├── services/
 │   │   └── valueobjects/
-│   └── repositories/
+│   ├── repositories/
+│   └── services/
 ├── interfaces/
 │   ├── acl/
 │   ├── events/
 │   └── rest/
-│       ├── controllers/
 │       ├── resources/
 │       └── transform/
 ├── application/
@@ -7272,6 +7271,7 @@ com.healthify.guardian.platform.iam/
 │   │   ├── commandservices/
 │   │   ├── eventhandlers/
 │   │   └── queryservices/
+│   ├── outboundservices/
 │   └── queryservices/
 └── infrastructure/
     ├── notifications/
@@ -7280,50 +7280,53 @@ com.healthify.guardian.platform.iam/
     │   └── jpa/
     │       ├── adapters/
     │       ├── assemblers/
-    │       ├── converters/
     │       ├── entities/
     │       └── repositories/
     ├── scheduling/
     └── security/
-        └── adapters/
+        ├── adapters/
+        └── configuration/
 ```
 
 #### 2.6.7.1. Domain Layer
 
-Encapsula las reglas de identidad y acceso: la unicidad del correo electrónico, la obligatoriedad de verificación de la cuenta, la vigencia y el consumo de un solo uso de los códigos de segundo factor y de los tokens de recuperación de contraseña. Del Design-Level EventStorming se desprende una decisión de modelado central: los secretos de vida corta se separan de `UserAccount` en agregados propios (`OneTimePassword` y `PasswordResetToken`), ya que poseen un ciclo de vida independiente —emisión, vigencia, consumo— que no debe acoplarse a las invariantes permanentes de la cuenta. Esta separación es la que el diseño de base de datos refleja mediante las tablas `otp_codes` y `password_reset_tokens`.
+Encapsula las reglas de identidad y acceso: la unicidad del correo electrónico, la obligatoriedad de verificación de la cuenta, la vigencia, el consumo de un solo uso y el bloqueo por intentos fallidos de los códigos de segundo factor, y la vigencia del token de recuperación de contraseña. Los códigos OTP se separan de `UserAccount` en un agregado propio (`OneTimePassword`), ya que una cuenta acumula varios códigos con su propio ciclo de emisión, vigencia y consumo. El token de recuperación, en cambio, se guarda en la propia cuenta, porque cada cuenta tiene a lo sumo un token vigente y emitir uno nuevo reemplaza al anterior.
 
-Ninguno de los secretos se conserva en claro: el dominio almacena únicamente su hash (`code_hash` y `token_hash`), de modo que una filtración de la base de datos no permite reconstruir el código enviado al usuario.
+Ninguno de los secretos se conserva en claro: el dominio almacena únicamente su hash (`code_hash` y `password_reset_token_hash`), de modo que una filtración de la base de datos no permite reconstruir el código o el token enviado al usuario.
 
 ##### Aggregates
 
 *   **UserAccount**
     *   Agregado raíz que representa la identidad digital de un cuidador o familiar registrado en Guardian+.
     *   Hereda de `AbstractDomainAggregateRoot<UserAccount>` para registrar y publicar eventos de dominio.
-    *   Gobierna de forma autónoma su ciclo de vida (`PENDING_EMAIL_VERIFICATION → ACTIVE`), rechazando la autenticación mientras el correo no haya sido verificado. El indicador `emailVerified` registra el hecho de la verificación y `status` gobierna la habilitación para autenticarse; la cuenta transiciona a `ACTIVE` únicamente cuando el correo queda verificado.
+    *   Gobierna su ciclo de vida (`PENDING_EMAIL_VERIFICATION → ACTIVE`), rechazando la autenticación mientras el correo no haya sido verificado. El indicador `emailVerified` registra el hecho de la verificación y `status` gobierna la habilitación para autenticarse.
     *   El correo electrónico es la única credencial de identificación: la autenticación no admite nombre de usuario.
     *   *Atributos:*
         *   `id: UserAccountId`
         *   `email: Email`
         *   `passwordHash: HashedPassword`
-        *   `emailVerified: Boolean`
-        *   `twoFactorEnabled: Boolean`
+        *   `emailVerified: boolean`
         *   `status: UserAccountStatus`
+        *   `passwordResetTokenHash: HashedSecret`
+        *   `passwordResetTokenExpiresAt: Instant`
+        *   `googleSubject: GoogleSubject`
         *   `createdAt: Instant`
         *   `updatedAt: Instant`
     *   *Métodos:*
-        *   `UserAccount(RegisterUserCredentialsCommand command, HashedPassword passwordHash)`
+        *   `UserAccount(RegisterUserCredentialsCommand command, HashedPassword passwordHash)`: crea la cuenta en `PENDING_EMAIL_VERIFICATION`.
+        *   `UserAccount(GoogleSubject googleSubject, Email email, HashedPassword unusablePasswordHash)`: crea una cuenta con Google, ya verificada y `ACTIVE`, con una contraseña inutilizable.
+        *   `linkGoogleAccount(GoogleSubject googleSubject, Supplier<HashedPassword> unusablePasswordHash): void`: vincula Google a una cuenta existente; si la cuenta no estaba verificada, la verifica y reemplaza su contraseña por una inutilizable. Rechaza vincular una cuenta de Google distinta a la ya vinculada.
         *   `confirmEmailVerification(): void`
-        *   `validateCredentials(String rawPassword, PasswordHasher hasher): boolean`
-        *   `changePassword(HashedPassword newPasswordHash): void`
-        *   `enableTwoFactor(): void`
-        *   `disableTwoFactor(): void`
-        *   `requiresSecondFactor(): boolean`
+        *   `logIn(String rawPassword, PasswordHasher hasher): boolean`
+        *   `authenticate(): void`
+        *   `generatePasswordResetToken(HashedSecret tokenHash, Instant expiresAt): void`
+        *   `resetPassword(HashedPassword newPasswordHash, Instant now): void`: exige un token vigente y lo consume.
+        *   `hasUsablePasswordResetToken(Instant now): boolean`
         *   `canAuthenticate(): boolean`
-        *   `isEmailVerified(): boolean`
 
 *   **OneTimePassword**
-    *   Agregado raíz que representa un código de un solo uso emitido hacia el correo del usuario, ya sea como segundo factor de un intento de login o como confirmación de la verificación de la cuenta. El propósito de la emisión se declara en `purpose`.
-    *   Su estado no se persiste como columna: se deriva de `usedAt` y `expiresAt`, de modo que un código es utilizable únicamente mientras no haya sido consumido ni haya vencido.
+    *   Agregado raíz que representa un código de un solo uso emitido hacia el correo del usuario, ya sea como segundo factor de un inicio de sesión o como confirmación de la verificación de la cuenta. El propósito de la emisión se declara en `purpose`.
+    *   Su estado no se persiste como columna: un código es utilizable mientras no haya sido consumido, no haya vencido y no acumule cinco intentos fallidos (`MAX_FAILED_ATTEMPTS = 5`).
     *   *Atributos:*
         *   `id: OtpId`
         *   `userAccountId: UserAccountId`
@@ -7331,41 +7334,28 @@ Ninguno de los secretos se conserva en claro: el dominio almacena únicamente su
         *   `purpose: OtpPurpose`
         *   `expiresAt: Instant`
         *   `usedAt: Instant`
+        *   `failedAttempts: int`
         *   `createdAt: Instant`
     *   *Métodos:*
-        *   `OneTimePassword(GenerateOtpCommand command, HashedSecret codeHash, Instant expiresAt)`
-        *   `verify(String candidateCode, SecretHasher hasher, Instant now): boolean`
+        *   `OneTimePassword(UserAccountId userAccountId, OtpPurpose purpose, HashedSecret codeHash, Instant expiresAt)`
+        *   `verify(String candidateCode, SecretHasher hasher, Instant now): boolean`: un código correcto queda consumido; uno incorrecto suma un intento fallido.
         *   `markAsUsed(Instant now): void`
         *   `isUsable(Instant now): boolean`
         *   `isExpired(Instant now): boolean`
         *   `isUsed(): boolean`
+        *   `isLocked(): boolean`
 
-*   **PasswordResetToken**
-    *   Agregado raíz que representa un token opaco de un solo uso emitido para restablecer la contraseña de una cuenta. Se modela como agregado propio porque una cuenta puede acumular varios tokens a lo largo del tiempo, cada uno con su vigencia y su consumo independiente.
-    *   *Atributos:*
-        *   `id: PasswordResetTokenId`
-        *   `userAccountId: UserAccountId`
-        *   `tokenHash: HashedSecret`
-        *   `expiresAt: Instant`
-        *   `usedAt: Instant`
-        *   `createdAt: Instant`
-    *   *Métodos:*
-        *   `PasswordResetToken(RequestPasswordResetCommand command, UserAccountId userAccountId, HashedSecret tokenHash, Instant expiresAt)`
-        *   `matches(String rawToken, SecretHasher hasher): boolean`
-        *   `markAsUsed(Instant now): void`
-        *   `isUsable(Instant now): boolean`
-        *   `isExpired(Instant now): boolean`
-
-Este contexto no requiere entidades internas: los tres agregados son de único nivel, sin objetos hijos con identidad propia.
+Este contexto no requiere entidades internas: ambos agregados son de único nivel, sin objetos hijos con identidad propia.
 
 ##### Value Objects
 
-*   **Email:** Encapsula el correo electrónico (`value: String`). Invariante: formato RFC 5322 válido. Método: `matches(String other)`.
+*   **Email:** Encapsula el correo electrónico normalizado en minúsculas (`value: String`, máximo 254 caracteres). Invariante: formato válido según un subconjunto práctico de RFC 5322. Método: `matches(String other)`.
+*   **GoogleSubject:** Identificador estable de la cuenta de Google (`value: String`, máximo 255 caracteres).
 *   **HashedPassword:** Encapsula el hash irreversible de la contraseña (`hash: String`). Nunca expone ni acepta la contraseña en texto plano fuera del `PasswordHasher`.
-*   **HashedSecret:** Encapsula el hash irreversible de un secreto de vida corta (`hash: String`), utilizado tanto para los códigos OTP (`code_hash`) como para los tokens de recuperación (`token_hash`).
+*   **HashedSecret:** Encapsula el hash irreversible de un secreto de vida corta (`hash: String`), utilizado para los códigos OTP y para el token de recuperación.
 *   **UserAccountStatus:** Enum (`PENDING_EMAIL_VERIFICATION`, `ACTIVE`). Método: `canAuthenticate()`.
 *   **OtpPurpose:** Enum (`LOGIN`, `EMAIL_VERIFICATION`) que declara para qué fue emitido un código de un solo uso.
-*   **UserAccountId / OtpId / PasswordResetTokenId:** Identificadores inmutables tipo UUID.
+*   **UserAccountId / OtpId:** Identificadores inmutables tipo UUID.
 
 ##### Domain Services (Puertos)
 
@@ -7376,13 +7366,14 @@ Este contexto no requiere entidades internas: los tres agregados son de único n
 ##### Commands & Queries (Domain Model)
 
 *   `RegisterUserCredentialsCommand(String email, String rawPassword)`
-*   `GenerateOtpCommand(UUID userAccountId, String purpose)`
+*   `SendEmailVerificationRequestCommand(UUID userAccountId)`
 *   `VerifyEmailCommand(UUID userAccountId, String code)`
 *   `LoginCommand(String email, String rawPassword)`
+*   `TriggerTwoFactorCommand(UUID userAccountId)`
+*   `ResendLoginOtpCommand(UUID userAccountId)`
 *   `VerifyOtpCommand(UUID userAccountId, String code)`
 *   `AuthenticateUserCommand(UUID userAccountId)`
-*   `EnableTwoFactorCommand(UUID userAccountId)`
-*   `DisableTwoFactorCommand(UUID userAccountId)`
+*   `SignInWithGoogleCommand(String idToken)`
 *   `RequestPasswordResetCommand(String email)`
 *   `ResetPasswordCommand(String token, String newRawPassword)`
 *   `GetUserAccountByIdQuery(UserAccountId userAccountId)`
@@ -7392,15 +7383,15 @@ Este contexto no requiere entidades internas: los tres agregados son de único n
 
 ##### Domain Events
 
-*   `UserCredentialsRegisteredEvent`: Emitido al registrar exitosamente las credenciales, con la cuenta en estado `PENDING_EMAIL_VERIFICATION`.
-*   `OtpGeneratedEvent`: Emitido tras emitir un código de un solo uso, portando su propósito y su vencimiento; el código en claro viaja únicamente hacia el adaptador de notificaciones y nunca se persiste.
-*   `OtpVerifiedEvent`: Emitido cuando el código ingresado coincide con el hash almacenado dentro de la ventana de vigencia.
-*   `EmailVerifiedEvent`: Emitido cuando el usuario confirma su correo con un código de propósito `EMAIL_VERIFICATION`; transiciona la cuenta a `ACTIVE`.
-*   `CredentialsValidatedEvent`: Emitido cuando `Login` valida correctamente el correo y la contraseña.
-*   `UserAuthenticatedEvent`: Emitido al concluir exitosamente el flujo de autenticación; dispara la emisión del JWT firmado.
-*   `TwoFactorSettingChangedEvent`: Emitido al habilitar o deshabilitar el segundo factor de una cuenta (previsto para versiones posteriores).
-*   `PasswordResetTokenIssuedEvent`: Emitido al emitir un token de recuperación de contraseña, portando su vencimiento.
-*   `PasswordResetCompletedEvent`: Emitido al completar el cambio de contraseña con un token vigente, que queda consumido.
+*   `UserCredentialsRegisteredEvent(UserAccountId userAccountId, Email email, Instant registeredAt)`: Emitido al registrar las credenciales, con la cuenta en `PENDING_EMAIL_VERIFICATION`.
+*   `UserSignedUpWithGoogleEvent(UserAccountId userAccountId, Email email, Instant signedUpAt)`: Emitido al crear una cuenta con Google.
+*   `OtpGeneratedEvent(OtpId otpId, UserAccountId userAccountId, OtpPurpose purpose, Instant expiresAt)`: Emitido tras emitir un código de un solo uso; el código en claro viaja únicamente hacia el adaptador de correo y nunca se persiste.
+*   `OtpVerifiedEvent(OtpId otpId, UserAccountId userAccountId, OtpPurpose purpose, Instant verifiedAt)`: Emitido cuando el código ingresado coincide con el hash almacenado dentro de su vigencia.
+*   `EmailVerifiedEvent(UserAccountId userAccountId, Email email, Instant verifiedAt)`: Emitido cuando la cuenta queda verificada y pasa a `ACTIVE`.
+*   `UserLoggedInEvent(UserAccountId userAccountId, Instant loggedInAt)`: Emitido cuando `Login` valida correctamente el correo y la contraseña.
+*   `UserAuthenticatedEvent(UserAccountId userAccountId, Instant authenticatedAt)`: Emitido al concluir el flujo de autenticación, antes de emitir el JWT.
+*   `PasswordResetTokenGeneratedEvent(UserAccountId userAccountId, Email email, Instant expiresAt)`: Emitido al generar un token de recuperación de contraseña.
+*   `PasswordResetCompletedEvent(UserAccountId userAccountId, Instant completedAt)`: Emitido al completar el cambio de contraseña con un token vigente, que queda consumido.
 
 ##### Repositories (Domain Interfaces)
 
@@ -7409,127 +7400,138 @@ Este contexto no requiere entidades internas: los tres agregados son de único n
     *   `findById(UserAccountId id): Optional<UserAccount>`
     *   `findByEmail(Email email): Optional<UserAccount>`
     *   `existsByEmail(Email email): boolean`
+    *   `findByPasswordResetTokenHash(HashedSecret tokenHash): Optional<UserAccount>`
+    *   `findByGoogleSubject(GoogleSubject googleSubject): Optional<UserAccount>`
 *   **OneTimePasswordRepository:**
     *   `save(OneTimePassword otp): OneTimePassword`
     *   `findById(OtpId id): Optional<OneTimePassword>`
     *   `findLatestUsableByUserAccountIdAndPurpose(UserAccountId userAccountId, OtpPurpose purpose, Instant now): Optional<OneTimePassword>`
-    *   `deleteExpiredUnusedBefore(Instant threshold): int`
-*   **PasswordResetTokenRepository:**
-    *   `save(PasswordResetToken token): PasswordResetToken`
-    *   `findById(PasswordResetTokenId id): Optional<PasswordResetToken>`
-    *   `findUsableByTokenHash(HashedSecret tokenHash, Instant now): Optional<PasswordResetToken>`
+    *   `countIssuedSince(UserAccountId userAccountId, OtpPurpose purpose, Instant since): int`
     *   `deleteExpiredUnusedBefore(Instant threshold): int`
 
 #### 2.6.7.2. Interface Layer
 
-Traduce estímulos externos hacia comandos y consultas de aplicación y expone contratos HTTP RESTful para la app móvil. Al ser el contexto más upstream del dominio, no canaliza eventos de integración entrantes.
+Traduce estímulos externos hacia comandos y consultas de aplicación y expone contratos HTTP RESTful para las aplicaciones móviles. Al ser el contexto más upstream del dominio, no canaliza eventos de integración entrantes.
 
 ##### REST Controllers
 
-*   **AuthController** (`/api/v1/auth`):
-    *   `POST /register`: Registra nuevas credenciales de usuario.
-    *   `POST /verify-email`: Confirma el correo electrónico mediante el código de propósito `EMAIL_VERIFICATION` enviado.
+*   **AuthController** (`/api/v1/auth`), público:
+    *   `POST /register`: Registra nuevas credenciales de usuario y envía el código de verificación de correo.
+    *   `POST /verify-email`: Confirma el correo electrónico con el código de propósito `EMAIL_VERIFICATION`.
     *   `POST /verify-email/resend`: Reemite el código de verificación de correo.
-    *   `POST /login`: Valida correo y contraseña y dispara el desafío OTP.
+    *   `POST /login`: Valida correo y contraseña y envía el código OTP de propósito `LOGIN`; una cuenta sin verificar recibe `403` con su identificador.
     *   `POST /otp/verify`: Verifica el código OTP de propósito `LOGIN` y, de ser correcto, emite el JWT de sesión.
-    *   `POST /password-reset/request`: Emite y envía el token de recuperación de contraseña.
-    *   `POST /password-reset/confirm`: Establece la nueva contraseña a partir de un token vigente y no consumido.
+    *   `POST /otp/resend`: Reemite el código OTP de un inicio de sesión en curso.
+    *   `POST /google`: Inicia sesión o registra la cuenta con un ID token de Google y emite el JWT de sesión, sin código OTP.
+    *   `POST /password-reset/request`: Genera y envía el token de recuperación de contraseña.
+    *   `POST /password-reset/confirm`: Establece la nueva contraseña a partir de un token vigente.
 *   **UserAccountsController** (`/api/v1/user-accounts`):
+    *   `GET /me`: Recupera la cuenta del JWT de la petición; siempre exige autenticación.
     *   `GET /{userAccountId}`: Recupera el detalle de una cuenta.
-    *   `GET /availability`: Consulta la disponibilidad de un correo electrónico (`Email Available?`).
-    *   `PUT /{userAccountId}/two-factor`: Habilita o deshabilita el segundo factor de autenticación de la cuenta (previsto para versiones posteriores).
+    *   `GET /availability?email=`: Consulta la disponibilidad de un correo electrónico (`Email Available?`); es público.
 
 ##### Resources & Assemblers
 
-*   *Resources (DTOs):* `RegisterUserCredentialsResource`, `VerifyEmailResource`, `LoginResource`, `VerifyOtpResource`, `TwoFactorSettingResource`, `RequestPasswordResetResource`, `ResetPasswordResource`, `UserAccountResource`, `AuthenticatedSessionResource`.
-*   *Assemblers (Mappers):* `RegisterUserCredentialsCommandFromResourceAssembler`, `LoginCommandFromResourceAssembler`, `VerifyOtpCommandFromResourceAssembler`, `TwoFactorCommandFromResourceAssembler`, `UserAccountResourceFromEntityAssembler`, `AuthenticatedSessionResourceFromTokenAssembler`.
+*   *Resources (DTOs):* `RegisterUserCredentialsResource`, `SendEmailVerificationRequestResource`, `VerifyEmailResource`, `LoginResource`, `OtpChallengeResource`, `VerifyOtpResource`, `ResendLoginOtpResource`, `SignInWithGoogleResource`, `RequestPasswordResetResource`, `ResetPasswordResource`, `UserAccountResource`, `AuthenticatedSessionResource`, `EmailAvailabilityResource`, además del `MessageResource` compartido para las respuestas de confirmación. Las contraseñas deben tener entre 8 y 72 caracteres y los códigos, seis dígitos.
+*   *Assemblers (Mappers):* `RegisterUserCredentialsCommandFromResourceAssembler`, `SendEmailVerificationRequestCommandFromResourceAssembler`, `VerifyEmailCommandFromResourceAssembler`, `LoginCommandFromResourceAssembler`, `VerifyOtpCommandFromResourceAssembler`, `ResendLoginOtpCommandFromResourceAssembler`, `SignInWithGoogleCommandFromResourceAssembler`, `RequestPasswordResetCommandFromResourceAssembler`, `ResetPasswordCommandFromResourceAssembler`, `UserAccountResourceFromEntityAssembler`, `AuthenticatedSessionResourceFromTokenAssembler`.
 
-Los recursos de salida nunca exponen el hash de la contraseña ni el de un código o token: `UserAccountResource` publica únicamente el identificador, el correo, el estado, la verificación del correo y la habilitación del segundo factor.
+Los recursos de salida nunca exponen el hash de la contraseña ni el de un código o token: `UserAccountResource` publica únicamente el identificador, el correo, el estado y la verificación del correo, y `AuthenticatedSessionResource` publica el identificador de la cuenta, el JWT, su tipo (`Bearer`) y su vencimiento.
 
 ##### Integration Events & ACL Facade
 
 *   *Eventos publicados (outbound):*
-    *   `UserAccountRegisteredIntegrationEvent`: Notifica a `Profile` el alta de una nueva identidad, mediante Event-Carried State Transfer, para la creación del perfil asociado.
-    *   `UserAccountVerifiedIntegrationEvent`: Notifica la activación definitiva de la cuenta.
+    *   `UserAccountRegisteredIntegrationEvent(UUID userAccountId, String email, Instant registeredAt)`: Notifica el alta de una nueva identidad, tanto por registro con correo como con Google, mediante Event-Carried State Transfer. Está previsto para que `Profile` cree el perfil asociado; en la versión actual ningún contexto lo consume todavía.
+    *   `UserAccountVerifiedIntegrationEvent(UUID userAccountId, String email, Instant verifiedAt)`: Notifica la activación definitiva de la cuenta.
 *   *Eventos consumidos (inbound):* Ninguno. IAM no depende de señales de negocio de otros contextos.
-*   `IamContextFacade`: Interfaz expuesta para la validación síncrona de tokens y la consulta puntual de existencia de una `UserAccount` desde otros contextos, sin exponer el modelo interno de credenciales.
+*   `IamContextFacade`: Fachada para consultas sincrónicas desde otros contextos, sin exponer el modelo interno de credenciales:
+    *   `existsUserAccount(UUID userAccountId): boolean`
+    *   `fetchEmailByUserAccountId(UUID userAccountId): Optional<String>`
+    *   `fetchUserAccountIdBySessionToken(String accessToken): Optional<UUID>`
 
 #### 2.6.7.3. Application Layer
 
-Orquesta los flujos de registro, verificación, autenticación y recuperación de contraseña delegando las reglas de negocio en los agregados correspondientes. Los Event Handlers materializan directamente las policies identificadas en el Design-Level EventStorming.
+Orquesta los flujos de registro, verificación, autenticación y recuperación de contraseña delegando las reglas de negocio en los agregados correspondientes. Los Event Handlers materializan las policies identificadas en el Design-Level EventStorming. Los servicios retornan `Result<T, ApplicationError>`, que la capa de interfaz traduce a respuestas HTTP.
 
 ##### Command Services
 
 *   **UserAccountCommandService & UserAccountCommandServiceImpl:**
-    *   `handle(RegisterUserCredentialsCommand command): Optional<UserAccount>`: Valida la disponibilidad del correo, aplica `PasswordHasher` y persiste el agregado en estado `PENDING_EMAIL_VERIFICATION`, con `emailVerified` en falso.
-    *   `handle(VerifyEmailCommand command): void`: Recupera el código utilizable de propósito `EMAIL_VERIFICATION`, lo verifica contra su hash, lo marca como usado y transiciona la cuenta a `ACTIVE`.
-    *   `handle(EnableTwoFactorCommand command): void` y `handle(DisableTwoFactorCommand command): void`: Modifican la exigencia del segundo factor de la cuenta (previstos para versiones posteriores).
-    *   `handle(ResetPasswordCommand command): void`: Recupera el token utilizable por su hash, lo marca como usado y reemplaza el `HashedPassword` de la cuenta asociada.
-*   **PasswordResetCommandService & PasswordResetCommandServiceImpl:**
-    *   `handle(RequestPasswordResetCommand command): Optional<PasswordResetToken>`: Emite un token opaco mediante `SecretGenerator`, persiste únicamente su hash y publica `PasswordResetTokenIssuedEvent`. Si el correo no corresponde a ninguna cuenta, la operación no revela esa condición al solicitante.
+    *   `handle(RegisterUserCredentialsCommand command)`: Rechaza un correo ya registrado, aplica `PasswordHasher` y persiste la cuenta en `PENDING_EMAIL_VERIFICATION`.
+    *   `handle(VerifyEmailCommand command)`: Verifica el código de propósito `EMAIL_VERIFICATION` y activa la cuenta.
+    *   `handle(RequestPasswordResetCommand command)`: Genera un token opaco con `SecretGenerator`, guarda su hash en la cuenta con una vigencia de 30 minutos y lo envía por correo.
+    *   `handle(ResetPasswordCommand command)`: Busca la cuenta por el hash del token, comprueba su vigencia y reemplaza el `HashedPassword`.
+*   **OneTimePasswordCommandService & OneTimePasswordCommandServiceImpl:**
+    *   `handle(SendEmailVerificationRequestCommand command)`: Emite y envía un código de verificación de correo.
+    *   `handle(TriggerTwoFactorCommand command)`: Emite y envía el código OTP de un inicio de sesión.
+    *   `handle(ResendLoginOtpCommand command)`: Reemite el código OTP solo si la cuenta inició sesión dentro de la vigencia del código.
+    *   Cada código tiene seis dígitos y una vigencia de 10 minutos, y se emiten como máximo cinco por cuenta y propósito cada 15 minutos.
 *   **AuthenticationCommandService & AuthenticationCommandServiceImpl:**
-    *   `handle(LoginCommand command): void`: Valida credenciales mediante `PasswordHasher.matches()`, verifica que la cuenta pueda autenticarse y publica `CredentialsValidatedEvent`.
-    *   `handle(GenerateOtpCommand command): Optional<OneTimePassword>`: Construye y persiste el agregado `OneTimePassword` con el hash del código generado por `SecretGenerator`, según el propósito recibido.
-    *   `handle(VerifyOtpCommand command): void`: Recupera el código utilizable del propósito `LOGIN` y lo verifica dentro de su vigencia, marcándolo como usado.
-    *   `handle(AuthenticateUserCommand command): String`: Emite el JWT firmado con `UserId` y roles tras la validación exitosa del flujo de autenticación.
+    *   `handle(LoginCommand command)`: Valida credenciales con `UserAccount.logIn()`; un correo inexistente y una contraseña incorrecta reciben la misma respuesta.
+    *   `handle(VerifyOtpCommand command)`: Verifica el código de propósito `LOGIN` y, si es correcto, despacha `AuthenticateUserCommand`.
+    *   `handle(AuthenticateUserCommand command)`: Emite el JWT firmado de la sesión mediante `SessionTokenService`.
+    *   `handle(SignInWithGoogleCommand command)`: Verifica el ID token con `GoogleIdTokenVerifier`, busca la cuenta por su `GoogleSubject` o por su correo, la vincula o la crea y emite el JWT.
 
 ##### Query Services
 
 *   **UserAccountQueryService & UserAccountQueryServiceImpl:** Resuelve `GetUserAccountByIdQuery`, `GetUserAccountByEmailQuery` y `GetEmailAvailabilityQuery`.
 *   **OneTimePasswordQueryService & OneTimePasswordQueryServiceImpl:** Resuelve `GetUsableOtpByUserAccountIdAndPurposeQuery`.
 
+##### Outbound Services (Puertos)
+
+*   `EmailNotificationSender`: Envía el código de verificación de correo, el código de inicio de sesión y el token de recuperación.
+*   `GoogleIdTokenVerifier`: Verifica un ID token de Google y retorna su `GoogleIdentity` (sujeto y correo).
+*   `SessionTokenService`: Emite el `SessionToken` (JWT y vencimiento) de una cuenta y resuelve la cuenta de un JWT.
+
 ##### Event Handlers
 
-*   `UserCredentialsRegisteredEventHandler`: Implementa la policy **Mandatory Email Verification**. Despacha `GenerateOtpCommand` con propósito `EMAIL_VERIFICATION` tras el registro.
-*   `CredentialsValidatedEventHandler`: Implementa la policy **Two-Factor OTP Authentication**. Despacha `GenerateOtpCommand` con propósito `LOGIN` en cada inicio de sesión con correo y contraseña.
-*   `OtpGeneratedEventHandler`: Despacha el envío del código por correo mediante el adaptador de notificaciones, según el propósito de la emisión.
-*   `OtpVerifiedEventHandler`: Despacha `AuthenticateUserCommand` cuando el propósito es `LOGIN`, cerrando el flujo de autenticación.
+*   `UserCredentialsRegisteredEventHandler`: Implementa la policy **Mandatory Email Verification**. Despacha `SendEmailVerificationRequestCommand` tras el registro y publica `UserAccountRegisteredIntegrationEvent`.
+*   `UserLoggedInEventHandler`: Implementa la policy **Two-Factor OTP Authentication**. Despacha `TriggerTwoFactorCommand` en cada inicio de sesión con correo y contraseña.
+*   `UserSignedUpWithGoogleEventHandler`: Publica `UserAccountRegisteredIntegrationEvent` para las cuentas creadas con Google.
 *   `EmailVerifiedEventHandler`: Publica `UserAccountVerifiedIntegrationEvent` hacia los contextos descendentes.
-*   `PasswordResetTokenIssuedEventHandler`: Despacha el envío del correo con el enlace de recuperación, que porta el token en claro una única vez.
 
 ##### Application ACL Implementation
 
-*   `IamContextFacadeImpl`: Implementa la fachada de acceso público del contexto (validación de tokens y existencia de cuentas).
+*   `IamContextFacadeImpl`: Implementa la fachada de acceso público del contexto.
 
 #### 2.6.7.4. Infrastructure Layer
 
-Implementa la persistencia técnica en PostgreSQL, el hashing de contraseñas, la firma/validación de JWT, la integración con el proveedor de correo electrónico y los componentes de programación temporal que sostienen la vigencia de tokens y códigos OTP.
+Implementa la persistencia técnica en PostgreSQL, el hashing de contraseñas y secretos, la firma y validación de JWT, la verificación de Google, la integración con el proveedor de correo y la limpieza periódica de códigos vencidos.
 
 ##### Persistence JPA Entities
 
-*   `UserAccountPersistenceEntity`: Mapea la tabla `user_accounts`. Columnas: `id`, `email` (única), `password_hash`, `email_verified`, `two_factor_enabled`, `status`, `created_at`, `updated_at`. Hereda campos de auditoría de `AuditableAbstractPersistenceEntity`.
-*   `OneTimePasswordPersistenceEntity`: Mapea la tabla `otp_codes`. Columnas: `id`, `user_id`, `code_hash`, `purpose`, `expires_at`, `used_at`, `created_at`.
-*   `PasswordResetTokenPersistenceEntity`: Mapea la tabla `password_reset_tokens`. Columnas: `id`, `user_id`, `token_hash`, `expires_at`, `used_at`, `created_at`.
-*   *Converters:* `UserAccountStatusConverter` y `OtpPurposeConverter` traducen los enums de dominio hacia columnas `VARCHAR(30)`.
+*   `UserAccountPersistenceEntity`: Mapea la tabla `user_accounts`. Columnas: `id`, `email` (única), `password_hash`, `email_verified`, `status`, `password_reset_token_hash` (única), `password_reset_token_expires_at`, `google_subject` (única), `created_at`, `updated_at`. Hereda los campos de auditoría de `AuditableAbstractPersistenceEntity`.
+*   `OneTimePasswordPersistenceEntity`: Mapea la tabla `otp_codes`, con un índice por cuenta y propósito. Columnas: `id`, `user_account_id`, `code_hash`, `purpose`, `expires_at`, `used_at`, `failed_attempts`, `created_at`, `updated_at`.
+*   Los enums `UserAccountStatus` y `OtpPurpose` se persisten como texto con `@Enumerated(EnumType.STRING)`.
 
 ##### Spring Data Repositories & Adapters
 
-*   `UserAccountPersistenceRepository`, `OneTimePasswordPersistenceRepository` y `PasswordResetTokenPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
-*   `UserAccountRepositoryImpl`, `OneTimePasswordRepositoryImpl` y `PasswordResetTokenRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia para traducir bidireccionalmente entre entidades JPA y agregados.
+*   `UserAccountPersistenceRepository` y `OneTimePasswordPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
+*   `UserAccountRepositoryImpl` y `OneTimePasswordRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia y publican los eventos de dominio de cada agregado al guardarlo.
 
 ##### Persistence Assemblers
 
-*   `UserAccountPersistenceAssembler`: Traduce entre `UserAccountPersistenceEntity` y el agregado `UserAccount`, recomponiendo `Email`, `HashedPassword` y `UserAccountStatus`.
-*   `OneTimePasswordPersistenceAssembler` y `PasswordResetTokenPersistenceAssembler`: Traducen entre sus respectivas entidades JPA y agregados, recomponiendo `HashedSecret` y, en el caso del OTP, `OtpPurpose`.
+*   `UserAccountPersistenceAssembler`: Traduce entre `UserAccountPersistenceEntity` y el agregado `UserAccount`, recomponiendo `Email`, `HashedPassword`, `HashedSecret`, `GoogleSubject` y `UserAccountStatus`.
+*   `OneTimePasswordPersistenceAssembler`: Traduce entre `OneTimePasswordPersistenceEntity` y el agregado `OneTimePassword`, recomponiendo `HashedSecret` y `OtpPurpose`.
 
 ##### Security Adapters
 
 *   `BCryptPasswordHasherAdapter`: Implementa `PasswordHasher` sobre el algoritmo BCrypt.
-*   `BCryptSecretHasherAdapter`: Implementa `SecretHasher` para el hashing y la comparación de los códigos OTP y de los tokens de recuperación.
-*   `SecureRandomSecretGeneratorAdapter`: Implementa `SecretGenerator` sobre un generador criptográficamente seguro, produciendo códigos numéricos de seis dígitos y tokens opacos.
-*   `JwtTokenProviderAdapter`: Implementa la emisión y validación de JWT firmados (RS256) con `UserId` y roles como claims; materializa el Published Language del Open Host Service de IAM.
+*   `HmacSha256SecretHasherAdapter`: Implementa `SecretHasher` con HMAC-SHA256 y comparación en tiempo constante; la clave proviene de `IAM_SECRETS_HMAC_KEY`. Un HMAC permite buscar el token de recuperación por su hash, lo que BCrypt no admite.
+*   `SecureRandomSecretGeneratorAdapter`: Implementa `SecretGenerator` sobre `SecureRandom`, produciendo códigos numéricos y tokens opacos de 32 bytes.
+*   `JwtTokenProviderAdapter`: Implementa `SessionTokenService`: emite y valida JWT firmados con RS256, con el identificador de la cuenta como `sub`, el correo como claim, el emisor `guardian-plus-platform` y una vigencia de 480 minutos; materializa el Published Language del Open Host Service de IAM.
+*   `NimbusGoogleIdTokenVerifierAdapter`: Implementa `GoogleIdTokenVerifier` validando la firma con las claves públicas de Google, el emisor, la audiencia (`IAM_GOOGLE_CLIENT_IDS`) y que el correo esté verificado.
+*   `JwtConfiguration` y `WebSecurityConfiguration`: Configuran las claves RSA del JWT y el servidor de recursos sin estado. Las rutas de `/api/v1/auth`, la disponibilidad de correo y la documentación de la API son públicas, y `/api/v1/user-accounts/me` siempre exige un JWT. El resto de rutas exige un JWT cuando `IAM_SECURITY_ENFORCE_AUTHENTICATION` está activo, opción que la versión actual mantiene desactivada.
 
 ##### Notification Adapters
 
-*   `EmailProviderAdapter`: Envía los correos de verificación de cuenta, los códigos OTP y los enlaces de recuperación de contraseña.
+*   `BrevoEmailProviderAdapter`: Implementa `EmailNotificationSender` sobre la API transaccional de Brevo, con las plantillas de `IamEmailTemplates`. Si no se configuran la clave de la API o el remitente, solo registra los correos en el log.
 
 ##### Scheduling
 
-*   `ExpiredSecretsCleanupScheduler`: Tarea periódica que purga de `otp_codes` y `password_reset_tokens` los secretos vencidos y no consumidos, invocando `deleteExpiredUnusedBefore`. La invalidación no requiere una transición de estado persistida: un secreto deja de ser utilizable en cuanto vence su `expires_at` o se registra su `used_at`.
+*   `ExpiredOtpCleanupScheduler`: Tarea periódica, cada hora, que purga de `otp_codes` los códigos vencidos y no consumidos invocando `deleteExpiredUnusedBefore`. La invalidación no requiere una transición de estado persistida: un código deja de ser utilizable en cuanto vence su `expires_at`, se registra su `used_at` o se bloquea por intentos fallidos.
 
 #### 2.6.7.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.66 presenta las cuatro capas del Bounded Context **IAM**, su relación con la aplicación móvil, la base de datos y el proveedor de correo, y la emisión del JWT firmado que validan los Bounded Contexts descendentes.
+La Figura 2.66 presenta las cuatro capas del Bounded Context **IAM**, su relación con las aplicaciones móviles, la base de datos, Google y el proveedor de correo Brevo, y la emisión del JWT firmado que validan los Bounded Contexts descendentes.
 
 <a id="figura-2-66"></a>**Figura 2.66.** Diagrama de componentes del Bounded Context IAM
 
@@ -7541,7 +7543,7 @@ En esta sección se presenta la estructura interna del Bounded Context **IAM** a
 
 ##### 2.6.7.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.67 presenta la Domain Layer de **IAM**, con los agregados `UserAccount`, `OneTimePassword` y `PasswordResetToken`, sus Value Objects y enumeraciones, y las interfaces de repositorio y de hashing que utiliza.
+El diagrama UML de la Figura 2.67 presenta la Domain Layer de **IAM**, con los agregados `UserAccount` y `OneTimePassword`, sus Value Objects y enumeraciones, y las interfaces de repositorio, hashing y generación de secretos que utiliza.
 
 <a id="figura-2-67"></a>**Figura 2.67.** Diagrama de clases de la Domain Layer de IAM
 
@@ -7549,7 +7551,7 @@ El diagrama UML de la Figura 2.67 presenta la Domain Layer de **IAM**, con los a
 
 ##### 2.6.7.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.68 presenta el diseño de persistencia de **IAM**: `user_accounts` almacena las cuentas con su correo, su contraseña cifrada y su estado, mientras que `otp_codes` y `password_reset_tokens` registran los códigos de segundo factor y los tokens de recuperación de contraseña de cada cuenta.
+La Figura 2.68 presenta el diseño de persistencia de **IAM**: `user_accounts` almacena las cuentas con su correo, su contraseña cifrada, su estado, el hash del token de recuperación vigente y la cuenta de Google vinculada, mientras que `otp_codes` registra los códigos de segundo factor y de verificación de correo de cada cuenta.
 
 <a id="figura-2-68"></a>**Figura 2.68.** Diagrama de base de datos de IAM
 
