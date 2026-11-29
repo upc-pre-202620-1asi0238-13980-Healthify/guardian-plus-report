@@ -6319,19 +6319,19 @@ Actualmente, la aplicación móvil utiliza el identificador de la cuenta de IAM 
 
 #### 2.6.4.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.56 presenta la arquitectura a nivel de componentes propuesta para el Bounded Context **Profile**. La vista representa la organización general necesaria para administrar perfiles de usuario, perfiles de personas bajo cuidado, relaciones de cuidado y preferencias de aplicación.
+La Figura 2.56 presenta la arquitectura a nivel de componentes del Bounded Context **Profile**, responsable de administrar los perfiles de usuario, los perfiles de las personas bajo cuidado, las relaciones de cuidado y las preferencias de la aplicación. Los componentes con borde continuo están implementados al cierre del Sprint 2, mientras que los que se muestran con borde punteado y sin color, junto con sus relaciones, corresponden a integraciones previstas.
 
 <a id="figura-2-56"></a>**Figura 2.56.** Diagrama de componentes del Bounded Context Profile
 
 ![Profile Component Level Diagram](../assets/images/chapterII/Profile/ProofileComponents.png)
 
-La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia los clientes de Guardian+. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`.
+La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia las aplicaciones móviles en Kotlin y Flutter. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`. Esta capa incluye también `ProfileContextFacade`, la interfaz pública que Emergency & Alerting consulta para conocer los cuidadores con una relación de cuidado activa y el nombre de la persona bajo cuidado, sin acceder al modelo interno de Profile.
 
 Las solicitudes recibidas son delegadas hacia la Application Layer, implementada mediante Command Services y Query Services específicos para cada Aggregate Root. Esta capa coordina los casos de uso sin incorporar directamente las reglas propias del dominio.
 
 La lógica principal del dominio se concentra en cuatro Aggregate Roots: `UserProfile`, `CareRecipientProfile`, `CareRelationship` y `UserPreferences`. Adicionalmente, `CareRelationshipPolicy` encapsula la regla que evita establecer relaciones activas duplicadas entre un mismo usuario y una misma persona bajo cuidado.
 
-El diagrama incluye además el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa.
+El diagrama incluye además, con borde punteado, el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa. Del mismo modo, la relación entre el publicador de eventos y los demás Bounded Contexts se muestra punteada, porque ningún contexto consume todavía los Domain Events de Profile.
 
 La **Infrastructure Layer** implementada actualmente incluye los Repository Adapters, entidades JPA, Persistence Repositories, Persistence Assemblers, converters requeridos y la configuración técnica del contexto. La persistencia se realiza sobre las tablas propias de Profile y los Domain Events registrados por los Aggregate Roots son publicados utilizando la infraestructura de eventos proporcionada por Spring.
 

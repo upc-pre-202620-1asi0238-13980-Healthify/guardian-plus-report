@@ -1,0 +1,92 @@
+// Component diagram of the Profile bounded context (Figure 2.56).
+// Solid elements are implemented; dashed elements are planned.
+// Render from the repository root:
+//   dot -Tpng -Gdpi=220 assets/images/chapterII/Profile/ProofileComponents.dot -o assets/images/chapterII/Profile/ProofileComponents.png
+digraph ProfileComponents {
+    graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.18, ranksep=0.22,
+           compound=true, newrank=true, pad=0.15, bgcolor="white"];
+    node  [shape=box, style="filled", fontname="Helvetica", fontsize=11, margin="0.10,0.06",
+           color="#0a3459", fontcolor="white", penwidth=1.2];
+    edge  [fontname="Helvetica", fontsize=10, color="#555555", fontcolor="#333333", arrowsize=0.7];
+
+    // Callers
+    client [fillcolor="#0f4c81", label=<<b>Guardian+ Mobile Apps</b><br/><font point-size="9">[Container: Kotlin y Flutter]</font><br/>Familiares y cuidadores<br/>gestionan perfiles.>];
+    alerting [fillcolor="white", fontcolor="#1a1a1a", color="#8c8c8c", label=<<b>Emergency &amp; Alerting</b><br/><font point-size="9">[Bounded Context]</font><br/>Consulta los cuidadores<br/>para notificarlos.>];
+
+    subgraph cluster_profile {
+        label=<<b>Profile</b>>; labeljust="l"; style="rounded"; color="#8c8c8c"; fontsize=11;
+
+        subgraph cluster_interfaces {
+            label="Interface Layer"; labeljust="l"; style="dashed"; color="#b0b0b0"; fontsize=10;
+            rest   [fillcolor="#1868b8", label=<<b>Profile REST Controllers</b><br/><font point-size="9">[Component]</font><br/>Perfiles, personas bajo cuidado,<br/>relaciones y preferencias.>];
+            facade [fillcolor="#1868b8", label=<<b>ProfileContextFacade</b><br/><font point-size="9">[Component: Open Host Service]</font><br/>Consultas de otros contextos<br/>sin exponer el modelo.>];
+        }
+
+        subgraph cluster_application {
+            label="Application Layer"; labeljust="l"; style="dashed"; color="#b0b0b0"; fontsize=10;
+            appsvc [width=4.6, fillcolor="#6b2fa0", color="#4a1f70", label=<<b>Command y Query Services</b><br/><font point-size="9">[Component: Spring Boot]</font><br/>Casos de uso de cada Aggregate Root.>];
+        }
+
+        subgraph cluster_domain {
+            label="Domain Layer"; labeljust="l"; style="dashed"; color="#b0b0b0"; fontsize=10;
+            node [fillcolor="#1f7a37", color="#155526"];
+            userprofile  [label=<<b>UserProfile</b><br/><font point-size="9">[Aggregate Root]</font><br/>Datos del usuario.>];
+            recipient    [label=<<b>CareRecipientProfile</b><br/><font point-size="9">[Aggregate Root]</font><br/>Persona bajo cuidado.>];
+            relationship [label=<<b>CareRelationship</b><br/><font point-size="9">[Aggregate Root]</font><br/>Vínculo de cuidado.>];
+            prefs        [label=<<b>UserPreferences</b><br/><font point-size="9">[Aggregate Root]</font><br/>Idioma y accesibilidad.>];
+            policy       [label=<<b>CareRelationshipPolicy</b><br/><font point-size="9">[Domain Service]</font><br/>Evita relaciones<br/>activas duplicadas.>];
+        }
+
+        subgraph cluster_infrastructure {
+            label="Infrastructure Layer"; labeljust="l"; style="dashed"; color="#b0b0b0"; fontsize=10;
+            node [fillcolor="#d9741a", color="#a35512"];
+            repo      [label=<<b>Repository Adapters</b><br/><font point-size="9">[Component: Spring Data JPA]</font><br/>Repositorios<br/>del dominio.>];
+            publisher [label=<<b>Event Publisher</b><br/><font point-size="9">[Component: Spring Events]</font><br/>Publica los<br/>Domain Events.>];
+            iamacl    [style="dashed,filled", fillcolor="white", fontcolor="#555555", color="#888888",
+                       label=<<b>IAM Query Adapter</b><br/><font point-size="9">[Component: previsto]</font><br/>Validará el UserId<br/>con IamContextFacade.>];
+        }
+    }
+
+    // External elements
+    db        [shape=cylinder, fillcolor="#1868b8", color="#0f4c81", label=<<b>Guardian+ Database</b><br/><font point-size="9">[Container: PostgreSQL]</font><br/>Tablas de Profile.>];
+    consumers [style="dashed,filled", fillcolor="white", fontcolor="#555555", color="#888888",
+               label=<<b>Otros Bounded Contexts</b><br/><font point-size="9">[previsto]</font><br/>Aún no consumen<br/>sus eventos.>];
+    iam       [fillcolor="white", fontcolor="#1a1a1a", color="#8c8c8c", label=<<b>IAM</b><br/><font point-size="9">[Bounded Context]</font><br/>Cuentas y autenticación.<br/>Expone IamContextFacade.>];
+
+    // Layout helpers: two rows in the domain layer
+    { rank=same; client; alerting; legend; }
+    alerting -> legend [style=invis];
+    { rank=same; rest; facade; }
+    { rank=same; userprofile; recipient; relationship; }
+    { rank=same; prefs; policy; }
+    { rank=same; repo; publisher; iamacl; }
+    { rank=same; db; consumers; iam; }
+    userprofile -> prefs [style=invis];
+    relationship -> policy [style=invis];
+    prefs -> repo [style=invis];
+    policy -> iamacl [style=invis];
+
+    // Implemented relationships
+    client   -> rest   [label=" HTTPS / JSON"];
+    alerting -> facade [label=" Llamada en proceso"];
+    rest     -> appsvc [label=" Comandos y\n consultas"];
+    facade   -> appsvc [label=" Consultas"];
+    appsvc   -> recipient [lhead=cluster_domain, label=" Crea y modifica\n los Aggregates"];
+    appsvc   -> repo      [ltail=cluster_application, constraint=false];
+    appsvc   -> publisher [ltail=cluster_application, constraint=false];
+    repo     -> db        [label=" JDBC"];
+
+    // Planned relationships
+    appsvc    -> iamacl    [style=dashed, color="#888888", fontcolor="#666666", constraint=false];
+    iamacl    -> iam       [style=dashed, color="#888888", fontcolor="#666666", label=" IamContextFacade"];
+    publisher -> consumers [style=dashed, color="#888888", fontcolor="#666666", label=" Eventos"];
+
+    // Legend
+    legend [shape=plaintext, style="", fontcolor="#333333", fontsize=10, label=<
+        <table border="0" cellborder="0" cellspacing="2">
+          <tr><td align="left"><b>Leyenda</b></td></tr>
+          <tr><td align="left">Continuo: implementado</td></tr>
+          <tr><td align="left">al cierre del Sprint 2.</td></tr>
+          <tr><td align="left">Punteado: previsto.</td></tr>
+        </table>>];
+}
