@@ -3939,9 +3939,11 @@ La Figura 2.50 presenta el diseño de persistencia de **Emergency & Alerting**. 
 
 ### 2.6.2. Bounded Context: Health Monitoring
 
-El Bounded Context **Health Monitoring** pertenece al Core Domain de Guardian+. Su responsabilidad consiste en administrar los dispositivos wearables (`WearableDevice`) asignados a un Care Recipient, capturar cada signo vital (`VitalSign`) contra un catálogo de tipos soportados (`VitalSignType`: frecuencia cardíaca, presión arterial, saturación de oxígeno, temperatura y frecuencia respiratoria), evaluarlo frente a un umbral clínico configurable por paciente y tipo (`VitalSignThreshold`) y compilar Health Reports periódicos.
+El Bounded Context **Health Monitoring** pertenece al Core Domain de Guardian+. Su responsabilidad consiste en administrar los dispositivos wearables (`WearableDevice`) vinculados a un Care Recipient, capturar cada signo vital (`VitalSign`) de uno de los seis tipos soportados (`VitalSignType`: frecuencia cardíaca, presión arterial sistólica y diastólica, saturación de oxígeno, temperatura y frecuencia respiratoria), clasificarlo frente al rango normal de su tipo y compilar Health Reports bajo demanda y semanales.
 
-Este contexto recibe la telemetría del wearable por MQTT y la traduce al lenguaje del dominio mediante una Anti-Corruption Layer, de modo que el formato del firmware no afecte al modelo clínico. Cuando un signo vital supera su umbral, publica el evento de integración `VitalSignAnomalyDetected`, que Emergency & Alerting consume para generar la alerta correspondiente. Health Monitoring no despacha alertas ni gestiona su escalamiento.
+Este contexto recibe la telemetría del wearable por MQTT y la traduce al lenguaje del dominio mediante una Anti-Corruption Layer, de modo que el formato del firmware no afecte al modelo clínico. Cuando un signo vital queda fuera de su rango normal en tres lecturas consecutivas, publica el evento de integración `VitalSignAnomalyDetected`, que Emergency & Alerting consume para generar la alerta correspondiente. Health Monitoring no despacha alertas ni gestiona su escalamiento.
+
+Los tipos de signo vital y sus rangos se modelan como un catálogo fijo dentro del dominio (`VitalSignType`) y no como agregados persistidos: cada tipo define su unidad, su rango normal, que decide si una lectura es una desviación, y sus límites físicos, que descartan lecturas imposibles. Por ello el contexto tiene tres agregados (`WearableDevice`, `VitalSign` y `HealthReport`) y no existen tablas de tipos ni de umbrales por paciente.
 
 La arquitectura táctica se implementa sobre Java y Spring Boot con una estructura de paquetes dividida en cuatro capas: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.healthmonitoring` del repositorio `guardian-plus-platform`, con la siguiente estructura:
 
@@ -3985,73 +3987,44 @@ com.healthify.guardian.platform.healthmonitoring/
 
 #### 2.6.2.1. Domain Layer
 
-Encapsula la lógica pura del dominio médico, las invariantes fisiológicas y las reglas de evaluación clínica embebidas en los propios agregados y Value Objects. Se distinguen cinco agregados en lugar de dos: el Design-Level EventStorming separa explícitamente tres comandos sobre el mismo sticky de agregado (`Detect Vital Signs`, `Emit Vital Signs`, `Evaluate Vital Signs Thresholds`, todos etiquetados **VitalSign**), y el Database Design Diagram revela tres tablas propias del contexto (`wearable_devices`, `vital_sign_types`, `vital_sign_thresholds`) sin ningún agregado equivalente en el modelo original.
+Encapsula la lógica del dominio clínico: la validación de cada lectura contra los límites físicos de su tipo, su clasificación frente al rango normal y la síntesis de los reportes. El Design-Level EventStorming distingue tres comandos sobre el mismo agregado `VitalSign` (`Detect Vital Signs`, `Emit Vital Signs` y `Evaluate Vital Signs Thresholds`), que se encadenan mediante eventos de dominio.
 
 ##### Aggregates
 
 *   **VitalSign**
-    *   Agregado raíz que representa la captura de un único tipo de signo vital de un Care Recipient en un instante dado (una fila = una métrica, no un conjunto fijo de cinco).
+    *   Agregado raíz que representa la captura de un único tipo de signo vital de un Care Recipient en un instante dado (una fila = una métrica).
     *   Hereda de `AbstractDomainAggregateRoot<VitalSign>` para registrar y publicar eventos de dominio.
     *   *Atributos:*
         *   `id: VitalSignId`
         *   `wearableDeviceId: WearableDeviceId`
         *   `careRecipientProfileId: CareRecipientProfileId`
-        *   `vitalSignTypeId: VitalSignTypeId`
+        *   `vitalSignType: VitalSignType`
         *   `value: VitalSignValue`
         *   `measuredAt: Instant`
         *   `receivedAt: Instant`
         *   `emittedAt: Instant`
     *   *Métodos:*
-        *   `VitalSign(DetectVitalSignsCommand command)`
-        *   `emit(): void`
-        *   `evaluateThresholds(VitalSignThreshold threshold): boolean`
+        *   `VitalSign(DetectVitalSignsCommand command)`: rechaza la lectura si su valor está fuera de los límites físicos del tipo o si `measuredAt` es posterior a `receivedAt`.
+        *   `emit(Instant now): void`: marca la lectura como emitida; falla si ya lo estaba.
+        *   `evaluateThresholds(Instant now): boolean`: clasifica la lectura frente al rango normal de su tipo y retorna si hubo desviación; solo se evalúan lecturas emitidas.
         *   `isEmitted(): boolean`
 
-*   **VitalSignThreshold**
-    *   Agregado raíz que configura, por Care Recipient y tipo de signo vital, el rango clínico válido y la cantidad de lecturas consecutivas requeridas para confirmar una anomalía. Reemplaza los invariantes fijos que antes vivían embebidos en Value Objects específicos (p. ej. "20-300 BPM" hardcodeado) por un umbral configurable por paciente.
-    *   *Atributos:*
-        *   `id: VitalSignThresholdId`
-        *   `careRecipientProfileId: CareRecipientProfileId`
-        *   `vitalSignTypeId: VitalSignTypeId`
-        *   `minimumValue: BigDecimal`
-        *   `maximumValue: BigDecimal`
-        *   `requiredConsecutiveHits: Integer`
-        *   `active: Boolean`
-        *   `createdAt: Instant`
-        *   `updatedAt: Instant`
-    *   *Métodos:*
-        *   `VitalSignThreshold(DefineVitalSignThresholdCommand command)`
-        *   `isExceededBy(VitalSignValue value): boolean`
-        *   `activate(): void`
-        *   `deactivate(): void`
-
 *   **WearableDevice**
-    *   Agregado raíz que registra el dispositivo físico asignado a un Care Recipient y gobierna su ciclo de vida de asignación.
+    *   Agregado raíz que registra el dispositivo físico vinculado a un Care Recipient. Solo se aceptan lecturas de dispositivos vinculados al Care Recipient que reportan.
     *   *Atributos:*
         *   `id: WearableDeviceId`
         *   `careRecipientProfileId: CareRecipientProfileId`
         *   `serialNumber: SerialNumber`
         *   `deviceType: DeviceType`
-        *   `status: DeviceStatus`
-        *   `assignedAt: Instant`
+        *   `linkedAt: Instant`
         *   `createdAt: Instant`
         *   `updatedAt: Instant`
     *   *Métodos:*
-        *   `WearableDevice(AssignWearableDeviceCommand command)`
-        *   `deactivate(): void`
-
-*   **VitalSignType**
-    *   Agregado raíz que actúa como catálogo de los tipos de signo vital soportados por la plataforma (frecuencia cardíaca, presión sistólica/diastólica, saturación de oxígeno, temperatura, frecuencia respiratoria), cada uno con su código único y unidad de medida.
-    *   *Atributos:*
-        *   `id: VitalSignTypeId`
-        *   `code: VitalSignTypeCode`
-        *   `name: String`
-        *   `unit: String`
-    *   *Métodos:*
-        *   `VitalSignType(RegisterVitalSignTypeCommand command)`
+        *   `WearableDevice(LinkWearableDeviceCommand command)`
+        *   `canReportFor(CareRecipientProfileId careRecipientProfileId): boolean`
 
 *   **HealthReport**
-    *   Agregado raíz que consolida y sintetiza series temporales de `VitalSign` dentro de un rango temporal.
+    *   Agregado raíz que consolida y sintetiza series temporales de `VitalSign` dentro de un rango temporal, con un resumen por tipo de signo vital.
     *   *Atributos:*
         *   `id: HealthReportId`
         *   `careRecipientProfileId: CareRecipientProfileId`
@@ -4062,78 +4035,89 @@ Encapsula la lógica pura del dominio médico, las invariantes fisiológicas y l
         *   `recurrentAnomaliesCount: Integer`
         *   `generatedAt: Instant`
     *   *Métodos:*
-        *   `HealthReport(GenerateHealthReportCommand command, List<VitalSign> vitalSigns)`
-        *   `isClinicallyStable(): boolean`
+        *   `HealthReport(GenerateHealthReportCommand command, List<VitalSign> vitalSigns)`: rechaza un reporte sin lecturas o con lecturas de otro Care Recipient o fuera del período.
+        *   `isClinicallyStable(): boolean`: indica si todos los resúmenes son estables.
 
 ##### Entities
 
 *   **VitalSignSummary**
-    *   Entidad interna que compone el reporte médico agregado (`HealthReport`). No tiene columna propia en `health_reports`: se serializa hacia el campo `summary` (TEXT) al persistir, junto con `recurrentAnomaliesCount`.
+    *   Entidad interna del `HealthReport` con el resumen de un tipo de signo vital en el período. No tiene tabla propia: se serializa en el campo `summary` (TEXT) de `health_reports`.
     *   *Atributos:*
         *   `id: Long`
         *   `metricType: String`
         *   `averageValue: Double`
         *   `minValue: Double`
         *   `maxValue: Double`
-        *   `stabilityIndex: String`
+        *   `readingsCount: Integer`
+        *   `outOfRangeCount: Integer`
+        *   `stabilityIndex: String`: `STABLE` sin lecturas fuera de rango, `UNSTABLE` con hasta tres y `RECURRENT` con más de tres.
+    *   *Métodos:*
+        *   `of(Long id, VitalSignType type, List<VitalSign> readings): VitalSignSummary`
+        *   `isStable(): boolean`
+        *   `isRecurrent(): boolean`
 
 ##### Value Objects
 
-*   **VitalSignValue:** Encapsula el valor numérico crudo de una lectura (`value: BigDecimal`), sin acoplarse a una unidad o rango fijo; su interpretación clínica depende del `VitalSignType` y del `VitalSignThreshold` vigente.
-*   **VitalSignTypeCode:** Código único del catálogo (`value: String`, p. ej. `HR`, `BP_SYS`, `BP_DIA`, `SPO2`, `TEMP`, `RESP_RATE`).
+*   **VitalSignType:** Enum con el catálogo de tipos soportados. Cada tipo define su nombre, unidad, rango normal y límites físicos, y ofrece `fromCode(String code)`, `classify(VitalSignValue value)` e `isPhysicallyPossible(VitalSignValue value)`. Sus valores son:
+    *   `HR` (frecuencia cardíaca, bpm): rango normal 60 – 100, límites físicos 20 – 250.
+    *   `BP_SYS` (presión arterial sistólica, mmHg): rango normal 90 – 140, límites físicos 50 – 260.
+    *   `BP_DIA` (presión arterial diastólica, mmHg): rango normal 60 – 90, límites físicos 30 – 160.
+    *   `SPO2` (saturación periférica de oxígeno, %): rango normal 92 – 100, límites físicos 0 – 100.
+    *   `TEMP` (temperatura corporal, °C): rango normal 36.0 – 37.5, límites físicos 30.0 – 43.0.
+    *   `RESP_RATE` (frecuencia respiratoria, rpm): rango normal 12 – 20, límites físicos 4 – 60.
+*   **VitalSignRange:** Rango cerrado inmutable (`minimum: BigDecimal`, `maximum: BigDecimal`). Métodos: `classify(VitalSignValue value)`, `contains(VitalSignValue value)` y `encloses(VitalSignRange other)`.
+*   **ReadingClassification:** Enum (`BELOW_RANGE`, `WITHIN_RANGE`, `ABOVE_RANGE`). Método: `isOutOfRange()`.
+*   **VitalSignValue:** Valor numérico de una lectura (`value: BigDecimal`).
 *   **SerialNumber:** Identificador de fábrica único del dispositivo (`value: String`).
 *   **DeviceType:** Enum (`SMARTWATCH`, `WRISTBAND`, `PATCH`).
-*   **DeviceStatus:** Enum (`ASSIGNED`, `INACTIVE`, `DECOMMISSIONED`).
 *   **HealthReportType:** Enum (`ON_DEMAND`, `WEEKLY_AUTOMATIC`).
 *   **DateRange:** Intervalo temporal inmutable (`startDate: LocalDate`, `endDate: LocalDate`). Método: `contains(LocalDate date)`.
-*   **VitalSignId / VitalSignThresholdId / WearableDeviceId / VitalSignTypeId / HealthReportId:** Identificadores inmutables tipo UUID.
+*   **VitalSignId / WearableDeviceId / HealthReportId:** Identificadores inmutables tipo UUID.
 *   **CareRecipientProfileId:** Identificador de referencia inmutable al paciente monitoreado, gobernado por el Bounded Context Profile.
 *   **UserId:** Identificador de referencia inmutable al usuario autenticado (IAM) que solicitó un `HealthReport`.
 
 ##### Commands & Queries (Domain Model)
 
-*   `DetectVitalSignsCommand(UUID wearableDeviceId, UUID careRecipientProfileId, UUID vitalSignTypeId, BigDecimal value, Instant measuredAt, Instant receivedAt)`
+*   `DetectVitalSignsCommand(UUID wearableDeviceId, UUID careRecipientProfileId, String vitalSignType, BigDecimal value, Instant measuredAt, Instant receivedAt)`
 *   `EmitVitalSignsCommand(UUID vitalSignId)`
 *   `EvaluateVitalSignsThresholdsCommand(UUID vitalSignId)`
-*   `DefineVitalSignThresholdCommand(UUID careRecipientProfileId, UUID vitalSignTypeId, BigDecimal minimumValue, BigDecimal maximumValue, Integer requiredConsecutiveHits)`
-*   `AssignWearableDeviceCommand(UUID careRecipientProfileId, String serialNumber, String deviceType)`
-*   `RegisterVitalSignTypeCommand(String code, String name, String unit)`
+*   `LinkWearableDeviceCommand(UUID careRecipientProfileId, String serialNumber, String deviceType)`
+*   `UnlinkWearableDeviceCommand(WearableDeviceId wearableDeviceId)`
 *   `GenerateHealthReportCommand(UUID careRecipientProfileId, UUID generatedByUserId, String reportType, LocalDate periodStart, LocalDate periodEnd)`
 *   `CompileWeeklySummaryCommand(UUID careRecipientProfileId)`
 *   `GetLiveVitalSignsByCareRecipientProfileIdQuery(CareRecipientProfileId careRecipientProfileId)`
 *   `GetVitalSignsByCareRecipientProfileIdAndPeriodQuery(CareRecipientProfileId careRecipientProfileId, DateRange dateRange)`
+*   `GetWearableDevicesByCareRecipientProfileIdQuery(CareRecipientProfileId careRecipientProfileId)`
+*   `GetAllWearableDevicesQuery()`
 *   `GetHealthReportByIdQuery(HealthReportId healthReportId)`
 *   `GetAllHealthReportsByCareRecipientProfileIdQuery(CareRecipientProfileId careRecipientProfileId)`
 
 ##### Domain Events
 
-*   `VitalSignsDetectedEvent`: Emitido tras validar e instanciar la captura de un signo vital (`Detect Vital Signs`).
-*   `VitalSignsEmittedEvent`: Emitido al publicar el signo vital para su consumo en vivo (`Emit Vital Signs`), habilitando la vista `Live Vital Signs View`.
-*   `VitalSignsThresholdsEvaluatedEvent`: Emitido al concluir la evaluación contra el `VitalSignThreshold` vigente (`Evaluate Vital Signs Thresholds`), portando el estado de desviación (`hasDeviation: boolean`).
-*   `HealthReportGeneratedEvent`: Emitido tras la compilación de un reporte longitudinal.
-*   `WeeklySummaryCompiledEvent`: Emitido por la tarea programada dominical.
+*   `VitalSignsDetectedEvent(VitalSignId vitalSignId, CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, Instant measuredAt)`: Emitido tras validar y registrar la captura de un signo vital (`Detect Vital Signs`).
+*   `VitalSignsEmittedEvent(VitalSignId vitalSignId, CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, Instant emittedAt)`: Emitido al publicar el signo vital para su consumo en vivo (`Emit Vital Signs`), habilitando la vista `Live Vital Signs View`.
+*   `VitalSignsThresholdsEvaluatedEvent(VitalSignId vitalSignId, CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, ReadingClassification classification, boolean hasDeviation, Instant evaluatedAt)`: Emitido al clasificar la lectura frente al rango normal de su tipo (`Evaluate Vital Signs Thresholds`).
+*   `WearableDeviceLinkedEvent(WearableDeviceId wearableDeviceId, CareRecipientProfileId careRecipientProfileId, SerialNumber serialNumber, Instant linkedAt)`: Emitido al vincular un dispositivo a un Care Recipient.
+*   `HealthReportGeneratedEvent(HealthReportId healthReportId, CareRecipientProfileId careRecipientProfileId, HealthReportType reportType, Instant generatedAt)`: Emitido tras la compilación de un reporte.
+*   `WeeklySummaryCompiledEvent(HealthReportId healthReportId, CareRecipientProfileId careRecipientProfileId, DateRange period, int recurrentAnomaliesCount, Instant compiledAt)`: Emitido cuando el reporte compilado es semanal.
 
 ##### Repositories (Domain Interfaces)
 
 *   **VitalSignRepository:**
     *   `save(VitalSign vitalSign): VitalSign`
     *   `saveAll(List<VitalSign> vitalSigns): List<VitalSign>`
-    *   `findLatestByCareRecipientProfileIdAndVitalSignTypeId(CareRecipientProfileId careRecipientProfileId, VitalSignTypeId vitalSignTypeId): Optional<VitalSign>`
-    *   `findRecentByCareRecipientProfileIdAndVitalSignTypeId(CareRecipientProfileId careRecipientProfileId, VitalSignTypeId vitalSignTypeId, int count): List<VitalSign>`
+    *   `findById(VitalSignId id): Optional<VitalSign>`
+    *   `findLatestByCareRecipientProfileIdAndVitalSignType(CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType): Optional<VitalSign>`
+    *   `findRecentByCareRecipientProfileIdAndVitalSignType(CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, int count): List<VitalSign>`
     *   `findByCareRecipientProfileIdAndPeriod(CareRecipientProfileId careRecipientProfileId, DateRange period): List<VitalSign>`
-*   **VitalSignThresholdRepository:**
-    *   `save(VitalSignThreshold threshold): VitalSignThreshold`
-    *   `findByCareRecipientProfileIdAndVitalSignTypeId(CareRecipientProfileId careRecipientProfileId, VitalSignTypeId vitalSignTypeId): Optional<VitalSignThreshold>`
-    *   `findAllActiveByCareRecipientProfileId(CareRecipientProfileId careRecipientProfileId): List<VitalSignThreshold>`
+    *   `existsByWearableDeviceIdAndVitalSignTypeAndMeasuredAt(WearableDeviceId wearableDeviceId, VitalSignType vitalSignType, Instant measuredAt): boolean`
 *   **WearableDeviceRepository:**
     *   `save(WearableDevice device): WearableDevice`
     *   `findById(WearableDeviceId id): Optional<WearableDevice>`
     *   `findByCareRecipientProfileId(CareRecipientProfileId careRecipientProfileId): List<WearableDevice>`
     *   `findBySerialNumber(SerialNumber serialNumber): Optional<WearableDevice>`
-*   **VitalSignTypeRepository:**
-    *   `save(VitalSignType vitalSignType): VitalSignType`
-    *   `findById(VitalSignTypeId id): Optional<VitalSignType>`
-    *   `findByCode(VitalSignTypeCode code): Optional<VitalSignType>`
+    *   `findAll(): List<WearableDevice>`
+    *   `delete(WearableDeviceId id): void`
 *   **HealthReportRepository:**
     *   `save(HealthReport report): HealthReport`
     *   `findById(HealthReportId id): Optional<HealthReport>`
@@ -4147,21 +4131,18 @@ Traduce estímulos externos hacia comandos y consultas de aplicación, expone co
 
 *   **VitalSignsController** (`/api/v1/vital-signs`):
     *   `POST /`: Registra la detección de un signo vital (`DetectVitalSignsCommand`).
-    *   `POST /batches`: Ingesta por lotes para sincronización offline.
+    *   `POST /batches`: Ingesta por lotes de las lecturas almacenadas por el wearable mientras estuvo sin conexión (TS02, US21); responde `202 Accepted` con el resultado de cada lectura.
     *   `POST /{vitalSignId}/emit`: Publica el signo vital detectado para su visualización en vivo.
-    *   `GET /live/{careRecipientProfileId}`: Consulta el último estado biométrico emitido por tipo de signo vital.
+    *   `GET /{vitalSignId}`: Recupera una lectura específica.
+    *   `GET /live/{careRecipientProfileId}`: Consulta la última lectura de cada tipo de signo vital; una lectura con más de 60 segundos de antigüedad se muestra sin señal en vivo (US01).
     *   `GET /history/{careRecipientProfileId}`: Retorna lecturas históricas filtradas por rango temporal.
-*   **VitalSignThresholdsController** (`/api/v1/vital-sign-thresholds`):
-    *   `GET /care-recipient/{careRecipientProfileId}`: Lista los umbrales activos configurados.
-    *   `PUT /`: Define o actualiza un umbral (mínimo, máximo, lecturas consecutivas requeridas).
-    *   `POST /{thresholdId}/activate` / `DELETE /{thresholdId}`: Activa o desactiva un umbral.
-*   **WearableDevicesController** (`/api/v1/wearable-devices`):
-    *   `POST /`: Asigna un nuevo dispositivo a un Care Recipient.
-    *   `GET /care-recipient/{careRecipientProfileId}`: Lista los dispositivos asignados.
-    *   `DELETE /{deviceId}`: Desactiva un dispositivo.
 *   **VitalSignTypesController** (`/api/v1/vital-sign-types`):
-    *   `GET /`: Lista el catálogo de tipos de signo vital soportados.
-    *   `POST /`: Registra un nuevo tipo (uso administrativo).
+    *   `GET /`: Lista el catálogo de tipos de signo vital con su unidad, rango normal y límites físicos.
+*   **WearableDevicesController** (`/api/v1/wearable-devices`):
+    *   `POST /`: Vincula un dispositivo a un Care Recipient (`LinkWearableDeviceCommand`).
+    *   `GET /`: Lista todos los dispositivos vinculados; lo consume el IoT Simulator para saber qué dispositivos simular.
+    *   `GET /care-recipient/{careRecipientProfileId}`: Lista los dispositivos de un Care Recipient.
+    *   `DELETE /{wearableDeviceId}`: Desvincula y elimina un dispositivo (`UnlinkWearableDeviceCommand`).
 *   **HealthReportsController** (`/api/v1/health-reports`):
     *   `POST /`: Dispara la generación bajo demanda de un reporte de salud.
     *   `GET /{reportId}`: Recupera un reporte específico compilado.
@@ -4169,14 +4150,16 @@ Traduce estímulos externos hacia comandos y consultas de aplicación, expone co
 
 ##### Resources & Assemblers
 
-*   *Resources (DTOs):* `DetectVitalSignsResource`, `VitalSignResource`, `LiveVitalSignsResource`, `DefineVitalSignThresholdResource`, `AssignWearableDeviceResource`, `WearableDeviceResource`, `VitalSignTypeResource`, `GenerateHealthReportResource`, `HealthReportResource`.
-*   *Assemblers (Mappers):* `DetectVitalSignsCommandFromResourceAssembler`, `VitalSignResourceFromEntityAssembler`, `LiveVitalSignsResourceFromEntityAssembler`, `DefineVitalSignThresholdCommandFromResourceAssembler`, `WearableDeviceResourceFromEntityAssembler`, `GenerateHealthReportCommandFromResourceAssembler`, `HealthReportResourceFromEntityAssembler`.
+*   *Resources (DTOs):* `DetectVitalSignsResource`, `VitalSignResource`, `LiveVitalSignResource`, `LiveVitalSignsResource`, `TelemetryBatchResource`, `TelemetryBatchResultResource`, `VitalSignTypeResource`, `LinkWearableDeviceResource`, `WearableDeviceResource`, `GenerateHealthReportResource`, `HealthReportResource`, `VitalSignSummaryResource`.
+*   *Assemblers (Mappers):* `DetectVitalSignsCommandFromResourceAssembler`, `VitalSignResourceFromEntityAssembler`, `LiveVitalSignsResourceFromEntityAssembler`, `VitalSignTypeResourceFromEntityAssembler`, `LinkWearableDeviceCommandFromResourceAssembler`, `WearableDeviceResourceFromEntityAssembler`, `GenerateHealthReportCommandFromResourceAssembler`, `HealthReportResourceFromEntityAssembler`.
 
 ##### Integration Events & ACL Facade
 
-*   `VitalSignAnomalyDetectedIntegrationEvent`: Evento publicado hacia el bus de mensajería cuando se confirman `requiredConsecutiveHits` transgresiones consecutivas del umbral vigente, consumido por `Emergency & Alerting`.
-*   `HealthReportCompiledIntegrationEvent`: Notifica a contextos de soporte la disponibilidad de un nuevo reporte estructurado.
-*   `HealthMonitoringContextFacade`: Interfaz expuesta para consultas sincrónicas de lectura segura entre contextos.
+*   `VitalSignAnomalyDetectedIntegrationEvent(UUID careRecipientProfileId, UUID vitalSignId, UUID vitalSignTypeId, String vitalSignTypeCode, UUID vitalSignThresholdId, BigDecimal value, BigDecimal minimumValue, BigDecimal maximumValue, String classification, int consecutiveReadings, Instant detectedAt)`: Publicado cuando una lectura completa tres desviaciones consecutivas del mismo tipo; lo consume Emergency & Alerting. Como los tipos y rangos no se persisten, `vitalSignTypeId` y `vitalSignThresholdId` son identificadores estables derivados del código del tipo y del Care Recipient, y `vitalSignThresholdId` sirve como referencia de origen de la alerta, de modo que una racha de anomalías genera como máximo una alerta activa por tipo.
+*   `HealthReportCompiledIntegrationEvent(UUID healthReportId, UUID careRecipientProfileId, LocalDate periodStart, LocalDate periodEnd, int recurrentAnomaliesCount, Instant compiledAt)`: Notifica a otros contextos la disponibilidad de un nuevo reporte semanal.
+*   `HealthMonitoringContextFacade`: Fachada para consultas sincrónicas desde otros contextos:
+    *   `hasLinkedWearableDevice(UUID careRecipientProfileId): boolean`
+    *   `fetchLatestVitalSignValue(UUID careRecipientProfileId, String vitalSignTypeCode): Optional<BigDecimal>`
 
 #### 2.6.2.3. Application Layer
 
@@ -4185,30 +4168,28 @@ Orquesta los flujos de casos de uso delegando las reglas clínicas en los agrega
 ##### Command Services
 
 *   **VitalSignCommandService & VitalSignCommandServiceImpl:**
-    *   `handle(DetectVitalSignsCommand command): Optional<VitalSign>`: Construye y persiste `VitalSign`.
-    *   `handle(EmitVitalSignsCommand command): void`: Marca el signo vital como emitido, habilitando su lectura en vivo.
-    *   `handle(EvaluateVitalSignsThresholdsCommand command): void`: Recupera el `VitalSignThreshold` activo para el Care Recipient y tipo correspondientes, y evalúa el signo vital contra él.
-*   **VitalSignThresholdCommandService & VitalSignThresholdCommandServiceImpl:**
-    *   `handle(DefineVitalSignThresholdCommand command): Optional<VitalSignThreshold>`
+    *   `handle(DetectVitalSignsCommand command): Result<VitalSign, ApplicationError>`: Valida que el dispositivo exista y esté vinculado al Care Recipient, descarta lecturas duplicadas (mismo dispositivo, tipo y `measuredAt`) y persiste el `VitalSign`.
+    *   `handle(EmitVitalSignsCommand command): Result<VitalSign, ApplicationError>`: Marca el signo vital como emitido, habilitando su lectura en vivo.
+    *   `handle(EvaluateVitalSignsThresholdsCommand command): Result<VitalSign, ApplicationError>`: Clasifica el signo vital frente al rango normal de su tipo.
 *   **WearableDeviceCommandService & WearableDeviceCommandServiceImpl:**
-    *   `handle(AssignWearableDeviceCommand command): Optional<WearableDevice>`
-*   **VitalSignTypeCommandService & VitalSignTypeCommandServiceImpl:**
-    *   `handle(RegisterVitalSignTypeCommand command): Optional<VitalSignType>`
+    *   `handle(LinkWearableDeviceCommand command): Result<WearableDevice, ApplicationError>`: Rechaza un número de serie ya registrado.
+    *   `handle(UnlinkWearableDeviceCommand command): Result<WearableDevice, ApplicationError>`
 *   **HealthReportCommandService & HealthReportCommandServiceImpl:**
-    *   `handle(GenerateHealthReportCommand command): Optional<HealthReport>`: Extrae los `VitalSign` del período y construye y persiste el aggregate `HealthReport`.
-    *   `handle(CompileWeeklySummaryCommand command): void`: Orquesta la síntesis semanal programada.
+    *   `handle(GenerateHealthReportCommand command): Result<HealthReport, ApplicationError>`: Extrae los `VitalSign` del período y construye y persiste el agregado `HealthReport`.
+    *   `handle(CompileWeeklySummaryCommand command): Result<HealthReport, ApplicationError>`: Compila el reporte semanal de los últimos siete días.
 
 ##### Query Services
 
 *   **VitalSignQueryService & VitalSignQueryServiceImpl:** Resuelve `GetLiveVitalSignsByCareRecipientProfileIdQuery` y `GetVitalSignsByCareRecipientProfileIdAndPeriodQuery`.
+*   **WearableDeviceQueryService & WearableDeviceQueryServiceImpl:** Resuelve `GetWearableDevicesByCareRecipientProfileIdQuery` y `GetAllWearableDevicesQuery`.
 *   **HealthReportQueryService & HealthReportQueryServiceImpl:** Resuelve `GetHealthReportByIdQuery` y `GetAllHealthReportsByCareRecipientProfileIdQuery`.
 
 ##### Event Handlers
 
 *   `VitalSignsDetectedEventHandler`: Reacciona a `VitalSignsDetectedEvent` y despacha `EmitVitalSignsCommand`.
 *   `VitalSignsEmittedEventHandler`: Reacciona a `VitalSignsEmittedEvent` y despacha `EvaluateVitalSignsThresholdsCommand`.
-*   `VitalSignsThresholdsEvaluatedEventHandler`: Implementa la policy **Regla de Tolerancia**. Si hubo desviación, consulta las `requiredConsecutiveHits - 1` lecturas inmediatamente anteriores del mismo Care Recipient y tipo en `VitalSignRepository`; si todas violan el umbral, despacha `VitalSignAnomalyDetectedIntegrationEvent`.
-*   `WeeklySummaryCompiledEventHandler`: Gestiona la indexación y caché de los resúmenes médicos compilados.
+*   `VitalSignsThresholdsEvaluatedEventHandler`: Implementa la policy **Regla de Tolerancia**. Si hubo desviación, recupera las lecturas más recientes del mismo Care Recipient y tipo; cuando la racha de lecturas fuera de rango llega exactamente a tres, publica `VitalSignAnomalyDetectedIntegrationEvent`. Las lecturas siguientes de la misma racha no vuelven a publicarlo.
+*   `WeeklySummaryCompiledEventHandler`: Reacciona a `WeeklySummaryCompiledEvent` y publica `HealthReportCompiledIntegrationEvent`.
 
 ##### Application ACL Implementation
 
@@ -4216,33 +4197,38 @@ Orquesta los flujos de casos de uso delegando las reglas clínicas en los agrega
 
 #### 2.6.2.4. Infrastructure Layer
 
-Implementa la persistencia técnica en PostgreSQL, la comunicación con el broker MQTT y los componentes de programación temporal.
+Implementa la persistencia técnica en PostgreSQL, la suscripción al broker MQTT y la tarea programada de reportes semanales.
 
 ##### Persistence JPA Entities
 
-*   `VitalSignPersistenceEntity`: Mapea la tabla `vital_sign_readings`. Columnas: `id`, `wearable_device_id`, `care_recipient_profile_id`, `vital_sign_type_id`, `value`, `measured_at`, `received_at`.
-*   `VitalSignThresholdPersistenceEntity`: Mapea la tabla `vital_sign_thresholds`. Columnas: `id`, `care_recipient_profile_id`, `vital_sign_type_id`, `minimum_value`, `maximum_value`, `required_consecutive_hits`, `active`, `created_at`, `updated_at`.
-*   `WearableDevicePersistenceEntity`: Mapea la tabla `wearable_devices`. Columnas: `id`, `care_recipient_profile_id`, `serial_number`, `device_type`, `status`, `assigned_at`, `created_at`, `updated_at`.
-*   `VitalSignTypePersistenceEntity`: Mapea la tabla `vital_sign_types`. Columnas: `id`, `code`, `name`, `unit`.
-*   `HealthReportPersistenceEntity`: Mapea la tabla `health_reports`. Columnas: `id`, `care_recipient_profile_id`, `generated_by_user_id`, `report_type`, `period_start`, `period_end`, `summary`, `generated_at`. El campo `summary` (TEXT) persiste la serialización de `summaries` y `recurrentAnomaliesCount`; no existe una tabla `report_summaries` separada.
+*   `VitalSignPersistenceEntity`: Mapea la tabla `vital_sign_readings`. Columnas: `id`, `wearable_device_id`, `care_recipient_profile_id`, `vital_sign_type`, `value`, `measured_at`, `received_at`, `emitted_at`, `created_at`, `updated_at`. Los índices por dispositivo, tipo y fecha de medición y por Care Recipient, tipo y fecha de medición sostienen la detección de duplicados y la consulta de rachas.
+*   `WearableDevicePersistenceEntity`: Mapea la tabla `wearable_devices`. Columnas: `id`, `care_recipient_profile_id`, `serial_number` (único), `device_type`, `linked_at`, `created_at`, `updated_at`.
+*   `HealthReportPersistenceEntity`: Mapea la tabla `health_reports`. Columnas: `id`, `care_recipient_profile_id`, `generated_by_user_id`, `report_type`, `period_start`, `period_end`, `summary`, `generated_at`, `created_at`, `updated_at`. El campo `summary` (TEXT) persiste la serialización de `summaries` y `recurrentAnomaliesCount`; no existe una tabla `report_summaries` separada.
 
 ##### Spring Data Repositories & Adapters
 
-*   `VitalSignPersistenceRepository`, `VitalSignThresholdPersistenceRepository`, `WearableDevicePersistenceRepository`, `VitalSignTypePersistenceRepository` y `HealthReportPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
-*   `VitalSignRepositoryImpl`, `VitalSignThresholdRepositoryImpl`, `WearableDeviceRepositoryImpl`, `VitalSignTypeRepositoryImpl` y `HealthReportRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia para traducir bidireccionalmente entre entidades JPA y agregados.
+*   `VitalSignPersistenceRepository`, `WearableDevicePersistenceRepository` y `HealthReportPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
+*   `VitalSignRepositoryImpl`, `WearableDeviceRepositoryImpl` y `HealthReportRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia para traducir entre entidades JPA y agregados.
 
-##### Persistence Assemblers
+##### Persistence Assemblers & Converters
 
-*   `VitalSignPersistenceAssembler`: Traduce los tipos primitivos de `VitalSignPersistenceEntity` hacia los Value Objects (`VitalSignValue`, `WearableDeviceId`, `VitalSignTypeId`) y recompone el agregado `VitalSign`.
-*   `VitalSignThresholdPersistenceAssembler`, `WearableDevicePersistenceAssembler`, `VitalSignTypePersistenceAssembler` y `HealthReportPersistenceAssembler`: Traducen entre sus respectivas entidades JPA y agregados de dominio; `HealthReportPersistenceAssembler` serializa/deserializa `summaries` y `recurrentAnomaliesCount` hacia y desde el campo `summary`.
+*   `VitalSignPersistenceAssembler`, `WearableDevicePersistenceAssembler` y `HealthReportPersistenceAssembler`: Traducen entre sus entidades JPA y los agregados de dominio; `HealthReportPersistenceAssembler` serializa y deserializa `summaries` y `recurrentAnomaliesCount` hacia y desde el campo `summary`.
+*   `CareRecipientProfileIdPersistenceConverter`: Convierte el Value Object `CareRecipientProfileId` a la columna UUID.
+
+##### Messaging (MQTT Anti-Corruption Layer)
+
+*   `VitalSignTelemetryMqttSubscriber`: Se suscribe al broker MQTT sobre WebSocket (`ws://…:9001`) en el tópico `guardian/vitals/+` con QoS 1 y se reconecta automáticamente. Solo se activa cuando `health-monitoring.telemetry.mqtt.enabled` es verdadero, como en el perfil `dev`.
+*   `VitalSignTelemetryMessage`: Formato del mensaje publicado por el wearable o el IoT Simulator.
+*   `DetectVitalSignsCommandFromTelemetryMessageAssembler`: Traduce el mensaje de telemetría a `DetectVitalSignsCommand`.
+*   `VitalSignTelemetryMessageHandler`: Descarta mensajes que no son lecturas de signos vitales y despacha el comando al `VitalSignCommandService`.
 
 ##### Scheduling
 
-*   `WeeklyHealthSummaryScheduler`: Tarea periódica anotada con `@Scheduled(cron = "0 0 0 * * SUN")` que invoca `CompileWeeklySummaryCommand` para los pacientes activos.
+*   `WeeklyHealthSummaryScheduler`: Tarea periódica con `@Scheduled(cron = "${health-monitoring.weekly-summary.cron:0 0 0 * * SUN}")`, en la zona horaria `America/Lima`, que invoca `CompileWeeklySummaryCommand` para cada Care Recipient con un dispositivo vinculado.
 
 #### 2.6.2.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.51 presenta las cuatro capas del Bounded Context **Health Monitoring**, su comunicación con la aplicación móvil y con el broker MQTT que entrega la telemetría del wearable, y la publicación de eventos de integración hacia Emergency & Alerting.
+La Figura 2.51 presenta las cuatro capas del Bounded Context **Health Monitoring**, su comunicación con las aplicaciones móviles, con el broker Eclipse Mosquitto que entrega la telemetría del wearable o del IoT Simulator y con la base de datos, y la publicación de eventos de integración hacia Emergency & Alerting.
 
 <a id="figura-2-51"></a>**Figura 2.51.** Diagrama de componentes del Bounded Context Health Monitoring
 
@@ -4254,7 +4240,7 @@ En esta sección se presenta la estructura interna del Bounded Context **Health 
 
 ##### 2.6.2.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.52 presenta la Domain Layer de **Health Monitoring**, con los agregados `VitalSignType`, `VitalSignThreshold`, `VitalSign`, `WearableDevice` y `HealthReport`, sus Value Objects y las interfaces de repositorio que los gestionan.
+El diagrama UML de la Figura 2.52 presenta la Domain Layer de **Health Monitoring**, con los agregados `VitalSign`, `WearableDevice` y `HealthReport`, la entidad `VitalSignSummary`, el catálogo `VitalSignType` con sus Value Objects y las interfaces de repositorio que los gestionan.
 
 <a id="figura-2-52"></a>**Figura 2.52.** Diagrama de clases de la Domain Layer de Health Monitoring
 
@@ -4263,7 +4249,7 @@ El diagrama UML de la Figura 2.52 presenta la Domain Layer de **Health Monitorin
 
 ##### 2.6.2.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.53 presenta el diseño de persistencia de **Health Monitoring**: `wearable_devices` registra los dispositivos asignados a cada persona bajo cuidado, `vital_sign_types` y `vital_sign_thresholds` definen el catálogo de signos vitales y sus umbrales, `vital_sign_readings` almacena cada lectura recibida y `health_reports` guarda los reportes generados.
+La Figura 2.53 presenta el diseño de persistencia de **Health Monitoring**: `wearable_devices` registra los dispositivos vinculados a cada persona bajo cuidado, `vital_sign_readings` almacena cada lectura recibida con el código de su tipo y `health_reports` guarda los reportes generados. El catálogo de tipos de signo vital y sus rangos vive en el dominio, por lo que no tiene tabla propia.
 
 <a id="figura-2-53"></a>**Figura 2.53.** Diagrama de base de datos de Health Monitoring
 
