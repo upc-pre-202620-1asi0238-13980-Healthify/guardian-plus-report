@@ -7170,29 +7170,27 @@ Implementa los mecanismos técnicos que permiten persistir la información del B
 
 ##### Inbound Infrastructure Adapters
 
-*   **WearableLocationAdapter**
-    *   Implementa el mecanismo técnico utilizado para recibir las ubicaciones provenientes del Wearable Device (mediante HTTP, MQTT u otro protocolo IoT).
-    *   Convierte el mensaje externo recibido en `WearableLocationMessage` y lo entrega al `WearableLocationInputPort`.
-    *   No contiene lógica de evaluación de geocercas.
+-   **WearableLocationAdapter**
+  -   Recibe la telemetría de ubicación del dispositivo/simulador mediante MQTT sobre WebSocket (broker Mosquitto, tópico `location`) y delega el procesamiento a `WearableLocationInputPort`.
+  -   Transforma la carga útil en `WearableLocationMessage` sin ejecutar lógica de evaluación de geocercas.
 
 ##### Outbound Infrastructure Adapters (Messaging)
 
-*   **MobilityEventPublisherAdapter**
-    *   Implementa el puerto de salida `MobilityEventOutputPort`.
-    *   Publica eventos de integración mediante el mecanismo de mensajería (Message Broker: RabbitMQ/Kafka).
-    *   Publica principalmente `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-    *   *Métodos:*
-        *   publish(SafeZoneViolationDetectedEvent event): void
+-   **MobilityEventPublisherAdapter**
+  -   Implementa `MobilityEventOutputPort` y publica eventos de integración en memoria mediante Spring Application Events (dado el despliegue en una única REST API; el puerto permite migrar a un bróker como RabbitMQ en el futuro).
+  -   Publica `SafeZoneViolationIntegrationEvent` (derivado de `SafeZoneViolationDetectedEvent`) hacia Emergency & Alerting.
+  -   *Métodos:*
+    -   publish(SafeZoneViolationDetectedEvent event): void
 
-*   **SafeZoneViolationIntegrationEvent**
-    *   Representación serializable del evento de integración enviado fuera del Bounded Context.
-    *   *Atributos:*
-        *   eventId: UUID
-        *   fragileCitizenId: UUID
-        *   safeZoneId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   detectedAt: Instant
+-   **SafeZoneViolationIntegrationEvent**
+  -   Evento de integración serializable emitido fuera del Bounded Context al detectarse la salida de una zona segura activa.
+  -   *Atributos:*
+    -   eventId: UUID
+    -   fragileCitizenId: UUID
+    -   safeZoneId: UUID
+    -   latitude: Double
+    -   longitude: Double
+    -   detectedAt: Instant
 
 ##### Infrastructure Configuration
 
