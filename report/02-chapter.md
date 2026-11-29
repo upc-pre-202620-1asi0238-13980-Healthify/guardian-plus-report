@@ -3382,7 +3382,7 @@ La Tabla 2.57 detalla cada relación del Context Map, con sus extremos, el patr�
 | IAM → Emergency & Alerting, Health Monitoring, Care Routines & Wellness, Mobility & Geofencing, Profile, Subscriptions | IAM | Los seis Bounded Contexts de negocio | **OHS** con **PL** | IAM provee autenticación y autorización mediante tokens de acceso estándar (JSON Web Tokens firmados) con un Published Language documentado. Los contextos descendentes validan la firma de los tokens y extraen el `UserId` y los roles sin consultar la base de datos de identidad en cada petición. |
 | Stripe → Subscriptions | Stripe (sistema externo) | Subscriptions | **ACL** | La gestión de pagos depende de las librerías oficiales del proveedor externo. En la arquitectura objetivo, Subscriptions contará con adaptadores (`PaymentWebhookController` y `PaymentProviderAdapter`) que traducirán los eventos de facturación de Stripe (`invoice.paid`, `customer.subscription.deleted`) a las transiciones de estado del agregado `Subscription` (`ACTIVE`, `CANCELLED`, `EXPIRED`). En la versión actual, `SimulatedPaymentProviderAdapter` simula los pagos sin conexión con Stripe (sección 2.6.3). |
 | Notification Providers → Emergency & Alerting | Notification Providers (sistema externo) | Emergency & Alerting | **ACL** | Emergency & Alerting despacha las notificaciones mediante adaptadores por canal (`PushNotificationProviderAdapter` y `SmsProviderAdapter`) y recibe el resultado de cada entrega en `NotificationDeliveryWebhookController`, de modo que los formatos de los proveedores de push y SMS no alcancen al modelo de alertas. |
-| Email Provider → IAM | Email Provider (sistema externo) | IAM | **ACL** | IAM envía los correos de verificación de cuenta, los códigos OTP y los enlaces de recuperación de contraseña mediante `EmailProviderAdapter`, ubicado en el paquete `infrastructure/notifications/adapters` (Figura 2.65), de modo que el proveedor de correo no alcance al modelo de identidad. |
+| Email Provider → IAM | Email Provider (sistema externo) | IAM | **ACL** | IAM envía los correos de verificación de cuenta, los códigos OTP y los enlaces de recuperación de contraseña mediante `BrevoEmailProviderAdapter`, ubicado en el paquete `infrastructure/notifications/adapters` (Figura 2.65), de modo que el proveedor de correo no alcance al modelo de identidad. |
 
 ### 2.5.3. Software Architecture
 
@@ -3395,7 +3395,7 @@ La vista de contexto representa la arquitectura objetivo de la solución. Las vi
 - **Pagos:** la arquitectura objetivo integra Stripe. En la versión actual, Subscriptions utiliza flujos de pago simulados (sección 2.6.3), sin conexión con Stripe.
 - **Aplicación móvil:** la arquitectura objetivo considera la aplicación nativa en Kotlin. En la versión actual, además de Kotlin, se desarrolla una versión en Flutter que consume la misma API y que todavía no cubre todo el alcance de la versión en Kotlin.
 - **Notificaciones:** las notificaciones push se envían mediante Firebase Cloud Messaging. El envío de SMS todavía se simula dentro de Emergency & Alerting, sin un proveedor externo.
-- **Identidad:** IAM envía los correos de verificación, los códigos OTP y los tokens de recuperación mediante la API transaccional de Brevo, y valida el acceso con Google mediante las claves públicas de Google. Ambos servicios son auxiliares de IAM y no se representan en las vistas de contexto y contenedores.
+- **Identidad:** IAM envía los correos de verificación, los códigos OTP y los tokens de recuperación mediante la API transaccional de Brevo, y valida el acceso con Google mediante las claves públicas de Google. Ninguno de los dos servicios aparece todavía en los diagramas de contexto y contenedores.
 - **Mapas:** en la versión actual el backend calcula las geocercas sin consultar Google Maps, y la aplicación en Kotlin muestra los mapas con OpenStreetMap.
 - **Comunicación directa:** mientras no exista una pulsera con cámara o audio bidireccional, la comunicación con la persona bajo cuidado se resuelve con la marcación telefónica nativa del smartphone (US23, escenario 3), sin un servicio de videollamada.
 
@@ -4205,7 +4205,7 @@ Implementa la persistencia técnica en PostgreSQL, la suscripción al broker MQT
 
 ##### Persistence JPA Entities
 
-*   `VitalSignPersistenceEntity`: Mapea la tabla `vital_sign_readings`. Columnas: `id`, `wearable_device_id`, `care_recipient_profile_id`, `vital_sign_type`, `value`, `measured_at`, `received_at`, `emitted_at`, `created_at`, `updated_at`. Los índices por dispositivo, tipo y fecha de medición y por Care Recipient, tipo y fecha de medición sostienen la detección de duplicados y la consulta de rachas.
+*   `VitalSignPersistenceEntity`: Mapea la tabla `vital_sign_readings`. Columnas: `id`, `wearable_device_id`, `care_recipient_profile_id`, `vital_sign_type`, `value`, `measured_at`, `received_at`, `emitted_at`, `created_at`, `updated_at`. Sus índices permiten detectar lecturas duplicadas y consultar las lecturas recientes de cada tipo.
 *   `WearableDevicePersistenceEntity`: Mapea la tabla `wearable_devices`. Columnas: `id`, `care_recipient_profile_id`, `serial_number` (único), `device_type`, `linked_at`, `created_at`, `updated_at`.
 *   `HealthReportPersistenceEntity`: Mapea la tabla `health_reports`. Columnas: `id`, `care_recipient_profile_id`, `generated_by_user_id`, `report_type`, `period_start`, `period_end`, `summary`, `generated_at`, `created_at`, `updated_at`. El campo `summary` (TEXT) persiste la serialización de `summaries` y `recurrentAnomaliesCount`; no existe una tabla `report_summaries` separada.
 
@@ -4221,7 +4221,7 @@ Implementa la persistencia técnica en PostgreSQL, la suscripción al broker MQT
 
 ##### Messaging (MQTT Anti-Corruption Layer)
 
-*   `VitalSignTelemetryMqttSubscriber`: Se suscribe al broker MQTT sobre WebSocket (`ws://…:9001`) en el tópico `guardian/vitals/+` con QoS 1 y se reconecta automáticamente. Solo se activa cuando `health-monitoring.telemetry.mqtt.enabled` es verdadero, como en el perfil `dev`.
+*   `VitalSignTelemetryMqttSubscriber`: Se suscribe al broker MQTT sobre WebSocket (puerto 9001) en el tópico `guardian/vitals/+` con QoS 1 y se reconecta automáticamente. Solo se activa cuando `health-monitoring.telemetry.mqtt.enabled` es verdadero, como en el perfil `dev`.
 *   `VitalSignTelemetryMessage`: Formato del mensaje publicado por el wearable o el IoT Simulator.
 *   `DetectVitalSignsCommandFromTelemetryMessageAssembler`: Traduce el mensaje de telemetría a `DetectVitalSignsCommand`.
 *   `VitalSignTelemetryMessageHandler`: Descarta mensajes que no son lecturas de signos vitales y despacha el comando al `VitalSignCommandService`.
@@ -7353,7 +7353,7 @@ Este contexto no requiere entidades internas: ambos agregados son de único nive
 
 ##### Value Objects
 
-*   **Email:** Encapsula el correo electrónico normalizado en minúsculas (`value: String`, máximo 254 caracteres). Invariante: formato válido según un subconjunto práctico de RFC 5322. Método: `matches(String other)`.
+*   **Email:** Encapsula el correo electrónico normalizado en minúsculas (`value: String`, máximo 254 caracteres). Invariante: formato de correo válido. Método: `matches(String other)`.
 *   **GoogleSubject:** Identificador estable de la cuenta de Google (`value: String`, máximo 255 caracteres).
 *   **HashedPassword:** Encapsula el hash irreversible de la contraseña (`hash: String`). Nunca expone ni acepta la contraseña en texto plano fuera del `PasswordHasher`.
 *   **HashedSecret:** Encapsula el hash irreversible de un secreto de vida corta (`hash: String`), utilizado para los códigos OTP y para el token de recuperación.
