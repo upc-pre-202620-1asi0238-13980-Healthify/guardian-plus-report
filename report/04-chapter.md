@@ -2539,6 +2539,149 @@ Durante el Sprint 2 el equipo trabajó en los repositorios de los Web Services, 
 
 ![flutter-app-insights](../assets/images/chatper4/sprint2/insights/flutter-app-insights.png)
 
+### 4.2.3. Sprint 3
+
+#### 4.2.3.1. Sprint Planning 3
+
+#### 4.2.3.2. Aspect Leaders and Collaborators
+
+#### 4.2.3.3. Sprint Backlog 3
+
+#### 4.2.3.4. Development Evidence for Sprint Review
+En esta sección se registran los commits que implementan el alcance del Sprint 3 en cada repositorio. Para los Bounded Contexts con mayor volumen de cambios se presentan los commits más representativos por funcionalidad. En guardian-plus-mobile-app-flutter se integraron los flujos de autenticación (Google Sign-In, OTP y recuperación de contraseña), perfil y preferencias, movilidad y geoperimetraje, contexto de alertas de emergencia y localización bilingüe de rutinas de cuidado. En guardian-plus-platform se incorporaron la desvinculación de wearables, el envío de recordatorios de citas vía FCM y el catálogo de planes de suscripción.
+
+<a id="tabla-X-XX"></a>**Tabla x.xx.** Commits de Web Services y Flutter
+
+##### Mobile App (Flutter)
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 5a04a02 | feat(profile): add profile and settings screens | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | b04bd66 | feat(profile): add personal data and care management flows | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 6eb652c | feat(profile): add language and accessibility preferences | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 591aa44 | feat(profile): integrate profile navigation with app shell | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 634d526 | feat(auth): add IAM authentication data layer | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 6b4f3ab | feat(auth): wire persistent session and bearer authentication | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | b04326e | feat(auth): add sign-in use cases and care context loading | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 816110a | feat(auth): connect login otp and session start flow | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | ebd1ff4 | feat(auth): add user registration and email verification flow | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | dd7fac8 | feat(profile): add account onboarding flow | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | a5cd30d | fix(profile): initialize user preferences before updates | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | b3578f1 | feat(profile): apply persisted accessibility preferences | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `origin/feat/profile-subscriptions-flutter, feat/profile-subscriptions-flutter` | 4d5c99c | feat(profile): connect home avatar with profile | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 85632d7 | feat(mobility-geofencing): add PATCH method to ApiClient and handle empty responses for DELETE/PATCH | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 4b17077 | feat(mobility-geofencing): add unit tests for StartCallUseCase and safe zone functionalities | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | e54926f | feat(mobility-geofencing): add unit tests for PerimeterMonitor functionality | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 76d02a3 | feat(mobility-geofencing): add comprehensive unit tests for mobility mappers functionality | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 2a18369 | feat(mobility-geofencing): implement SafeZonesViewModel and state management for safe zones | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 7ffacdc | feat(mobility-geofencing): add SafeZoneEditorPage for creating and editing safe zones | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 939f9f3 | feat(mobility-geofencing): implement SafeZonesPage for managing safe zones with map and list view | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 31910e8 | feat(mobility-geofencing): add PerimeterMonitoringViewModel and state management for perimeter monitoring | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 60184bc | feat(mobility-geofencing): add PerimeterMonitoringPage for real-time perimeter monitoring and alerts | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 9effaf7 | feat(mobility-geofencing): add LocationHistoryPage for displaying location history of care recipients | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 3e494cc | feat(mobility-geofencing): add ZonesMap for displaying safe zones on OpenStreetMap | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 0d5e7f1 | feat(mobility-geofencing): add MobilityErrorState widget for error handling and time formatting utilities | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 7e6a154 | feat(mobility-geofencing): implement LocationTrackingRepository and CommunicationRepository for location and call management | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 5e1fbdb | feat(mobility-geofencing): add CallPage for direct communication with call management features | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 064cbcf | feat(mobility-geofencing): add JSON mappers for LocationReading, MobilityStatus, SafeZone, and CallSession | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 014c94a | feat(mobility-geofencing): implement MobilityGeofencingApi for location tracking and communication features | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | a3130fc | feat(mobility-geofencing): add PerimeterEvent and PerimeterMonitor classes for perimeter tracking logic | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 4b09603 | feat(mobility-geofencing): add LocationReading and MobilityStatus classes for GPS and perimeter tracking | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | bbe48ca | feat(mobility-geofencing): add CommunicationCapability, CallType, CallStatus enums and DeviceCapabilities, CallSession, CallLogEntry classes for communication features | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | a672663 | feat(mobility-geofencing): add use cases for location tracking and safe zone management | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | a36cac3 | feat(mobility-geofencing): add communication use cases for device capabilities, call management, and haptic alerts | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 93c730b | feat(mobility-geofencing): integrate video call and location monitoring features in home page | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `origin/feat/mobilitygeofencing, feat/mobilitygeofencing` | e9a9cd4 | refactor(mobility-geofencing): clean up comments in mobility_geofencing_dependencies.dart | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 1d2fba9 | feat(profile): add localized profile and subscription status flows | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | dd3597e | feat(emergency-alerting): add alert context domain and use case | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | 15893e8 | feat(emergency-alerting): read alert context from health monitoring and mobility | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | f43ea61 | feat(emergency-alerting): show vital signs and location in the alert detail | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | d4c38dc | test(emergency-alerting): cover the alert context repository and place names | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | fb79b06 | feat(emergency-alerting): add Spanish and English texts of emergency alerting | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | 3a33855 | feat(emergency-alerting): localize the emergency alerting screens | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | be80425 | test(emergency-alerting): cover the alert screens in English | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | becdc87 | feat(mobility-geofencing): integrate perimeter monitoring page into main navigation | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 4b70ec2 | fix(call): update unanswered log message to include timeout duration in Spanish | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 122ff48 | fix(safe-zone): change execute method return type to void in SaveSafeZoneUseCase | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | ebbcfd4 | refactor(mobility): update method return types and JSON mappings for safe zones and calls | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | f282ab1 | feat(mobility): enhance status display with localized labels and improve JSON handling | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 78df88f | fix(mobility): improve error handling and logging in perimeter and safe zones view models | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | d1b6a23 | refactor(mobility): update call handling and improve test coverage for location and communication resources | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | f790019 | fix(mobility): improve logging for unanswered calls and refine safe zone creation tests | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 243fa74 | feat(mobility-geofencing): integrate perimeter monitoring page into main navigation | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | f1a8e8a | fix(call): update unanswered log message to include timeout duration in Spanish | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 6a95bbe | fix(safe-zone): change execute method return type to void in SaveSafeZoneUseCase | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | def8fda | refactor(mobility): update method return types and JSON mappings for safe zones and calls | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 490e1de | feat(mobility): enhance status display with localized labels and improve JSON handling | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 340e368 | fix(mobility): improve error handling and logging in perimeter and safe zones view models | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 43aa9f9 | refactor(mobility): update call handling and improve test coverage for location and communication resources | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 2c7ca74 | fix(mobility): improve logging for unanswered calls and refine safe zone creation tests | 2026-11-24 |
+| guardian-plus-platform | `feat/subscriptions` | fdae055 | feat(subscriptions): expose plan catalog and seed subscription plans | 2026-11-25 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e3c3707 | feat(auth): add password reset and email availability endpoints to the IAM data layer | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | d425da3 | feat(auth): add password reset and email availability use cases | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 302d606 | feat(auth): add Spanish and English texts of sign-up, OTP and password recovery | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | b10f023 | feat(auth): add shared layout and form components of the auth screens | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | c55fa0f | feat(auth): localize the validation messages of the auth forms | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 955a96e | refactor(auth): rebuild the OTP verification screen after the prototype | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | d7d82c8 | feat(auth): check email availability before creating the account | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 51b4fbf | refactor(auth): rebuild the sign-up screen after the prototype | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e8c1bfa | feat(auth): add password recovery view models | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 08d20f6 | feat(auth): add forgot password and reset password screens | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e4971ad | feat(auth): open password recovery from the login | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 02ef8a2 | refactor(auth): remove texts of the replaced sign-up and OTP screens | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | dcafff4 | test(auth): cover email masking and validation | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | ce12313 | test(auth): cover the sign-up and password recovery view models | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 141d693 | test(auth): cover the OTP verification screen | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 946b159 | build(deps): add google_sign_in | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | bfe6c14 | feat(auth): exchange the Google ID token for a platform session | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 2e11684 | feat(auth): sign in with Google from the login | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 09e865e | test(auth): cover the Google sign-in | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | c01ba7d | fix(auth): show an error when Google rejects the picked account | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 28e0e2c | feat(auth): sign up with Google from the sign-up screen | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e5af9ae | test(auth): cover the sign-up with Google | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 0a0b652 | feat(auth): keep the full name typed at sign-up | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 550c6e8 | fix(profile): prefill the onboarding with the sign-up name | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 2c3f16c | test(profile): cover the sign-up name prefill | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 67f3843 | feat(auth): get the signed-in account from the platform | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 63a79fe | feat(profile): resolve the signed-in account through the platform | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 5f05ff0 | feat(profile): show the account email in personal data | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | eb6557e | test(profile): cover the signed-in account lookup | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | f38d373 | feat(care-routines): add the routine policies and whole days of supply to the domain | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 6be5806 | feat(l10n): add the Care Routines & Wellness texts in Spanish and English | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 422dbab | refactor(care-routines): localize the shared labels, dates and messages | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 89694c6 | feat(care-routines): localize the routines overview | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | c593092 | feat(care-routines): localize medication and take the reissue time from the policy | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 8a4c5f8 | feat(care-routines): localize medical appointments | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 566f17d | feat(care-routines): localize light activity | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 0c92d04 | feat(care-routines): localize hydration and document its default plan | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 81b7ef5 | fix(care-routines): show the night's real interruptions on fragmented sleep | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 03d1680 | feat(care-routines): localize inactivity | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | a72da69 | feat(care-routines): localize medication stock | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | de0f902 | test(care-routines): cover repositories, screen states and both languages | 2026-11-28 |
+| guardian-plus-platform | `feat/health-monitoring` | 7ae7564 | feat(health-monitoring): add the unlink wearable device command | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | e70715f | feat(health-monitoring): delete wearable devices from the repository | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | 3e41361 | feat(health-monitoring): unlink wearable devices in the command service | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | 0e88f76 | feat(health-monitoring): add the unlink wearable device endpoint | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | 533aefd | test(health-monitoring): cover unlinking wearable devices | 2026-11-12 |
+| guardian-plus-platform | `feat/profile` | 48ec9e3 | feat(profile): add the profile context facade | 2026-11-12 |
+| guardian-plus-platform | `feat/profile` | 38ac332 | test(profile): cover the profile context facade | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | 366aa35 | feat(emergency-alerting): read caregivers through the profile context facade | 2026-11-12 |
+| guardian-plus-platform | `feat/care-routines-wellness` | 6153a07 | feat(care-routines-wellness): publish an integration event when an appointment reminder is issued | 2026-11-12 |
+| guardian-plus-platform | `feat/care-routines-wellness` | f3f82c9 | test(care-routines-wellness): cover the appointment reminder integration event | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | 2884c81 | feat(emergency-alerting): send appointment reminders to every caregiver | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | cc5b205 | feat(emergency-alerting): push appointment reminders through FCM | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | 823a513 | test(emergency-alerting): cover appointment reminder push notifications | 2026-11-12 |
+
+#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+#### 4.2.3.6. Execution Evidence for Sprint Review
+
+#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+#### 4.2.3.9. Team Collaboration Insights during Sprint
+
+
 ## 4.3. Validation Interviews
 
 En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
