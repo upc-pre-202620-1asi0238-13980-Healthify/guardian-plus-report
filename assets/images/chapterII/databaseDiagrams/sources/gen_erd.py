@@ -5,13 +5,13 @@ import subprocess, sys, os
 # (columna, tipo, marca)  marca: PK | FK | UQ | FK/UQ | ''
 SCHEMA = {
  "IAM": {
-  "user_accounts": [("id","UUID","PK"),("email","VARCHAR(255)","UQ"),("password_hash","VARCHAR(255)",""),
-    ("email_verified","BOOLEAN",""),("two_factor_enabled","BOOLEAN",""),("status","VARCHAR(30)",""),
+  "user_accounts": [("id","UUID","PK"),("email","VARCHAR(254)","UQ"),("password_hash","VARCHAR(100)",""),
+    ("email_verified","BOOLEAN",""),("status","VARCHAR(30)",""),("password_reset_token_hash","VARCHAR(64)","UQ"),
+    ("password_reset_token_expires_at","TIMESTAMP",""),("google_subject","VARCHAR(255)","UQ"),
     ("created_at","TIMESTAMP",""),("updated_at","TIMESTAMP","")],
-  "otp_codes": [("id","UUID","PK"),("user_id","UUID","FK"),("code_hash","VARCHAR(255)",""),
-    ("purpose","VARCHAR(30)",""),("expires_at","TIMESTAMP",""),("used_at","TIMESTAMP",""),("created_at","TIMESTAMP","")],
-  "password_reset_tokens": [("id","UUID","PK"),("user_id","UUID","FK"),("token_hash","VARCHAR(255)",""),
-    ("expires_at","TIMESTAMP",""),("used_at","TIMESTAMP",""),("created_at","TIMESTAMP","")],
+  "otp_codes": [("id","UUID","PK"),("user_account_id","UUID","FK"),("code_hash","VARCHAR(64)",""),
+    ("purpose","VARCHAR(30)",""),("expires_at","TIMESTAMP",""),("used_at","TIMESTAMP",""),("failed_attempts","INT",""),
+    ("created_at","TIMESTAMP",""),("updated_at","TIMESTAMP","")],
  },
  "PROFILE": {
   "user_profiles": [("id","UUID","PK"),("user_id","UUID","FK"),("first_name","VARCHAR(100)",""),
@@ -43,16 +43,13 @@ SCHEMA = {
  },
  "HEALTH MONITORING": {
   "wearable_devices": [("id","UUID","PK"),("care_recipient_profile_id","UUID","FK"),("serial_number","VARCHAR(100)","UQ"),
-    ("device_type","VARCHAR(50)",""),("status","VARCHAR(30)",""),("assigned_at","TIMESTAMP",""),
-    ("created_at","TIMESTAMP",""),("updated_at","TIMESTAMP","")],
-  "vital_sign_types": [("id","UUID","PK"),("code","VARCHAR(50)","UQ"),("name","VARCHAR(100)",""),("unit","VARCHAR(30)","")],
+    ("device_type","VARCHAR(30)",""),("linked_at","TIMESTAMP",""),("created_at","TIMESTAMP",""),("updated_at","TIMESTAMP","")],
   "vital_sign_readings": [("id","UUID","PK"),("wearable_device_id","UUID","FK"),("care_recipient_profile_id","UUID","FK"),
-    ("vital_sign_type_id","UUID","FK"),("value","DECIMAL(10,2)",""),("measured_at","TIMESTAMP",""),("received_at","TIMESTAMP","")],
-  "vital_sign_thresholds": [("id","UUID","PK"),("care_recipient_profile_id","UUID","FK"),("vital_sign_type_id","UUID","FK"),
-    ("minimum_value","DECIMAL(10,2)",""),("maximum_value","DECIMAL(10,2)",""),("required_consecutive_hits","INT",""),
-    ("active","BOOLEAN",""),("created_at","TIMESTAMP",""),("updated_at","TIMESTAMP","")],
+    ("vital_sign_type","VARCHAR(20)",""),("value","DECIMAL(12,3)",""),("measured_at","TIMESTAMP",""),("received_at","TIMESTAMP",""),
+    ("emitted_at","TIMESTAMP",""),("created_at","TIMESTAMP",""),("updated_at","TIMESTAMP","")],
   "health_reports": [("id","UUID","PK"),("care_recipient_profile_id","UUID","FK"),("generated_by_user_id","UUID","FK"),
-    ("report_type","VARCHAR(30)",""),("period_start","DATE",""),("period_end","DATE",""),("summary","TEXT",""),("generated_at","TIMESTAMP","")],
+    ("report_type","VARCHAR(30)",""),("period_start","DATE",""),("period_end","DATE",""),("summary","TEXT",""),("generated_at","TIMESTAMP",""),
+    ("created_at","TIMESTAMP",""),("updated_at","TIMESTAMP","")],
  },
  "EMERGENCY &amp; ALERTING": {
   "alerts": [("id","UUID","PK"),("care_recipient_profile_id","UUID","FK"),("source_type","VARCHAR(40)",""),
@@ -107,7 +104,6 @@ SCHEMA = {
 # (tabla_padre, tabla_hija, cardinalidad_hija)
 RELS = [
  ("user_accounts","otp_codes","N"),
- ("user_accounts","password_reset_tokens","N"),
  ("user_accounts","user_profiles","0..1"),
  ("user_accounts","user_preferences","0..1"),
  ("user_accounts","care_recipient_profiles","N"),
@@ -123,9 +119,6 @@ RELS = [
  ("care_recipient_profiles","wearable_devices","N"),
  ("wearable_devices","vital_sign_readings","N"),
  ("care_recipient_profiles","vital_sign_readings","N"),
- ("vital_sign_types","vital_sign_readings","N"),
- ("care_recipient_profiles","vital_sign_thresholds","N"),
- ("vital_sign_types","vital_sign_thresholds","N"),
  ("care_recipient_profiles","health_reports","N"),
  ("user_accounts","health_reports","N"),
  ("care_recipient_profiles","alerts","N"),
@@ -166,14 +159,15 @@ def table_node(name, cols, external=False):
     return '  "%s" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3">%s</TABLE>>];' % (
         name, "".join(rows))
 
-def build(path, contexts, include_external=True, rankdir="TB", title=None):
+def build(path, contexts, include_external=True, rankdir="TB", title=None, parents_only=False):
     tables = {t: c for ctx in contexts for t, c in SCHEMA[ctx].items()}
     ext = {}
     if include_external:
         for ctx, ts in SCHEMA.items():
             if ctx in contexts: continue
             for t, c in ts.items():
-                if any((p == t and h in tables) or (h == t and p in tables) for p, h, _ in RELS):
+                # parents_only: show only the external tables this context references, not the ones referencing it
+                if any((p == t and h in tables) or (not parents_only and h == t and p in tables) for p, h, _ in RELS):
                     ext[t] = c
     out = ["digraph ERD {", '  graph [rankdir=%s, splines=ortho, nodesep=0.45, ranksep=0.9, fontname="Helvetica", bgcolor="white"];' % rankdir,
            '  node [shape=plaintext, fontname="Helvetica", fontsize=11];',
@@ -210,10 +204,12 @@ if __name__ == "__main__":
       ("care-routines-db.dot", "care-routines-db.png", ["CARE ROUTINES &amp; WELLNESS"], True, "LR", None, "dot", "ortho"),
       ("mobility-db.dot", "mobility-db.png", ["MOBILITY &amp; GEOFENCING"], True, "LR", None, "dot", "ortho"),
       ("emergency-alerting-db.dot", "emergency-alerting-db.png", ["EMERGENCY &amp; ALERTING"], True, "LR", None, "dot", "ortho"),
+      ("health-monitoring-db.dot", "health-monitoring-db.png", ["HEALTH MONITORING"], True, "LR", None, "dot", "ortho", True),
+      ("iam-db.dot", "iam-db.png", ["IAM"], True, "LR", None, "dot", "ortho", True),
     ]
-    for dot, png, ctxs, ext, rankdir, title, engine, splines in jobs:
+    for dot, png, ctxs, ext, rankdir, title, engine, splines, *parents_only in jobs:
         dp, pp = os.path.join(base, dot), os.path.join(base, png)
-        build(dp, ctxs, ext, rankdir, title)
+        build(dp, ctxs, ext, rankdir, title, bool(parents_only and parents_only[0]))
         if splines != "ortho":
             src = open(dp, encoding="utf-8").read().replace("splines=ortho", "splines=" + splines)
             open(dp, "w", encoding="utf-8").write(src)
