@@ -228,6 +228,16 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
       - [4.2.2.7. Services Documentation Evidence for Sprint Review](04-chapter.md#4227-services-documentation-evidence-for-sprint-review)
       - [4.2.2.8. Software Deployment Evidence for Sprint Review](04-chapter.md#4228-software-deployment-evidence-for-sprint-review)
       - [4.2.2.9. Team Collaboration Insights during Sprint](04-chapter.md#4229-team-collaboration-insights-during-sprint)
+    - [4.2.3. Sprint 3](04-chapter.md#423-sprint-3)
+      - [4.2.3.1. Sprint Planning 3](04-chapter.md#4231-sprint-planning-3)
+      - [4.2.3.2. Aspect Leaders and Collaborators](04-chapter.md#4232-aspect-leaders-and-collaborators)
+      - [4.2.3.3. Sprint Backlog 3](04-chapter.md#4233-sprint-backlog-3)
+      - [4.2.3.4. Development Evidence for Sprint Review](04-chapter.md#4234-development-evidence-for-sprint-review)
+      - [4.2.3.5. Testing Suite Evidence for Sprint Review](04-chapter.md#4235-testing-suite-evidence-for-sprint-review)
+      - [4.2.3.6. Execution Evidence for Sprint Review](04-chapter.md#4236-execution-evidence-for-sprint-review)
+      - [4.2.3.7. Services Documentation Evidence for Sprint Review](04-chapter.md#4237-services-documentation-evidence-for-sprint-review)
+      - [4.2.3.8. Software Deployment Evidence for Sprint Review](04-chapter.md#4238-software-deployment-evidence-for-sprint-review)
+      - [4.2.3.9. Team Collaboration Insights during Sprint](04-chapter.md#4239-team-collaboration-insights-during-sprint)
   - [4.3. Validation Interviews](04-chapter.md#43-validation-interviews)
     - [4.3.1. Diseño de Entrevistas](04-chapter.md#431-diseño-de-entrevistas)
     - [4.3.2. Registro de Entrevistas](04-chapter.md#432-registro-de-entrevistas)
@@ -445,9 +455,6 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.104. Datos generales de la evaluación heurística](04-chapter.md#tabla-4-104)
 - [Tabla 4.105. Escala de severidad de la evaluación heurística](04-chapter.md#tabla-4-105)
 - [Tabla 4.106. Resumen de problemas de la evaluación heurística](04-chapter.md#tabla-4-106)
-
-**Conclusiones**
-
 - [Tabla 4.107. Video About-the-Product](04-chapter.md#tabla-4-107)
 - [Tabla 4.108. Pauta de secuencias del video About-the-Team](04-chapter.md#tabla-4-108)
 - [Tabla 4.109. Video About-the-Team](04-chapter.md#tabla-4-109)
@@ -654,9 +661,6 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.43. Panel Buscar y filtrar del módulo de Salud](04-chapter.md#figura-4-43)
 - [Figura 4.44. Pantalla Exportar expediente](04-chapter.md#figura-4-44)
 - [Figura 4.45. Pantalla Sueño del módulo de Rutinas](04-chapter.md#figura-4-45)
-
-**Conclusiones**
-
 - [Figura 4.46. Video About-the-Product de Guardian+](04-chapter.md#figura-4-46)
 - [Figura 4.47. Video About-the-Team de Guardian+](04-chapter.md#figura-4-47)
 
