@@ -42,10 +42,10 @@ u202319404 - Sanchez Cuadrado, Juan Antonio
 
 | Versión | Fecha | Autor | Descripción de modificación |
 |---|---|---|---|
-| 1.0 | 16/09/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó la documentación relacionada a la investigación inicial de la problemática y el planteamiento de la solución. Asimismo, se agrego el diseño inicial basado en Domain Driven Design del Backend  |
+| 1.0 | 16/09/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó la documentación relacionada a la investigación inicial de la problemática y el planteamiento de la solución. Asimismo, se agregó el diseño inicial basado en Domain Driven Design del Backend  |
 | 2.0 | 05/10/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó el Capítulo III con la guía de estilos, la arquitectura de información, el diseño de la Landing Page y el prototipado de la aplicación móvil. Se agregó el Capítulo IV con la configuración del entorno de desarrollo, la gestión del código fuente, la configuración del despliegue y la implementación del Sprint 1. Asimismo, se corrigieron las User Stories y la coherencia de los Bounded Contexts del Capítulo II según la retroalimentación del AV1 |
 | 3.0 | 10/10/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se atendieron las observaciones de la revisión previa a la entrega. En formato: cada capítulo inicia en una nueva página, se homologó la presentación de los integrantes y de los Bounded Contexts, se agregó texto introductorio a cada sección y se numeraron y referenciaron las figuras y tablas, con sus índices. En Domain-Driven Design: se mejoró la presentación del EventStorming, del Domain Message Flow Modelling, de los Bounded Context Canvases (V5) y del Context Mapping según las guías de DDD Crew. Asimismo, se completaron las evidencias de ejecución y de documentación de los Web Services del Sprint 1, las entrevistas de validación y las conclusiones |
-| 4.0 | 13/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | En la aplicación en Kotlin se completaron 7 de las 9 User Stories comprometidas en el Sprint 2 (26 de 31 Story Points), con US10 en progreso y US20 sin iniciar, y la aplicación en Flutter alcanzó 18 de las 47 pantallas de la versión en Kotlin (38 %). De la misma manera, se agregó el Sprint 2 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación y despliegue de los Web Services, y los insights de colaboración del equipo. Asimismo, se agregaron las entrevistas de validación de la aplicación móvil, los videos de evidencia de ejecución, el video About-the-Product, la primera version del video about-the-team, se alineó la documentación del Bounded Context Subscriptions con el backend y se actualizaron el Student Outcome y los Project Report Collaboration Insights para el AV2 |
+| 4.0 | 13/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | En la aplicación en Kotlin se completaron 7 de las 9 User Stories comprometidas en el Sprint 2 (26 de 31 Story Points), con US10 en progreso y US20 sin iniciar, y la aplicación en Flutter alcanzó 18 de las 47 pantallas de la versión en Kotlin (38 %). De la misma manera, se agregó el Sprint 2 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación y despliegue de los Web Services, y los insights de colaboración del equipo. Asimismo, se agregaron las entrevistas de validación de la aplicación móvil, los videos de evidencia de ejecución, el video About-the-Product, la primera versión del video About-the-Team, se alineó la documentación del Bounded Context Subscriptions con el backend y se actualizaron el Student Outcome y los Project Report Collaboration Insights para el AV2 |
 
 # Project Report Collaboration Insights
 
@@ -228,6 +228,16 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
       - [4.2.2.7. Services Documentation Evidence for Sprint Review](#4227-services-documentation-evidence-for-sprint-review)
       - [4.2.2.8. Software Deployment Evidence for Sprint Review](#4228-software-deployment-evidence-for-sprint-review)
       - [4.2.2.9. Team Collaboration Insights during Sprint](#4229-team-collaboration-insights-during-sprint)
+    - [4.2.3. Sprint 3](#423-sprint-3)
+      - [4.2.3.1. Sprint Planning 3](#4231-sprint-planning-3)
+      - [4.2.3.2. Aspect Leaders and Collaborators](#4232-aspect-leaders-and-collaborators)
+      - [4.2.3.3. Sprint Backlog 3](#4233-sprint-backlog-3)
+      - [4.2.3.4. Development Evidence for Sprint Review](#4234-development-evidence-for-sprint-review)
+      - [4.2.3.5. Testing Suite Evidence for Sprint Review](#4235-testing-suite-evidence-for-sprint-review)
+      - [4.2.3.6. Execution Evidence for Sprint Review](#4236-execution-evidence-for-sprint-review)
+      - [4.2.3.7. Services Documentation Evidence for Sprint Review](#4237-services-documentation-evidence-for-sprint-review)
+      - [4.2.3.8. Software Deployment Evidence for Sprint Review](#4238-software-deployment-evidence-for-sprint-review)
+      - [4.2.3.9. Team Collaboration Insights during Sprint](#4239-team-collaboration-insights-during-sprint)
   - [4.3. Validation Interviews](#43-validation-interviews)
     - [4.3.1. Diseño de Entrevistas](#431-diseño-de-entrevistas)
     - [4.3.2. Registro de Entrevistas](#432-registro-de-entrevistas)
@@ -445,9 +455,6 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.104. Datos generales de la evaluación heurística](#tabla-4-104)
 - [Tabla 4.105. Escala de severidad de la evaluación heurística](#tabla-4-105)
 - [Tabla 4.106. Resumen de problemas de la evaluación heurística](#tabla-4-106)
-
-**Conclusiones**
-
 - [Tabla 4.107. Video About-the-Product](#tabla-4-107)
 - [Tabla 4.108. Pauta de secuencias del video About-the-Team](#tabla-4-108)
 - [Tabla 4.109. Video About-the-Team](#tabla-4-109)
@@ -516,21 +523,21 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 2.51. Diagrama de componentes del Bounded Context Health Monitoring](#figura-2-51)
 - [Figura 2.52. Diagrama de clases de la Domain Layer de Health Monitoring](#figura-2-52)
 - [Figura 2.53. Diagrama de base de datos de Health Monitoring](#figura-2-53)
-- [Figura 2.55. Diagrama de clases de la Domain Layer de Subscriptions](#figura-2-55)
-- [Figura 2.56. Diagrama de base de datos de Subscriptions](#figura-2-56)
-- [Figura 2.57. Diagrama de componentes del Bounded Context Profile](#figura-2-57)
-- [Figura 2.58. Diagrama de clases de la Domain Layer de Profile](#figura-2-58)
-- [Figura 2.59. Diagrama de base de datos de Profile](#figura-2-59)
-- [Figura 2.60. Diagrama de componentes del Bounded Context Care Routines & Wellness](#figura-2-60)
-- [Figura 2.61. Diagrama de clases de la Domain Layer de Care Routines & Wellness](#figura-2-61)
-- [Figura 2.62. Diagrama de base de datos de Care Routines & Wellness](#figura-2-62)
-- [Figura 2.63. Diagrama de componentes del Bounded Context Mobility & Geofencing](#figura-2-63)
-- [Figura 2.64. Diagrama de clases de la Domain Layer de Mobility & Geofencing](#figura-2-64)
-- [Figura 2.65. Diagrama de base de datos de Mobility & Geofencing](#figura-2-65)
-- [Figura 2.66. Diagrama de componentes del Bounded Context IAM](#figura-2-66)
-- [Figura 2.67. Diagrama de clases de la Domain Layer de IAM](#figura-2-67)
-- [Figura 2.68. Diagrama de base de datos de IAM](#figura-2-68)
-- [Figura 2.69. Esquema físico consolidado de la base de datos de Guardian+](#figura-2-69)
+- [Figura 2.54. Diagrama de clases de la Domain Layer de Subscriptions](#figura-2-54)
+- [Figura 2.55. Diagrama de base de datos de Subscriptions](#figura-2-55)
+- [Figura 2.56. Diagrama de componentes del Bounded Context Profile](#figura-2-56)
+- [Figura 2.57. Diagrama de clases de la Domain Layer de Profile](#figura-2-57)
+- [Figura 2.58. Diagrama de base de datos de Profile](#figura-2-58)
+- [Figura 2.59. Diagrama de componentes del Bounded Context Care Routines & Wellness](#figura-2-59)
+- [Figura 2.60. Diagrama de clases de la Domain Layer de Care Routines & Wellness](#figura-2-60)
+- [Figura 2.61. Diagrama de base de datos de Care Routines & Wellness](#figura-2-61)
+- [Figura 2.62. Diagrama de componentes del Bounded Context Mobility & Geofencing](#figura-2-62)
+- [Figura 2.63. Diagrama de clases de la Domain Layer de Mobility & Geofencing](#figura-2-63)
+- [Figura 2.64. Diagrama de base de datos de Mobility & Geofencing](#figura-2-64)
+- [Figura 2.65. Diagrama de componentes del Bounded Context IAM](#figura-2-65)
+- [Figura 2.66. Diagrama de clases de la Domain Layer de IAM](#figura-2-66)
+- [Figura 2.67. Diagrama de base de datos de IAM](#figura-2-67)
+- [Figura 2.68. Esquema físico consolidado de la base de datos de Guardian+](#figura-2-68)
 
 **Capítulo III: Solution UI/UX Design**
 
@@ -654,9 +661,6 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.43. Panel Buscar y filtrar del módulo de Salud](#figura-4-43)
 - [Figura 4.44. Pantalla Exportar expediente](#figura-4-44)
 - [Figura 4.45. Pantalla Sueño del módulo de Rutinas](#figura-4-45)
-
-**Conclusiones**
-
 - [Figura 4.46. Video About-the-Product de Guardian+](#figura-4-46)
 - [Figura 4.47. Video About-the-Team de Guardian+](#figura-4-47)
 
@@ -697,7 +701,7 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 <em>AV1:</em> Identifiqué al público objetivo al que va dirigido el producto: cuidadores y familiares. Las entrevistas que realicé me permitieron transformar sus necesidades en requerimientos funcionales. Además, elaboré la descripción de la startup y diseñé un bounded context de Mobility & Geofencing, complementado con sesiones de event storming, canvas estratégico y la aplicación de Tactical Domain Driven Design dividido en capas (interface, domain, application, infrastructure). Finalmente, desarrollé diagramas de base de datos y modelos arquitectónicos C4, lo que me exigió investigar y aplicar herramientas de modelado avanzadas. Estas actividades reflejan mi capacidad de aprender de manera autónoma y aplicar ese aprendizaje en la práctica.<br>
 <em>TB1:</em> Me encargué de diseñar la interfaz (wireframes, mock-ups y flujos) del Bounded Context Mobility & Geofencing, teniendo en cuenta la arquitectura de información, nuestras User Stories y sus criterios de aceptación para cumplir cada user goal. Además, participé en la implementación de este contexto en el backend, integrado con la arquitectura por capas definida con DDD. También apoyé en el apartado Development Evidence for Sprint Review, documentando las evidencias del avance del proyecto (Web Services, Landing Page y aplicación móvil).<br>
 
-<em>AV2:</em> Se terminó de implementar y completar al 100% el bounded context de Mobility & Geofencing tanto en el backend (Spring Boot con arquitectura DDD/Hexagonal) como en la aplicación móvil nativa (Android con Kotlin, Jetpack Compose y Clean Architecture de 4 capas). Durante esta etapa profundicé e incorporé conocimientos en integración de mapas interactivos en tiempo real (OSMDroid) para el trazado de perímetros de geocercas, navegación Type-Safe en Compose e inyección de dependencias con Hilt. Asimismo, desarrollé de punta a punta la funcionalidad de comunicación directa con el ciudadano bajo cuidado (US-23), aplicando evaluación dinámica de capacidades de hardware de la pulsera (videollamada, degradación automática a llamada de voz, verificación de estado con marcación alternativa y control de timeout con registro en bitácora persistente)
+<em>AV2:</em> Implementé el bounded context de Mobility & Geofencing en el backend (Spring Boot con arquitectura DDD/Hexagonal) y en la aplicación móvil nativa (Android con Kotlin, Jetpack Compose y Clean Architecture de 4 capas), con las pantallas de ubicación y zonas seguras conectadas a los Web Services; las geocercas múltiples (US28) quedaron en progreso para el Sprint 3. Durante esta etapa profundicé e incorporé conocimientos en integración de mapas interactivos en tiempo real (OSMDroid) para el trazado de perímetros de geocercas, navegación Type-Safe en Compose e inyección de dependencias con Hilt. Asimismo, avancé la funcionalidad de comunicación directa con la persona bajo cuidado (US23), que quedó en progreso para el Sprint 3, aplicando evaluación dinámica de capacidades de hardware de la pulsera (videollamada, degradación automática a llamada de voz, verificación de estado con marcación alternativa y control de timeout con registro en bitácora persistente)
 <br><br>
 <strong>López Monroy, Rodrigo Alfredo</strong><br>
 <em>AV1:</em> Apliqué Domain-Driven Design en sus dos niveles para diseñar el Bounded Context Emergency & Alerting, que es el Core Domain de Guardian+. En lo estratégico partí del EventStorming para delimitar el contexto y armar su Bounded Context Canvas, y en lo táctico definí sus agregados, value objects y eventos de dominio sobre una arquitectura de cuatro capas. Modelé el recorrido completo de una emergencia, desde la señal de riesgo hasta la respuesta del cuidador, con sus reglas de despacho y escalamiento. Para documentarlo aprendí por mi cuenta Mermaid y Graphviz, que no vimos en clase, y me permitieron mantener los diagramas como código versionado junto al informe.<br>
@@ -730,7 +734,7 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 <strong>Luis Miranda, Diego Andres</strong><br>
 <em>AV1:</em> Desde la perspectiva de identificación del público objetivo y la realización de entrevistas con cuidadores y familiares, hasta la elaboración de la propuesta de la startup y el diseño del bounded context de Mobility & Geofencing, tuve que incorporar metodologías de análisis de usuarios, técnicas de Domain Driven Design y herramientas de modelado arquitectónico como diagramas de base de datos y C4. Este proceso evidenció que el desempeño en soluciones de software requiere una actitud constante de aprendizaje, exploración de nuevas prácticas y adaptación a contextos cambiantes, lo cual fortalece mi capacidad de crecer profesionalmente.<br>
 <em>TB1:</em> Amplié y apliqué mis conocimientos en diseño de interfaces, arquitectura de información, user stories y criterios de aceptación para desarrollar los mockups, wireframes y flujos correspondientes al bounded context de Mobility & Geofencing. Asimismo, reforcé mis conocimientos sobre Domain-Driven Design (DDD) y arquitectura por capas mediante mi participación en la implementación del backend de este contexto y su integración con la arquitectura definida para el proyecto. Complementariamente, participé en la documentación de las evidencias de desarrollo para el Sprint Review, recopilando y organizando los avances relacionados con los web services, landing page y aplicación móvil. Estas actividades me permitieron aprender y adaptarme a diferentes aspectos del desarrollo de software, demostrando que la actualización constante de conocimientos es necesaria para responder a los requerimientos del proyecto y mejorar la calidad de las soluciones desarrolladas.<br>
-<em>AV2:</em> Completar la integración end-to-end del bounded context de Mobility & Geofencing entre el servidor y la aplicación móvil me permitió comprender la importancia de la actualización continua para resolver desafíos técnicos reales de sincronización, persistencia y experiencia de usuario. Tuve que investigar y aplicar buenas prácticas en el consumo de APIs REST mediante Retrofit y DTOs alineados con el backend, manejo reactivo de estados en la interfaz, gestión de conflictos de integración en Git y resolución de escenarios complejos de comunicación según las limitaciones de cada modelo de wearable. Esta experiencia reafirmó que el desarrollo de soluciones de software modernas exige un aprendizaje constante y transversal entre backend, arquitectura móvil y hardware IoT para garantizar un producto funcional, estable y listo para producción.
+<em>AV2:</em> Completar la integración end-to-end del bounded context de Mobility & Geofencing entre el servidor y la aplicación móvil me permitió comprender la importancia de la actualización continua para resolver desafíos técnicos reales de sincronización, persistencia y experiencia de usuario. Tuve que investigar y aplicar buenas prácticas en el consumo de APIs REST mediante Retrofit y DTOs alineados con el backend, manejo reactivo de estados en la interfaz, gestión de conflictos de integración en Git y resolución de escenarios complejos de comunicación según las limitaciones de cada modelo de wearable. Esta experiencia reafirmó que el desarrollo de soluciones de software modernas exige un aprendizaje constante y transversal entre backend, arquitectura móvil y hardware IoT para garantizar un producto funcional y estable.
 <br><br>
 <strong>López Monroy, Rodrigo Alfredo</strong><br>
 <em>AV1:</em> Modelar reglas de temporización y escalamiento me tomó varias iteraciones y discusiones con el equipo hasta llegar a un modelo que representara el negocio y no solo mis supuestos. También aprendí que mantener alineados los distintos diagramas no es algo que ocurra solo: si cada uno avanza por su lado, terminan describiendo cosas distintas del mismo dominio. Hacia adelante quiero especializarme en sistemas embebidos, que tiene estándares y restricciones bastante distintos a los del desarrollo web, así que doy por hecho que voy a seguir aprendiendo por mi cuenta después de la carrera.<br>
@@ -857,9 +861,9 @@ En esta sección se describe la startup detrás de Guardian+ y se presenta a los
 
 Healthify es una startup tecnológica conformada por estudiantes de Ingeniería de Software de la UPC que desarrolla Guardian+, una solución que busca mejorar el cuidado y monitoreo de personas vulnerables que requieren cuidado como adultos mayores, personas con discapacidad o en situación de dependencia mediante una aplicación móvil integrada con dispositivos wearables.
 
-Surgió ante la necesidad de brindar a familiares y cuidadores una herramienta que les permita realizar un seguimiento más oportuno y eficiente del estado de la persona a su cuidado, especialmente en situaciones donde la supervisión presencial no es constante. Actualmente, los familiares pueden encontrarse ausentes debido a sus responsabilidades laborales o personales, mientras que los cuidadores requieren herramientas que faciliten el seguimiento continuo de las personas bajo su responsabilidad
+Surgió ante la necesidad de brindar a familiares y cuidadores una herramienta que les permita realizar un seguimiento más oportuno y eficiente del estado de la persona a su cuidado, especialmente en situaciones donde la supervisión presencial no es constante. Actualmente, los familiares pueden encontrarse ausentes debido a sus responsabilidades laborales o personales, mientras que los cuidadores requieren herramientas que faciliten el seguimiento continuo de las personas bajo su responsabilidad.
 
-Como respuesta a esta problemática, Guardian+ propone una solución móvil que conecta a la persona que requiere cuidado con sus familiares o cuidadores, utilizando los datos obtenidos desde un dispositivo wearable para proporcionar información relevante sobre su estado y generar alertas ante situaciones que puedan requerir atención y asi ayudar a los responsables a reaccionar rápidamente ante situaciones que puedan comprometer su bienestar.
+Como respuesta a esta problemática, Guardian+ propone una solución móvil que conecta a la persona que requiere cuidado con sus familiares o cuidadores, utilizando los datos obtenidos desde un dispositivo wearable para proporcionar información relevante sobre su estado y generar alertas ante situaciones que puedan requerir atención y así ayudar a los responsables a reaccionar rápidamente ante situaciones que puedan comprometer su bienestar.
 
 
 ### 1.1.2. Perfiles de integrantes del equipo
@@ -895,7 +899,7 @@ El equipo Healthify está conformado por cinco estudiantes de Ingeniería de Sof
     <td>Luis Miranda, Diego Andres</td>
     <td align="center">u20241d185</td>
     <td>Ingeniería de Software</td>
-    <td>Estudiante de la carrera de ingeniería de software del 6to ciclo, apasionado en la programación, con reflejos por el desarrollo web frontend y backend, mediante diversos lenguajes de programación. Me gusta trabajar con responsabilidad, orden, metodología ágiles para entregar un buen proyecto. Con mi experiencia y capacidades sé que puedo aportar más de lo logrado siendo una persona proactiva y perseverante.</td>
+    <td>Estudiante de la carrera de ingeniería de software del 6to ciclo, apasionado en la programación, con reflejos por el desarrollo web frontend y backend, mediante diversos lenguajes de programación. Me gusta trabajar con responsabilidad, orden, metodologías ágiles para entregar un buen proyecto. Con mi experiencia y capacidades sé que puedo aportar más de lo logrado siendo una persona proactiva y perseverante.</td>
   </tr>
   <tr>
     <td align="center"><img src="assets/images/Team/RodrigoLopez.png" alt="López Monroy, Rodrigo Alfredo" width="120" height="120"></td>
@@ -919,9 +923,9 @@ En esta sección se expone el contexto en el que surge Guardian+, la problemáti
 
 ### 1.2.1. Antecedentes y problemática
 
-En el Perú, una parte importante de la población se encuentra en situación de vulnerabilidad y requiere cuidado y supervisión constante. Según el Censo 2017 del INEI, el 10,4 % de la población (más de 3 millones de personas) presenta algún tipo de discapacidad, y el 40,6 % de ellas depende de otra persona para realizar sus actividades diarias (INEI, ENEDIS). Esta situación se cruza fuertemente con la vejez: 47 de cada 100 personas con discapacidad son adultos mayores (INEI). Además, el envejecimiento poblacional se acelera: durante el tercer trimestre de 2025, el 44,6 % de los hogares del país contaba con al menos un adulto mayor (47,4 % en Lima Metropolitana) (INEI, 2025, sección 2.1), y el índice de dependencia de adultos mayores pasará de 23,0 % en 2025 a 41,5 % en 2050 (INEI, 2025, sección 1.2). A ello se suman condiciones como la fragilidad, la comorbilidad y el riesgo de caídas: uno de cada tres adultos mayores de 65 años sufre al menos una caída al año, una de las principales causas de hospitalización en esta población (Gobierno del Perú, 2018).
+En el Perú, una parte importante de la población se encuentra en situación de vulnerabilidad y requiere cuidado y supervisión constante. Según los Censos Nacionales 2017, el 10,3 % de la población (más de 3,2 millones de personas) presenta algún tipo de discapacidad (INEI, 2017b, sección 3.1), y según la Encuesta Nacional Especializada sobre Discapacidad (ENEDIS) 2012, el 40,6 % de las personas con discapacidad depende de otra persona para realizar sus actividades diarias (INEI, 2014). Esta situación se cruza fuertemente con la vejez: 47 de cada 100 personas con discapacidad son adultos mayores (INEI, 2017a). Además, el envejecimiento poblacional se acelera: durante el tercer trimestre de 2025, el 44,6 % de los hogares del país contaba con al menos un adulto mayor (47,4 % en Lima Metropolitana) (INEI, 2025, sección 2.1), y el índice de dependencia de adultos mayores pasará de 23,0 % en 2025 a 41,5 % en 2050 (INEI, 2025, sección 1.2). A ello se suman condiciones como la fragilidad, la comorbilidad y el riesgo de caídas: uno de cada tres adultos mayores de 65 años sufre al menos una caída al año, una de las principales causas de hospitalización en esta población (Ministerio de Salud [Minsa], 2018).
 
-El punto crítico es que el cuidado de estas personas recae en familiares y cuidadores que no siempre pueden estar presentes. De hecho, entre quienes apoyan a una persona con discapacidad, muchos dejan de trabajar (27,1 %) o de realizar sus quehaceres del hogar (46,7 %) para asumir ese cuidado (INEI, ENEDIS). Cuando la persona vulnerable queda sola, sus familiares y cuidadores carecen de una forma oportuna, centralizada y a distancia de conocer su estado y de ser alertados ante un evento crítico. Guardian+ aborda esta brecha mediante un aplicativo móvil que recibe los datos de un dispositivo wearable, los presenta de forma clara y genera alertas, permitiendo una respuesta rápida sin necesidad de presencia constante.
+El punto crítico es que el cuidado de estas personas recae en familiares y cuidadores que no siempre pueden estar presentes. De hecho, entre quienes apoyan a una persona con discapacidad, muchos dejan de trabajar (27,1 %) o de realizar sus quehaceres del hogar (46,7 %) para asumir ese cuidado (INEI, 2014). Cuando la persona vulnerable queda sola, sus familiares y cuidadores carecen de una forma oportuna, centralizada y a distancia de conocer su estado y de ser alertados ante un evento crítico. Guardian+ aborda esta brecha mediante un aplicativo móvil que recibe los datos de un dispositivo wearable, los presenta de forma clara y genera alertas, permitiendo una respuesta rápida sin necesidad de presencia constante.
 
 La Figura 1.1 resume la problemática mediante el análisis 5W2H, que responde qué ocurre, quiénes la enfrentan, dónde, cuándo, por qué, cómo se presenta y cuánto impacta.
 
@@ -1011,15 +1015,15 @@ El Lean UX Canvas de la Figura 1.2 reúne en una sola vista el problema de negoc
 
 ## 1.3. Segmentos objetivo
 
-Guardian+ está dirigido a dos segmentos que forman parte de nuestro ecosistema, estos segmentos están relacionados dentro del dominio del problema.
+Guardian+ está dirigido a dos segmentos que forman parte de nuestro ecosistema y que están relacionados dentro del dominio del problema.
 
 - **Segmento 1: Familiares**
 El primer segmento está dirigido a familiares de personas vulnerables que requieren cuidado (adultos mayores, personas con discapacidad o en situación de dependencia), como hijos, nietos, hermanos u otros responsables, que necesitan supervisar su bienestar sin estar presentes de manera permanente. Este segmento puede enfrentar limitaciones de tiempo, distancia o responsabilidades laborales que dificultan el acompañamiento continuo. Guardian+ les permite acceder a indicadores relevantes de la persona a su cuidado y recibir notificaciones ante eventos críticos, facilitando una supervisión oportuna y una respuesta rápida ante posibles situaciones de emergencia.</br></br>
-Durante el tercer trimestre de 2025, el 44,6% de los hogares del país tenía al menos un miembro adulto mayor, mientras que en Lima Metropolitana la proporción llegó al 47,4% (INEI, 2025, sección 2.1). Esto representa un grupo importante de hogares potencialmente vinculados con necesidades de acompañamiento, supervisión y cuidado. Para los familiares, la propuesta se centra principalmente en reducir la incertidumbre asociada al cuidado a distancia, proporcionando información y alertas que permitan reaccionar oportunamente ante determinados eventos.
+Durante el tercer trimestre de 2025, el 44,6 % de los hogares del país tenía al menos un miembro adulto mayor, mientras que en Lima Metropolitana la proporción llegó al 47,4 % (INEI, 2025, sección 2.1). Esto representa un grupo importante de hogares potencialmente vinculados con necesidades de acompañamiento, supervisión y cuidado. Para los familiares, la propuesta se centra principalmente en reducir la incertidumbre asociada al cuidado a distancia, proporcionando información y alertas que permitan reaccionar oportunamente ante determinados eventos.
 
 - **Segmento 2: Cuidadores**  
 El segundo segmento está dirigido a personas encargadas del cuidado frecuente o permanente de personas vulnerables que requieren cuidado (adultos mayores, personas con discapacidad o en situación de dependencia), ya sea de manera particular o como parte de una institución especializada. A diferencia de los familiares, los cuidadores tienen una participación más activa y frecuente en el cuidado de la persona a su cuidado, por lo que requieren herramientas que faciliten la supervisión de varias actividades y permitan identificar rápidamente situaciones que requieran intervención. Guardian+ les proporciona un dashboard de monitoreo con indicadores relevantes y notificaciones ante eventos críticos, permitiendo centralizar la información y mejorar la capacidad de respuesta ante situaciones que requieran atención.</br></br>
-La necesidad de soluciones de apoyo se relaciona también con el proceso de envejecimiento de la población peruana. El incremento proyectado del índice de dependencia de adultos mayores de 23,0% en 2025 a 41,5% en 2050 (INEI, 2025, sección 1.2) evidencia que las necesidades de acompañamiento y cuidado tenderán a adquirir mayor relevancia en los próximos años.
+La necesidad de soluciones de apoyo se relaciona también con el proceso de envejecimiento de la población peruana. El incremento proyectado del índice de dependencia de adultos mayores de 23,0 % en 2025 a 41,5 % en 2050 (INEI, 2025, sección 1.2) evidencia que las necesidades de acompañamiento y cuidado tenderán a adquirir mayor relevancia en los próximos años.
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -1352,7 +1356,7 @@ En este segmento podemos considerar a **Roxana Paola**, **Fernanda Llanos**, **G
 | Consideran importante una buena duración de batería              | 3/4                            | 67%  |
 | Están dispuestos a pagar por el servicio                         | 4/4                            | 100% |
 
-**Analisis:** Los entrevistados de este segmento coinciden principalmente en que el cuidado del adulto mayor requiere una supervisión constante, lo que puede generar preocupación y carga para el cuidador. El 100% identifica las caídas y las emergencias como situaciones críticas y considera útil recibir alertas cuando no se encuentra junto al adulto mayor. Gabriela menciona que la supervisión constante es agotadora y que una aplicación podría ayudarla a sentirse más tranquila, mientras que Piero señala que el monitoreo le permitiría organizar mejor su tiempo cuando debe estudiar o atender otras actividades. Asimismo, existe una alta valoración de funciones relacionadas con la medicación, ubicación, actividad física, sueño y signos vitales. El 100% de los entrevistados considera importante que la solución sea sencilla y fácil de utilizar, especialmente debido a las posibles dificultades que pueden presentar los adultos mayores frente a la tecnología. En cuanto a la disposición de pago, los tres entrevistados estarían dispuestos a adquirir el servicio si el precio resulta razonable; Lucía estima un rango de S/30 a S/40 mensuales, mientras Gabriela y Piero también condicionan su compra a que el precio sea accesible y que el sistema realmente aporte seguridad y utilidad.
+**Análisis:** Los entrevistados de este segmento coinciden principalmente en que el cuidado del adulto mayor requiere una supervisión constante, lo que puede generar preocupación y carga para el cuidador. El 100% identifica las caídas y las emergencias como situaciones críticas y considera útil recibir alertas cuando no se encuentra junto al adulto mayor. Gabriela menciona que la supervisión constante es agotadora y que una aplicación podría ayudarla a sentirse más tranquila, mientras que Piero señala que el monitoreo le permitiría organizar mejor su tiempo cuando debe estudiar o atender otras actividades. Asimismo, existe una alta valoración de funciones relacionadas con la medicación, ubicación, actividad física, sueño y signos vitales. El 100% de los entrevistados considera importante que la solución sea sencilla y fácil de utilizar, especialmente debido a las posibles dificultades que pueden presentar los adultos mayores frente a la tecnología. En cuanto a la disposición de pago, los tres entrevistados estarían dispuestos a adquirir el servicio si el precio resulta razonable; Lucía estima un rango de S/30 a S/40 mensuales, mientras Gabriela y Piero también condicionan su compra a que el precio sea accesible y que el sistema realmente aporte seguridad y utilidad.
 
 #### 3. Características para la construcción de los arquetipos
 
@@ -3750,7 +3754,7 @@ En la Figura 2.32 se detalla el Bounded Context Care Routines & Wellness está c
 
 ##### Bounded Context: Subscriptions (Generic Domain)
 
-Según se observa en la Figura 2.33, el Bounded Context Subscriptions está clasificado como un Generic Domain diseñado para gestionar de forma integral el ciclo de vida de los planes comerciales, las solicitudes de activación, las renovaciones y las cancelaciones. Este contexto se comunica con la pasarela de pagos externa Stripe mediante una capa de anticorrupción (ACL) para procesar transacciones mediante webhooks y, bajo un conjunto de reglas de negocio que incluyen políticas de verificación de pago y de sincronización de derechos (Entitlements), expone de forma saliente el estado de las capacidades activas para que los demás contextos de la aplicación puedan habilitar o restringir las funcionalidades correspondientes a cada usuario.
+Según se observa en la Figura 2.33, el Bounded Context Subscriptions está clasificado como un Generic Domain diseñado para gestionar de forma integral el ciclo de vida de los planes comerciales, las solicitudes de activación, las renovaciones y las cancelaciones. En la arquitectura objetivo, este contexto se comunica con la pasarela de pagos externa Stripe mediante una capa de anticorrupción (ACL) para procesar transacciones mediante webhooks y, bajo un conjunto de reglas de negocio que incluyen políticas de verificación de pago y de sincronización de derechos (Entitlements), expone de forma saliente el estado de las capacidades activas para que los demás contextos de la aplicación puedan habilitar o restringir las funcionalidades correspondientes a cada usuario.
 
 <a id="figura-2-33"></a>**Figura 2.33.** Bounded Context Canvas de Subscriptions
 
@@ -4401,11 +4405,11 @@ La Tabla 2.57 detalla cada relación del Context Map, con sus extremos, el patr�
 | Mobility & Geofencing → Emergency & Alerting | Mobility & Geofencing (supplier) | Emergency & Alerting (customer) | **Customer/Supplier** con **PL**; **ACL** en Emergency & Alerting | Cuando una ubicación del Fragile Citizen queda fuera de su zona segura activa, Mobility & Geofencing emite de forma asíncrona el evento `SafeZoneViolation`, que Emergency & Alerting consume para disparar una alerta de severidad alta y activar el despacho a los contactos de emergencia. Para incluir la ubicación en la notificación, Emergency & Alerting consulta la última ubicación conocida mediante su ACL `MobilityContextAcl`, sin persistirla. |
 | Care Routines & Wellness → Emergency & Alerting | Care Routines & Wellness (supplier) | Emergency & Alerting (customer) | **Customer/Supplier** con **PL** | El contexto de rutinas monitorea la actividad diaria del paciente. Si se registra una inactividad prolongada no justificada en horas diurnas (US27), emite el evento `ProlongedInactivityDetected`, consumido por Emergency & Alerting para ejecutar la verificación de bienestar. Del mismo modo, `ReminderReissued` y `MedicationRestockSuggested` se consumen como alertas de severidad media dirigidas al contacto primario. |
 | Profile → Emergency & Alerting | Profile (supplier) | Emergency & Alerting (customer) | **Customer/Supplier**; **ACL** en Emergency & Alerting | Emergency & Alerting requiere conocer qué integrantes del Care Circle pueden recibir alertas para el escalamiento a 60 segundos. Para no depender de Profile durante el despacho, mantiene su propia tabla `emergency_contacts` y consulta a Profile solo mediante su ACL `ProfileContextAcl`: al registrar un contacto verifica que exista una relación de cuidado activa y, al componer la notificación, obtiene el nombre del Fragile Citizen. Los eventos `CareRelationshipEstablished` y `CareRelationshipEnded` de Profile son el contrato previsto para activar o desactivar los contactos (sección 2.6.4). |
-| Profile → Mobility & Geofencing | Profile | Mobility & Geofencing | **ACL** en Mobility & Geofencing | Mobility & Geofencing verifica los datos del Fragile Citizen mediante su componente Profile ACL, el adaptador anticorrupción que consume la información de identidad del contexto Profile (Figura 2.63). La columna `fragile_citizen_id` de sus tablas referencia los perfiles gobernados por Profile. |
+| Profile → Mobility & Geofencing | Profile | Mobility & Geofencing | **ACL** en Mobility & Geofencing | Mobility & Geofencing verifica los datos del Fragile Citizen mediante su componente Profile ACL, el adaptador anticorrupción que consume la información de identidad del contexto Profile (Figura 2.62). La columna `fragile_citizen_id` de sus tablas referencia los perfiles gobernados por Profile. |
 | IAM → Emergency & Alerting, Health Monitoring, Care Routines & Wellness, Mobility & Geofencing, Profile, Subscriptions | IAM | Los seis Bounded Contexts de negocio | **OHS** con **PL** | IAM provee autenticación y autorización mediante tokens de acceso estándar (JSON Web Tokens firmados) con un Published Language documentado. Los contextos descendentes validan la firma de los tokens y extraen el `UserId` y los roles sin consultar la base de datos de identidad en cada petición. |
-| Stripe → Subscriptions | Stripe (sistema externo) | Subscriptions | **ACL** | La gestión de pagos depende de las librerías oficiales del proveedor externo. Subscriptions implementa adaptadores (`PaymentWebhookController` y `PaymentProviderAdapter`) que traducen los eventos de facturación de Stripe (`invoice.paid`, `customer.subscription.deleted`) a las transiciones de estado del agregado `Subscription` (`ACTIVE`, `CANCELLED`, `EXPIRED`). |
+| Stripe → Subscriptions | Stripe (sistema externo) | Subscriptions | **ACL** | La gestión de pagos depende de las librerías oficiales del proveedor externo. En la arquitectura objetivo, Subscriptions contará con adaptadores (`PaymentWebhookController` y `PaymentProviderAdapter`) que traducirán los eventos de facturación de Stripe (`invoice.paid`, `customer.subscription.deleted`) a las transiciones de estado del agregado `Subscription` (`ACTIVE`, `CANCELLED`, `EXPIRED`). En la versión actual, `SimulatedPaymentProviderAdapter` simula los pagos sin conexión con Stripe (sección 2.6.3). |
 | Notification Providers → Emergency & Alerting | Notification Providers (sistema externo) | Emergency & Alerting | **ACL** | Emergency & Alerting despacha las notificaciones mediante adaptadores por canal (`PushNotificationProviderAdapter` y `SmsProviderAdapter`) y recibe el resultado de cada entrega en `NotificationDeliveryWebhookController`, de modo que los formatos de los proveedores de push y SMS no alcancen al modelo de alertas. |
-| Email Provider → IAM | Email Provider (sistema externo) | IAM | **ACL** | IAM envía los correos de verificación de cuenta, los códigos OTP y los enlaces de recuperación de contraseña mediante `EmailProviderAdapter`, ubicado en el paquete `infrastructure/notifications/adapters` (Figura 2.66), de modo que el proveedor de correo no alcance al modelo de identidad. |
+| Email Provider → IAM | Email Provider (sistema externo) | IAM | **ACL** | IAM envía los correos de verificación de cuenta, los códigos OTP y los enlaces de recuperación de contraseña mediante `BrevoEmailProviderAdapter`, ubicado en el paquete `infrastructure/notifications/adapters` (Figura 2.65), de modo que el proveedor de correo no alcance al modelo de identidad. |
 
 ### 2.5.3. Software Architecture
 
@@ -4417,14 +4421,18 @@ La vista de contexto representa la arquitectura objetivo de la solución. Las vi
 - **Comunicación MQTT:** el IoT Simulator publica la telemetría por MQTT sobre TCP (puerto 1883) en el broker Eclipse Mosquitto, y el backend se suscribe a ese broker mediante MQTT sobre WebSocket (puerto 9001).
 - **Pagos:** la arquitectura objetivo integra Stripe. En la versión actual, Subscriptions utiliza flujos de pago simulados (sección 2.6.3), sin conexión con Stripe.
 - **Aplicación móvil:** la arquitectura objetivo considera la aplicación nativa en Kotlin. En la versión actual, además de Kotlin, se desarrolla una versión en Flutter que consume la misma API y que todavía no cubre todo el alcance de la versión en Kotlin.
+- **Notificaciones:** las notificaciones push se envían mediante Firebase Cloud Messaging. El envío de SMS todavía se simula dentro de Emergency & Alerting, sin un proveedor externo.
+- **Identidad:** IAM envía los correos de verificación, los códigos OTP y los tokens de recuperación mediante la API transaccional de Brevo, y valida el acceso con Google mediante las claves públicas de Google. Ninguno de los dos servicios aparece todavía en los diagramas de contexto y contenedores.
+- **Mapas:** en la versión actual el backend calcula las geocercas sin consultar Google Maps, y la aplicación en Kotlin muestra los mapas con OpenStreetMap.
+- **Comunicación directa:** mientras no exista una pulsera con cámara o audio bidireccional, la comunicación con la persona bajo cuidado se resuelve con la marcación telefónica nativa del smartphone (US23, escenario 3), sin un servicio de videollamada.
 
 #### 2.5.3.1. Software Architecture Context Level Diagrams
 
-En esta sección se presenta la vista de contexto de Guardian+ aplicando el C4 Model, elaborada con Structurizr. Este diagrama posiciona a Guardian+ como un único sistema de software en el centro, y muestra alrededor a los actores que lo utilizan y a los sistemas externos con los que se integra, sin entrar todavía en detalles internos de implementación.
+En esta sección se presenta la vista de contexto de Guardian+ aplicando el C4 Model, elaborada con Structurizr. La vista corresponde a la arquitectura objetivo de la solución. Este diagrama posiciona a Guardian+ como un único sistema de software en el centro, y muestra alrededor a los actores que lo utilizan y a los sistemas externos con los que se integra, sin entrar todavía en detalles internos de implementación.
 
-Guardian+ es utilizado por tres tipos de actores: el Familiar, quien supervisa remotamente el bienestar de la persona bajo cuidado sin estar presente de forma permanente; el Cuidador, encargado del cuidado frecuente o permanente de dicha persona, ya sea de forma particular o institucional; y la Persona bajo cuidado (adulto mayor, persona con discapacidad o en situación de dependencia), quien interactúa con el sistema físicamente a través de la pulsera IoT.
+Guardian+ es utilizado por tres tipos de actores: el Familiar, quien supervisa remotamente el bienestar de la persona bajo cuidado sin estar presente de forma permanente; el Cuidador, encargado del cuidado frecuente o permanente de dicha persona, ya sea de forma particular o institucional; y la Persona bajo cuidado (adulto mayor, persona con discapacidad o en situación de dependencia), quien interactúa con el sistema físicamente a través de la pulsera IoT. En la versión actual, la pulsera es reemplazada por el IoT Simulator.
 
-El sistema se integra con cuatro servicios externos, cada uno resolviendo una necesidad específica que Guardian+ no implementa por sí mismo: Stripe, para el procesamiento de pagos y suscripciones; un servicio de notificaciones push/SMS, para el despacho de alertas y recordatorios; un servicio de videollamada, que habilita la comunicación directa en tiempo real entre familiar/cuidador y la persona bajo cuidado; y Google Maps, utilizado tanto para la geocodificación y el cálculo de geocercas en el backend como para la visualización del mapa y la ubicación en tiempo real dentro de la aplicación móvil. La Figura 2.40 presenta el diagrama de contexto.
+En la arquitectura objetivo, el sistema se integra con cuatro servicios externos, cada uno resolviendo una necesidad específica que Guardian+ no implementa por sí mismo: Stripe, para el procesamiento de pagos y suscripciones; un servicio de notificaciones push/SMS, para el despacho de alertas y recordatorios; un servicio de videollamada, que habilita la comunicación directa en tiempo real entre familiar/cuidador y la persona bajo cuidado; y Google Maps, utilizado tanto para la geocodificación y el cálculo de geocercas en el backend como para la visualización del mapa y la ubicación en tiempo real dentro de la aplicación móvil. En la versión actual, de estos servicios solo están integradas las notificaciones push, mediante Firebase Cloud Messaging: los pagos y el envío de SMS se simulan dentro del backend, la comunicación directa usa la marcación telefónica nativa del smartphone y los mapas se muestran con OpenStreetMap, sin consultar Google Maps. A su vez, la versión actual utiliza dos servicios que no forman parte del diagrama: Brevo, para los correos de IAM, y Google, para el inicio de sesión con una cuenta de Google. La sección 2.5.3 detalla estas diferencias. La Figura 2.40 presenta el diagrama de contexto.
 
 <a id="figura-2-40"></a>**Figura 2.40.** Diagrama de contexto de Guardian+
 
@@ -4434,9 +4442,9 @@ El sistema se integra con cuatro servicios externos, cada uno resolviendo una ne
 
 Esta sección descompone a Guardian+ en sus contenedores de alto nivel — las unidades desplegables independientes que conforman la solución — y muestra cómo se distribuyen las responsabilidades entre ellos, las decisiones tecnológicas adoptadas y los protocolos de comunicación entre contenedores.
 
-En la arquitectura objetivo, la plataforma está compuesta por cinco contenedores. La Guardian+ Landing Page (React, HTML, CSS, JavaScript) es el sitio público de marketing donde familiares y cuidadores conocen la propuesta de valor, los planes de suscripción y los canales de contacto de Guardian+; funciona como página informativa independiente, sin comunicación directa con el backend. La Guardian+ Mobile Application (Android nativo, Kotlin) es la interfaz que usan diariamente familiares y cuidadores para todo el monitoreo, gestión de rutinas, alertas y localización — es el único cliente que consume la API. El Guardian+ Wearable Firmware (embebido en C/C++ sobre ESP32-S3) es el software que corre dentro de la pulsera IoT, responsable de capturar signos vitales, detectar caídas, obtener ubicación GPS y permitir la activación del botón SOS. La pulsera IoT se proporciona al suscriptor como parte de la afiliación a Guardian+, de modo que la plataforma opera sobre un dispositivo de características conocidas y el usuario aprovecha la totalidad de las funciones de la aplicación. Las capacidades de telemetría, detección de caídas, geolocalización, avisos hápticos y botón SOS están presentes en todos los modelos contemplados; en cambio, la comunicación bidireccional depende del modelo entregado: los modelos con cámara y pantalla admiten videollamada, los modelos con audio bidireccional se limitan a la llamada de voz y los modelos básicos no ofrecen este canal, caso en el que la aplicación recurre a la marcación telefónica convencional (US23).
+En la arquitectura objetivo, la plataforma está compuesta por cinco contenedores. La Guardian+ Landing Page (React, HTML, CSS, JavaScript) es el sitio público de marketing donde familiares y cuidadores conocen la propuesta de valor, los planes de suscripción y los canales de contacto de Guardian+; funciona como página informativa independiente, sin comunicación directa con el backend. La Guardian+ Mobile Application (Android nativo, Kotlin) es la interfaz que usan diariamente familiares y cuidadores para todo el monitoreo, gestión de rutinas, alertas y localización — es el cliente principal que consume la API. El Guardian+ Wearable Firmware (embebido en C/C++ sobre ESP32-S3) es el software que corre dentro de la pulsera IoT, responsable de capturar signos vitales, detectar caídas, obtener ubicación GPS y permitir la activación del botón SOS. La pulsera IoT se proporciona al suscriptor como parte de la afiliación a Guardian+, de modo que la plataforma opera sobre un dispositivo de características conocidas y el usuario aprovecha la totalidad de las funciones de la aplicación. Las capacidades de telemetría, detección de caídas, geolocalización, avisos hápticos y botón SOS están presentes en todos los modelos contemplados; en cambio, la comunicación bidireccional depende del modelo entregado: los modelos con cámara y pantalla admiten videollamada, los modelos con audio bidireccional se limitan a la llamada de voz y los modelos básicos no ofrecen este canal, caso en el que la aplicación recurre a la marcación telefónica convencional (US23).
 
-Ambos clientes activos (Mobile Application y Wearable Firmware) se comunican con la Guardian+ REST API (Java y Spring Boot), que centraliza toda la lógica de negocio del sistema y persiste su información en la Guardian+ Database (PostgreSQL Server) vía JDBC. La telemetría del wearable llega al backend mediante MQTT, un protocolo liviano adecuado para telemetría IoT de bajo consumo, a través de un broker al que el dispositivo publica y al que el backend se suscribe, mientras que la aplicación móvil consume la API mediante peticiones RESTful en JSON sobre HTTPS. Adicionalmente, el backend se comunica directamente con Stripe, el servicio de notificaciones y Google Maps para resolver pagos, alertas y geolocalización respectivamente, mientras que la videollamada se establece directamente entre la aplicación móvil y el servicio externo correspondiente, una vez que el backend orquesta el inicio de la sesión. La Figura 2.41 presenta el diagrama de contenedores.
+La Mobile Application se comunica con la Guardian+ REST API (Java y Spring Boot), que centraliza toda la lógica de negocio del sistema y persiste su información en la Guardian+ Database (PostgreSQL Server) vía JDBC. El Wearable Firmware no se comunica directamente con la REST API: su telemetría llega al backend mediante MQTT, un protocolo liviano adecuado para telemetría IoT de bajo consumo, a través de un broker al que el dispositivo publica y al que el backend se suscribe, mientras que la aplicación móvil consume la API mediante peticiones RESTful en JSON sobre HTTPS. Adicionalmente, en la arquitectura objetivo el backend se comunica directamente con Stripe, el servicio de notificaciones y Google Maps para resolver pagos, alertas y geolocalización respectivamente, mientras que la videollamada se establece directamente entre la aplicación móvil y el servicio externo correspondiente, una vez que el backend orquesta el inicio de la sesión. La Figura 2.41 presenta el diagrama de contenedores.
 
 La pulsera que aparece en el diagrama es hipotética: el Guardian+ Wearable Firmware representa el dispositivo previsto para versiones posteriores. En la versión actual predomina el Guardian+ IoT Simulator, que publica la telemetría en el MQTT Broker en lugar de la pulsera. Por eso el contenedor de la pulsera y sus relaciones se muestran con borde punteado y sin color de fondo. Stripe se representa de la misma forma, ya que los pagos todavía se simulan dentro de Subscriptions. El diagrama también incluye las dos aplicaciones móviles, en Kotlin y en Flutter.
 
@@ -4484,7 +4492,7 @@ En esta sección se presenta la vista de despliegue de Guardian+ aplicando el C4
 
 La Guardian+ Landing Page se publica en Cloudflare Pages, que la distribuye a través de la red global de entrega de contenido de Cloudflare. La Guardian+ REST API se ejecuta como un contenedor Docker con JRE 26 dentro de una máquina virtual de Microsoft Azure con Ubuntu 24.04, detrás del proxy inverso Caddy, que la publica por HTTPS, y persiste su información en la Guardian+ Database, alojada en el servicio gestionado Azure Database for PostgreSQL. Ambos servicios se ubican en la región Chile Central para reducir la latencia entre el backend y la base de datos.
 
-La Guardian+ Mobile Application se ejecuta en los smartphones Android de familiares y cuidadores, desde Android 7.0 (API 24), y sus versiones de prueba se distribuyen mediante Firebase App Distribution. El Guardian+ Wearable Firmware se ejecuta en la pulsera basada en ESP32-S3; en la versión actual, este nodo es reemplazado por el IoT Simulator, que se ejecuta en una máquina virtual de Google Compute Engine junto con el broker Eclipse Mosquitto. El simulador publica la telemetría y los eventos del dispositivo en el broker por MQTT sobre TCP, y la REST API se suscribe a él mediante MQTT sobre WebSocket. Finalmente, el backend se integra con los servicios externos de notificaciones (Firebase), pagos (Stripe, reemplazado en la versión actual por flujos de pago simulados), mapas y geolocalización (Google Maps Platform) y videollamadas. La Figura 2.47 presenta el diagrama de despliegue.
+Las aplicaciones móviles en Kotlin y Flutter se ejecutan en los smartphones Android de familiares y cuidadores, desde Android 7.0 (API 24), y las versiones de prueba de la aplicación en Kotlin se distribuyen mediante Firebase App Distribution. El Guardian+ Wearable Firmware se ejecutará en la pulsera basada en ESP32-S3; en la versión actual, este nodo es reemplazado por el IoT Simulator, que se ejecuta como servicio de systemd en una máquina virtual Debian 12 de Google Compute Engine, aprovisionada con Terraform, junto con el broker Eclipse Mosquitto. El simulador obtiene los dispositivos vinculados desde la REST API, publica la telemetría y los eventos del dispositivo en el broker por MQTT sobre TCP (puerto 1883), y la REST API se suscribe a él mediante MQTT sobre WebSocket (puerto 9001). Finalmente, el backend se integra con los servicios externos de notificaciones (Firebase), pagos (Stripe, reemplazado en la versión actual por flujos de pago simulados), mapas y geolocalización (Google Maps Platform) y videollamadas, estos dos últimos previstos para la arquitectura objetivo. La Figura 2.47 presenta el diagrama de despliegue, en el que la pulsera y Stripe se muestran con borde punteado por estar previstos para versiones posteriores.
 
 <a id="figura-2-47"></a>**Figura 2.47.** Diagrama de despliegue de Guardian+
 
@@ -4962,9 +4970,11 @@ La Figura 2.50 presenta el diseño de persistencia de **Emergency & Alerting**. 
 
 ### 2.6.2. Bounded Context: Health Monitoring
 
-El Bounded Context **Health Monitoring** pertenece al Core Domain de Guardian+. Su responsabilidad consiste en administrar los dispositivos wearables (`WearableDevice`) asignados a un Care Recipient, capturar cada signo vital (`VitalSign`) contra un catálogo de tipos soportados (`VitalSignType`: frecuencia cardíaca, presión arterial, saturación de oxígeno, temperatura y frecuencia respiratoria), evaluarlo frente a un umbral clínico configurable por paciente y tipo (`VitalSignThreshold`) y compilar Health Reports periódicos.
+El Bounded Context **Health Monitoring** pertenece al Core Domain de Guardian+. Su responsabilidad consiste en administrar los dispositivos wearables (`WearableDevice`) vinculados a un Care Recipient, capturar cada signo vital (`VitalSign`) de uno de los seis tipos soportados (`VitalSignType`: frecuencia cardíaca, presión arterial sistólica y diastólica, saturación de oxígeno, temperatura y frecuencia respiratoria), clasificarlo frente al rango normal de su tipo y compilar Health Reports bajo demanda y semanales.
 
-Este contexto recibe la telemetría del wearable por MQTT y la traduce al lenguaje del dominio mediante una Anti-Corruption Layer, de modo que el formato del firmware no afecte al modelo clínico. Cuando un signo vital supera su umbral, publica el evento de integración `VitalSignAnomalyDetected`, que Emergency & Alerting consume para generar la alerta correspondiente. Health Monitoring no despacha alertas ni gestiona su escalamiento.
+Este contexto recibe la telemetría del wearable por MQTT y la traduce al lenguaje del dominio mediante una Anti-Corruption Layer, de modo que el formato del firmware no afecte al modelo clínico. Cuando un signo vital queda fuera de su rango normal en tres lecturas consecutivas, publica el evento de integración `VitalSignAnomalyDetected`, que Emergency & Alerting consume para generar la alerta correspondiente. Health Monitoring no despacha alertas ni gestiona su escalamiento.
+
+Los tipos de signo vital y sus rangos se modelan como un catálogo fijo dentro del dominio (`VitalSignType`) y no como agregados persistidos: cada tipo define su unidad, su rango normal, que decide si una lectura es una desviación, y sus límites físicos, que descartan lecturas imposibles. Por ello el contexto tiene tres agregados (`WearableDevice`, `VitalSign` y `HealthReport`) y no existen tablas de tipos ni de umbrales por paciente.
 
 La arquitectura táctica se implementa sobre Java y Spring Boot con una estructura de paquetes dividida en cuatro capas: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.healthmonitoring` del repositorio `guardian-plus-platform`, con la siguiente estructura:
 
@@ -5008,73 +5018,44 @@ com.healthify.guardian.platform.healthmonitoring/
 
 #### 2.6.2.1. Domain Layer
 
-Encapsula la lógica pura del dominio médico, las invariantes fisiológicas y las reglas de evaluación clínica embebidas en los propios agregados y Value Objects. Se distinguen cinco agregados en lugar de dos: el Design-Level EventStorming separa explícitamente tres comandos sobre el mismo sticky de agregado (`Detect Vital Signs`, `Emit Vital Signs`, `Evaluate Vital Signs Thresholds`, todos etiquetados **VitalSign**), y el Database Design Diagram revela tres tablas propias del contexto (`wearable_devices`, `vital_sign_types`, `vital_sign_thresholds`) sin ningún agregado equivalente en el modelo original.
+Encapsula la lógica del dominio clínico: la validación de cada lectura contra los límites físicos de su tipo, su clasificación frente al rango normal y la síntesis de los reportes. El Design-Level EventStorming distingue tres comandos sobre el mismo agregado `VitalSign` (`Detect Vital Signs`, `Emit Vital Signs` y `Evaluate Vital Signs Thresholds`), que se encadenan mediante eventos de dominio.
 
 ##### Aggregates
 
 *   **VitalSign**
-    *   Agregado raíz que representa la captura de un único tipo de signo vital de un Care Recipient en un instante dado (una fila = una métrica, no un conjunto fijo de cinco).
+    *   Agregado raíz que representa la captura de un único tipo de signo vital de un Care Recipient en un instante dado (una fila = una métrica).
     *   Hereda de `AbstractDomainAggregateRoot<VitalSign>` para registrar y publicar eventos de dominio.
     *   *Atributos:*
         *   `id: VitalSignId`
         *   `wearableDeviceId: WearableDeviceId`
         *   `careRecipientProfileId: CareRecipientProfileId`
-        *   `vitalSignTypeId: VitalSignTypeId`
+        *   `vitalSignType: VitalSignType`
         *   `value: VitalSignValue`
         *   `measuredAt: Instant`
         *   `receivedAt: Instant`
         *   `emittedAt: Instant`
     *   *Métodos:*
-        *   `VitalSign(DetectVitalSignsCommand command)`
-        *   `emit(): void`
-        *   `evaluateThresholds(VitalSignThreshold threshold): boolean`
+        *   `VitalSign(DetectVitalSignsCommand command)`: rechaza la lectura si su valor está fuera de los límites físicos del tipo o si `measuredAt` es posterior a `receivedAt`.
+        *   `emit(Instant now): void`: marca la lectura como emitida; falla si ya lo estaba.
+        *   `evaluateThresholds(Instant now): boolean`: clasifica la lectura frente al rango normal de su tipo y retorna si hubo desviación; solo se evalúan lecturas emitidas.
         *   `isEmitted(): boolean`
 
-*   **VitalSignThreshold**
-    *   Agregado raíz que configura, por Care Recipient y tipo de signo vital, el rango clínico válido y la cantidad de lecturas consecutivas requeridas para confirmar una anomalía. Reemplaza los invariantes fijos que antes vivían embebidos en Value Objects específicos (p. ej. "20-300 BPM" hardcodeado) por un umbral configurable por paciente.
-    *   *Atributos:*
-        *   `id: VitalSignThresholdId`
-        *   `careRecipientProfileId: CareRecipientProfileId`
-        *   `vitalSignTypeId: VitalSignTypeId`
-        *   `minimumValue: BigDecimal`
-        *   `maximumValue: BigDecimal`
-        *   `requiredConsecutiveHits: Integer`
-        *   `active: Boolean`
-        *   `createdAt: Instant`
-        *   `updatedAt: Instant`
-    *   *Métodos:*
-        *   `VitalSignThreshold(DefineVitalSignThresholdCommand command)`
-        *   `isExceededBy(VitalSignValue value): boolean`
-        *   `activate(): void`
-        *   `deactivate(): void`
-
 *   **WearableDevice**
-    *   Agregado raíz que registra el dispositivo físico asignado a un Care Recipient y gobierna su ciclo de vida de asignación.
+    *   Agregado raíz que registra el dispositivo físico vinculado a un Care Recipient. Solo se aceptan lecturas de dispositivos vinculados al Care Recipient que reportan.
     *   *Atributos:*
         *   `id: WearableDeviceId`
         *   `careRecipientProfileId: CareRecipientProfileId`
         *   `serialNumber: SerialNumber`
         *   `deviceType: DeviceType`
-        *   `status: DeviceStatus`
-        *   `assignedAt: Instant`
+        *   `linkedAt: Instant`
         *   `createdAt: Instant`
         *   `updatedAt: Instant`
     *   *Métodos:*
-        *   `WearableDevice(AssignWearableDeviceCommand command)`
-        *   `deactivate(): void`
-
-*   **VitalSignType**
-    *   Agregado raíz que actúa como catálogo de los tipos de signo vital soportados por la plataforma (frecuencia cardíaca, presión sistólica/diastólica, saturación de oxígeno, temperatura, frecuencia respiratoria), cada uno con su código único y unidad de medida.
-    *   *Atributos:*
-        *   `id: VitalSignTypeId`
-        *   `code: VitalSignTypeCode`
-        *   `name: String`
-        *   `unit: String`
-    *   *Métodos:*
-        *   `VitalSignType(RegisterVitalSignTypeCommand command)`
+        *   `WearableDevice(LinkWearableDeviceCommand command)`
+        *   `canReportFor(CareRecipientProfileId careRecipientProfileId): boolean`
 
 *   **HealthReport**
-    *   Agregado raíz que consolida y sintetiza series temporales de `VitalSign` dentro de un rango temporal.
+    *   Agregado raíz que consolida y sintetiza series temporales de `VitalSign` dentro de un rango temporal, con un resumen por tipo de signo vital.
     *   *Atributos:*
         *   `id: HealthReportId`
         *   `careRecipientProfileId: CareRecipientProfileId`
@@ -5085,78 +5066,89 @@ Encapsula la lógica pura del dominio médico, las invariantes fisiológicas y l
         *   `recurrentAnomaliesCount: Integer`
         *   `generatedAt: Instant`
     *   *Métodos:*
-        *   `HealthReport(GenerateHealthReportCommand command, List<VitalSign> vitalSigns)`
-        *   `isClinicallyStable(): boolean`
+        *   `HealthReport(GenerateHealthReportCommand command, List<VitalSign> vitalSigns)`: rechaza un reporte sin lecturas o con lecturas de otro Care Recipient o fuera del período.
+        *   `isClinicallyStable(): boolean`: indica si todos los resúmenes son estables.
 
 ##### Entities
 
 *   **VitalSignSummary**
-    *   Entidad interna que compone el reporte médico agregado (`HealthReport`). No tiene columna propia en `health_reports`: se serializa hacia el campo `summary` (TEXT) al persistir, junto con `recurrentAnomaliesCount`.
+    *   Entidad interna del `HealthReport` con el resumen de un tipo de signo vital en el período. No tiene tabla propia: se serializa en el campo `summary` (TEXT) de `health_reports`.
     *   *Atributos:*
         *   `id: Long`
         *   `metricType: String`
         *   `averageValue: Double`
         *   `minValue: Double`
         *   `maxValue: Double`
-        *   `stabilityIndex: String`
+        *   `readingsCount: Integer`
+        *   `outOfRangeCount: Integer`
+        *   `stabilityIndex: String`: `STABLE` sin lecturas fuera de rango, `UNSTABLE` con hasta tres y `RECURRENT` con más de tres.
+    *   *Métodos:*
+        *   `of(Long id, VitalSignType type, List<VitalSign> readings): VitalSignSummary`
+        *   `isStable(): boolean`
+        *   `isRecurrent(): boolean`
 
 ##### Value Objects
 
-*   **VitalSignValue:** Encapsula el valor numérico crudo de una lectura (`value: BigDecimal`), sin acoplarse a una unidad o rango fijo; su interpretación clínica depende del `VitalSignType` y del `VitalSignThreshold` vigente.
-*   **VitalSignTypeCode:** Código único del catálogo (`value: String`, p. ej. `HR`, `BP_SYS`, `BP_DIA`, `SPO2`, `TEMP`, `RESP_RATE`).
+*   **VitalSignType:** Enum con el catálogo de tipos soportados. Cada tipo define su nombre, unidad, rango normal y límites físicos, y ofrece `fromCode(String code)`, `classify(VitalSignValue value)` e `isPhysicallyPossible(VitalSignValue value)`. Sus valores son:
+    *   `HR` (frecuencia cardíaca, bpm): rango normal 60 – 100, límites físicos 20 – 250.
+    *   `BP_SYS` (presión arterial sistólica, mmHg): rango normal 90 – 140, límites físicos 50 – 260.
+    *   `BP_DIA` (presión arterial diastólica, mmHg): rango normal 60 – 90, límites físicos 30 – 160.
+    *   `SPO2` (saturación periférica de oxígeno, %): rango normal 92 – 100, límites físicos 0 – 100.
+    *   `TEMP` (temperatura corporal, °C): rango normal 36.0 – 37.5, límites físicos 30.0 – 43.0.
+    *   `RESP_RATE` (frecuencia respiratoria, rpm): rango normal 12 – 20, límites físicos 4 – 60.
+*   **VitalSignRange:** Rango cerrado inmutable (`minimum: BigDecimal`, `maximum: BigDecimal`). Métodos: `classify(VitalSignValue value)`, `contains(VitalSignValue value)` y `encloses(VitalSignRange other)`.
+*   **ReadingClassification:** Enum (`BELOW_RANGE`, `WITHIN_RANGE`, `ABOVE_RANGE`). Método: `isOutOfRange()`.
+*   **VitalSignValue:** Valor numérico de una lectura (`value: BigDecimal`).
 *   **SerialNumber:** Identificador de fábrica único del dispositivo (`value: String`).
 *   **DeviceType:** Enum (`SMARTWATCH`, `WRISTBAND`, `PATCH`).
-*   **DeviceStatus:** Enum (`ASSIGNED`, `INACTIVE`, `DECOMMISSIONED`).
 *   **HealthReportType:** Enum (`ON_DEMAND`, `WEEKLY_AUTOMATIC`).
 *   **DateRange:** Intervalo temporal inmutable (`startDate: LocalDate`, `endDate: LocalDate`). Método: `contains(LocalDate date)`.
-*   **VitalSignId / VitalSignThresholdId / WearableDeviceId / VitalSignTypeId / HealthReportId:** Identificadores inmutables tipo UUID.
+*   **VitalSignId / WearableDeviceId / HealthReportId:** Identificadores inmutables tipo UUID.
 *   **CareRecipientProfileId:** Identificador de referencia inmutable al paciente monitoreado, gobernado por el Bounded Context Profile.
 *   **UserId:** Identificador de referencia inmutable al usuario autenticado (IAM) que solicitó un `HealthReport`.
 
 ##### Commands & Queries (Domain Model)
 
-*   `DetectVitalSignsCommand(UUID wearableDeviceId, UUID careRecipientProfileId, UUID vitalSignTypeId, BigDecimal value, Instant measuredAt, Instant receivedAt)`
+*   `DetectVitalSignsCommand(UUID wearableDeviceId, UUID careRecipientProfileId, String vitalSignType, BigDecimal value, Instant measuredAt, Instant receivedAt)`
 *   `EmitVitalSignsCommand(UUID vitalSignId)`
 *   `EvaluateVitalSignsThresholdsCommand(UUID vitalSignId)`
-*   `DefineVitalSignThresholdCommand(UUID careRecipientProfileId, UUID vitalSignTypeId, BigDecimal minimumValue, BigDecimal maximumValue, Integer requiredConsecutiveHits)`
-*   `AssignWearableDeviceCommand(UUID careRecipientProfileId, String serialNumber, String deviceType)`
-*   `RegisterVitalSignTypeCommand(String code, String name, String unit)`
+*   `LinkWearableDeviceCommand(UUID careRecipientProfileId, String serialNumber, String deviceType)`
+*   `UnlinkWearableDeviceCommand(WearableDeviceId wearableDeviceId)`
 *   `GenerateHealthReportCommand(UUID careRecipientProfileId, UUID generatedByUserId, String reportType, LocalDate periodStart, LocalDate periodEnd)`
 *   `CompileWeeklySummaryCommand(UUID careRecipientProfileId)`
 *   `GetLiveVitalSignsByCareRecipientProfileIdQuery(CareRecipientProfileId careRecipientProfileId)`
 *   `GetVitalSignsByCareRecipientProfileIdAndPeriodQuery(CareRecipientProfileId careRecipientProfileId, DateRange dateRange)`
+*   `GetWearableDevicesByCareRecipientProfileIdQuery(CareRecipientProfileId careRecipientProfileId)`
+*   `GetAllWearableDevicesQuery()`
 *   `GetHealthReportByIdQuery(HealthReportId healthReportId)`
 *   `GetAllHealthReportsByCareRecipientProfileIdQuery(CareRecipientProfileId careRecipientProfileId)`
 
 ##### Domain Events
 
-*   `VitalSignsDetectedEvent`: Emitido tras validar e instanciar la captura de un signo vital (`Detect Vital Signs`).
-*   `VitalSignsEmittedEvent`: Emitido al publicar el signo vital para su consumo en vivo (`Emit Vital Signs`), habilitando la vista `Live Vital Signs View`.
-*   `VitalSignsThresholdsEvaluatedEvent`: Emitido al concluir la evaluación contra el `VitalSignThreshold` vigente (`Evaluate Vital Signs Thresholds`), portando el estado de desviación (`hasDeviation: boolean`).
-*   `HealthReportGeneratedEvent`: Emitido tras la compilación de un reporte longitudinal.
-*   `WeeklySummaryCompiledEvent`: Emitido por la tarea programada dominical.
+*   `VitalSignsDetectedEvent(VitalSignId vitalSignId, CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, Instant measuredAt)`: Emitido tras validar y registrar la captura de un signo vital (`Detect Vital Signs`).
+*   `VitalSignsEmittedEvent(VitalSignId vitalSignId, CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, Instant emittedAt)`: Emitido al publicar el signo vital para su consumo en vivo (`Emit Vital Signs`), habilitando la vista `Live Vital Signs View`.
+*   `VitalSignsThresholdsEvaluatedEvent(VitalSignId vitalSignId, CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, ReadingClassification classification, boolean hasDeviation, Instant evaluatedAt)`: Emitido al clasificar la lectura frente al rango normal de su tipo (`Evaluate Vital Signs Thresholds`).
+*   `WearableDeviceLinkedEvent(WearableDeviceId wearableDeviceId, CareRecipientProfileId careRecipientProfileId, SerialNumber serialNumber, Instant linkedAt)`: Emitido al vincular un dispositivo a un Care Recipient.
+*   `HealthReportGeneratedEvent(HealthReportId healthReportId, CareRecipientProfileId careRecipientProfileId, HealthReportType reportType, Instant generatedAt)`: Emitido tras la compilación de un reporte.
+*   `WeeklySummaryCompiledEvent(HealthReportId healthReportId, CareRecipientProfileId careRecipientProfileId, DateRange period, int recurrentAnomaliesCount, Instant compiledAt)`: Emitido cuando el reporte compilado es semanal.
 
 ##### Repositories (Domain Interfaces)
 
 *   **VitalSignRepository:**
     *   `save(VitalSign vitalSign): VitalSign`
     *   `saveAll(List<VitalSign> vitalSigns): List<VitalSign>`
-    *   `findLatestByCareRecipientProfileIdAndVitalSignTypeId(CareRecipientProfileId careRecipientProfileId, VitalSignTypeId vitalSignTypeId): Optional<VitalSign>`
-    *   `findRecentByCareRecipientProfileIdAndVitalSignTypeId(CareRecipientProfileId careRecipientProfileId, VitalSignTypeId vitalSignTypeId, int count): List<VitalSign>`
+    *   `findById(VitalSignId id): Optional<VitalSign>`
+    *   `findLatestByCareRecipientProfileIdAndVitalSignType(CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType): Optional<VitalSign>`
+    *   `findRecentByCareRecipientProfileIdAndVitalSignType(CareRecipientProfileId careRecipientProfileId, VitalSignType vitalSignType, int count): List<VitalSign>`
     *   `findByCareRecipientProfileIdAndPeriod(CareRecipientProfileId careRecipientProfileId, DateRange period): List<VitalSign>`
-*   **VitalSignThresholdRepository:**
-    *   `save(VitalSignThreshold threshold): VitalSignThreshold`
-    *   `findByCareRecipientProfileIdAndVitalSignTypeId(CareRecipientProfileId careRecipientProfileId, VitalSignTypeId vitalSignTypeId): Optional<VitalSignThreshold>`
-    *   `findAllActiveByCareRecipientProfileId(CareRecipientProfileId careRecipientProfileId): List<VitalSignThreshold>`
+    *   `existsByWearableDeviceIdAndVitalSignTypeAndMeasuredAt(WearableDeviceId wearableDeviceId, VitalSignType vitalSignType, Instant measuredAt): boolean`
 *   **WearableDeviceRepository:**
     *   `save(WearableDevice device): WearableDevice`
     *   `findById(WearableDeviceId id): Optional<WearableDevice>`
     *   `findByCareRecipientProfileId(CareRecipientProfileId careRecipientProfileId): List<WearableDevice>`
     *   `findBySerialNumber(SerialNumber serialNumber): Optional<WearableDevice>`
-*   **VitalSignTypeRepository:**
-    *   `save(VitalSignType vitalSignType): VitalSignType`
-    *   `findById(VitalSignTypeId id): Optional<VitalSignType>`
-    *   `findByCode(VitalSignTypeCode code): Optional<VitalSignType>`
+    *   `findAll(): List<WearableDevice>`
+    *   `delete(WearableDeviceId id): void`
 *   **HealthReportRepository:**
     *   `save(HealthReport report): HealthReport`
     *   `findById(HealthReportId id): Optional<HealthReport>`
@@ -5170,21 +5162,18 @@ Traduce estímulos externos hacia comandos y consultas de aplicación, expone co
 
 *   **VitalSignsController** (`/api/v1/vital-signs`):
     *   `POST /`: Registra la detección de un signo vital (`DetectVitalSignsCommand`).
-    *   `POST /batches`: Ingesta por lotes para sincronización offline.
+    *   `POST /batches`: Ingesta por lotes de las lecturas almacenadas por el wearable mientras estuvo sin conexión (TS02, US21); responde `202 Accepted` con el resultado de cada lectura.
     *   `POST /{vitalSignId}/emit`: Publica el signo vital detectado para su visualización en vivo.
-    *   `GET /live/{careRecipientProfileId}`: Consulta el último estado biométrico emitido por tipo de signo vital.
+    *   `GET /{vitalSignId}`: Recupera una lectura específica.
+    *   `GET /live/{careRecipientProfileId}`: Consulta la última lectura de cada tipo de signo vital; una lectura con más de 60 segundos de antigüedad se muestra sin señal en vivo (US01).
     *   `GET /history/{careRecipientProfileId}`: Retorna lecturas históricas filtradas por rango temporal.
-*   **VitalSignThresholdsController** (`/api/v1/vital-sign-thresholds`):
-    *   `GET /care-recipient/{careRecipientProfileId}`: Lista los umbrales activos configurados.
-    *   `PUT /`: Define o actualiza un umbral (mínimo, máximo, lecturas consecutivas requeridas).
-    *   `POST /{thresholdId}/activate` / `DELETE /{thresholdId}`: Activa o desactiva un umbral.
-*   **WearableDevicesController** (`/api/v1/wearable-devices`):
-    *   `POST /`: Asigna un nuevo dispositivo a un Care Recipient.
-    *   `GET /care-recipient/{careRecipientProfileId}`: Lista los dispositivos asignados.
-    *   `DELETE /{deviceId}`: Desactiva un dispositivo.
 *   **VitalSignTypesController** (`/api/v1/vital-sign-types`):
-    *   `GET /`: Lista el catálogo de tipos de signo vital soportados.
-    *   `POST /`: Registra un nuevo tipo (uso administrativo).
+    *   `GET /`: Lista el catálogo de tipos de signo vital con su unidad, rango normal y límites físicos.
+*   **WearableDevicesController** (`/api/v1/wearable-devices`):
+    *   `POST /`: Vincula un dispositivo a un Care Recipient (`LinkWearableDeviceCommand`).
+    *   `GET /`: Lista todos los dispositivos vinculados; lo consume el IoT Simulator para saber qué dispositivos simular.
+    *   `GET /care-recipient/{careRecipientProfileId}`: Lista los dispositivos de un Care Recipient.
+    *   `DELETE /{wearableDeviceId}`: Desvincula y elimina un dispositivo (`UnlinkWearableDeviceCommand`).
 *   **HealthReportsController** (`/api/v1/health-reports`):
     *   `POST /`: Dispara la generación bajo demanda de un reporte de salud.
     *   `GET /{reportId}`: Recupera un reporte específico compilado.
@@ -5192,14 +5181,16 @@ Traduce estímulos externos hacia comandos y consultas de aplicación, expone co
 
 ##### Resources & Assemblers
 
-*   *Resources (DTOs):* `DetectVitalSignsResource`, `VitalSignResource`, `LiveVitalSignsResource`, `DefineVitalSignThresholdResource`, `AssignWearableDeviceResource`, `WearableDeviceResource`, `VitalSignTypeResource`, `GenerateHealthReportResource`, `HealthReportResource`.
-*   *Assemblers (Mappers):* `DetectVitalSignsCommandFromResourceAssembler`, `VitalSignResourceFromEntityAssembler`, `LiveVitalSignsResourceFromEntityAssembler`, `DefineVitalSignThresholdCommandFromResourceAssembler`, `WearableDeviceResourceFromEntityAssembler`, `GenerateHealthReportCommandFromResourceAssembler`, `HealthReportResourceFromEntityAssembler`.
+*   *Resources (DTOs):* `DetectVitalSignsResource`, `VitalSignResource`, `LiveVitalSignResource`, `LiveVitalSignsResource`, `TelemetryBatchResource`, `TelemetryBatchResultResource`, `VitalSignTypeResource`, `LinkWearableDeviceResource`, `WearableDeviceResource`, `GenerateHealthReportResource`, `HealthReportResource`, `VitalSignSummaryResource`.
+*   *Assemblers (Mappers):* `DetectVitalSignsCommandFromResourceAssembler`, `VitalSignResourceFromEntityAssembler`, `LiveVitalSignsResourceFromEntityAssembler`, `VitalSignTypeResourceFromEntityAssembler`, `LinkWearableDeviceCommandFromResourceAssembler`, `WearableDeviceResourceFromEntityAssembler`, `GenerateHealthReportCommandFromResourceAssembler`, `HealthReportResourceFromEntityAssembler`.
 
 ##### Integration Events & ACL Facade
 
-*   `VitalSignAnomalyDetectedIntegrationEvent`: Evento publicado hacia el bus de mensajería cuando se confirman `requiredConsecutiveHits` transgresiones consecutivas del umbral vigente, consumido por `Emergency & Alerting`.
-*   `HealthReportCompiledIntegrationEvent`: Notifica a contextos de soporte la disponibilidad de un nuevo reporte estructurado.
-*   `HealthMonitoringContextFacade`: Interfaz expuesta para consultas sincrónicas de lectura segura entre contextos.
+*   `VitalSignAnomalyDetectedIntegrationEvent(UUID careRecipientProfileId, UUID vitalSignId, UUID vitalSignTypeId, String vitalSignTypeCode, UUID vitalSignThresholdId, BigDecimal value, BigDecimal minimumValue, BigDecimal maximumValue, String classification, int consecutiveReadings, Instant detectedAt)`: Publicado cuando una lectura completa tres desviaciones consecutivas del mismo tipo; lo consume Emergency & Alerting. Como los tipos y rangos no se persisten, `vitalSignTypeId` y `vitalSignThresholdId` son identificadores estables derivados del código del tipo y del Care Recipient, y `vitalSignThresholdId` sirve como referencia de origen de la alerta, de modo que una racha de anomalías genera como máximo una alerta activa por tipo.
+*   `HealthReportCompiledIntegrationEvent(UUID healthReportId, UUID careRecipientProfileId, LocalDate periodStart, LocalDate periodEnd, int recurrentAnomaliesCount, Instant compiledAt)`: Notifica a otros contextos la disponibilidad de un nuevo reporte semanal.
+*   `HealthMonitoringContextFacade`: Fachada para consultas sincrónicas desde otros contextos:
+    *   `hasLinkedWearableDevice(UUID careRecipientProfileId): boolean`
+    *   `fetchLatestVitalSignValue(UUID careRecipientProfileId, String vitalSignTypeCode): Optional<BigDecimal>`
 
 #### 2.6.2.3. Application Layer
 
@@ -5208,30 +5199,28 @@ Orquesta los flujos de casos de uso delegando las reglas clínicas en los agrega
 ##### Command Services
 
 *   **VitalSignCommandService & VitalSignCommandServiceImpl:**
-    *   `handle(DetectVitalSignsCommand command): Optional<VitalSign>`: Construye y persiste `VitalSign`.
-    *   `handle(EmitVitalSignsCommand command): void`: Marca el signo vital como emitido, habilitando su lectura en vivo.
-    *   `handle(EvaluateVitalSignsThresholdsCommand command): void`: Recupera el `VitalSignThreshold` activo para el Care Recipient y tipo correspondientes, y evalúa el signo vital contra él.
-*   **VitalSignThresholdCommandService & VitalSignThresholdCommandServiceImpl:**
-    *   `handle(DefineVitalSignThresholdCommand command): Optional<VitalSignThreshold>`
+    *   `handle(DetectVitalSignsCommand command): Result<VitalSign, ApplicationError>`: Valida que el dispositivo exista y esté vinculado al Care Recipient, descarta lecturas duplicadas (mismo dispositivo, tipo y `measuredAt`) y persiste el `VitalSign`.
+    *   `handle(EmitVitalSignsCommand command): Result<VitalSign, ApplicationError>`: Marca el signo vital como emitido, habilitando su lectura en vivo.
+    *   `handle(EvaluateVitalSignsThresholdsCommand command): Result<VitalSign, ApplicationError>`: Clasifica el signo vital frente al rango normal de su tipo.
 *   **WearableDeviceCommandService & WearableDeviceCommandServiceImpl:**
-    *   `handle(AssignWearableDeviceCommand command): Optional<WearableDevice>`
-*   **VitalSignTypeCommandService & VitalSignTypeCommandServiceImpl:**
-    *   `handle(RegisterVitalSignTypeCommand command): Optional<VitalSignType>`
+    *   `handle(LinkWearableDeviceCommand command): Result<WearableDevice, ApplicationError>`: Rechaza un número de serie ya registrado.
+    *   `handle(UnlinkWearableDeviceCommand command): Result<WearableDevice, ApplicationError>`
 *   **HealthReportCommandService & HealthReportCommandServiceImpl:**
-    *   `handle(GenerateHealthReportCommand command): Optional<HealthReport>`: Extrae los `VitalSign` del período y construye y persiste el aggregate `HealthReport`.
-    *   `handle(CompileWeeklySummaryCommand command): void`: Orquesta la síntesis semanal programada.
+    *   `handle(GenerateHealthReportCommand command): Result<HealthReport, ApplicationError>`: Extrae los `VitalSign` del período y construye y persiste el agregado `HealthReport`.
+    *   `handle(CompileWeeklySummaryCommand command): Result<HealthReport, ApplicationError>`: Compila el reporte semanal de los últimos siete días.
 
 ##### Query Services
 
 *   **VitalSignQueryService & VitalSignQueryServiceImpl:** Resuelve `GetLiveVitalSignsByCareRecipientProfileIdQuery` y `GetVitalSignsByCareRecipientProfileIdAndPeriodQuery`.
+*   **WearableDeviceQueryService & WearableDeviceQueryServiceImpl:** Resuelve `GetWearableDevicesByCareRecipientProfileIdQuery` y `GetAllWearableDevicesQuery`.
 *   **HealthReportQueryService & HealthReportQueryServiceImpl:** Resuelve `GetHealthReportByIdQuery` y `GetAllHealthReportsByCareRecipientProfileIdQuery`.
 
 ##### Event Handlers
 
 *   `VitalSignsDetectedEventHandler`: Reacciona a `VitalSignsDetectedEvent` y despacha `EmitVitalSignsCommand`.
 *   `VitalSignsEmittedEventHandler`: Reacciona a `VitalSignsEmittedEvent` y despacha `EvaluateVitalSignsThresholdsCommand`.
-*   `VitalSignsThresholdsEvaluatedEventHandler`: Implementa la policy **Regla de Tolerancia**. Si hubo desviación, consulta las `requiredConsecutiveHits - 1` lecturas inmediatamente anteriores del mismo Care Recipient y tipo en `VitalSignRepository`; si todas violan el umbral, despacha `VitalSignAnomalyDetectedIntegrationEvent`.
-*   `WeeklySummaryCompiledEventHandler`: Gestiona la indexación y caché de los resúmenes médicos compilados.
+*   `VitalSignsThresholdsEvaluatedEventHandler`: Implementa la policy **Regla de Tolerancia**. Si hubo desviación, recupera las lecturas más recientes del mismo Care Recipient y tipo; cuando la racha de lecturas fuera de rango llega exactamente a tres, publica `VitalSignAnomalyDetectedIntegrationEvent`. Las lecturas siguientes de la misma racha no vuelven a publicarlo.
+*   `WeeklySummaryCompiledEventHandler`: Reacciona a `WeeklySummaryCompiledEvent` y publica `HealthReportCompiledIntegrationEvent`.
 
 ##### Application ACL Implementation
 
@@ -5239,33 +5228,38 @@ Orquesta los flujos de casos de uso delegando las reglas clínicas en los agrega
 
 #### 2.6.2.4. Infrastructure Layer
 
-Implementa la persistencia técnica en PostgreSQL, la comunicación con el broker MQTT y los componentes de programación temporal.
+Implementa la persistencia técnica en PostgreSQL, la suscripción al broker MQTT y la tarea programada de reportes semanales.
 
 ##### Persistence JPA Entities
 
-*   `VitalSignPersistenceEntity`: Mapea la tabla `vital_sign_readings`. Columnas: `id`, `wearable_device_id`, `care_recipient_profile_id`, `vital_sign_type_id`, `value`, `measured_at`, `received_at`.
-*   `VitalSignThresholdPersistenceEntity`: Mapea la tabla `vital_sign_thresholds`. Columnas: `id`, `care_recipient_profile_id`, `vital_sign_type_id`, `minimum_value`, `maximum_value`, `required_consecutive_hits`, `active`, `created_at`, `updated_at`.
-*   `WearableDevicePersistenceEntity`: Mapea la tabla `wearable_devices`. Columnas: `id`, `care_recipient_profile_id`, `serial_number`, `device_type`, `status`, `assigned_at`, `created_at`, `updated_at`.
-*   `VitalSignTypePersistenceEntity`: Mapea la tabla `vital_sign_types`. Columnas: `id`, `code`, `name`, `unit`.
-*   `HealthReportPersistenceEntity`: Mapea la tabla `health_reports`. Columnas: `id`, `care_recipient_profile_id`, `generated_by_user_id`, `report_type`, `period_start`, `period_end`, `summary`, `generated_at`. El campo `summary` (TEXT) persiste la serialización de `summaries` y `recurrentAnomaliesCount`; no existe una tabla `report_summaries` separada.
+*   `VitalSignPersistenceEntity`: Mapea la tabla `vital_sign_readings`. Columnas: `id`, `wearable_device_id`, `care_recipient_profile_id`, `vital_sign_type`, `value`, `measured_at`, `received_at`, `emitted_at`, `created_at`, `updated_at`. Sus índices permiten detectar lecturas duplicadas y consultar las lecturas recientes de cada tipo.
+*   `WearableDevicePersistenceEntity`: Mapea la tabla `wearable_devices`. Columnas: `id`, `care_recipient_profile_id`, `serial_number` (único), `device_type`, `linked_at`, `created_at`, `updated_at`.
+*   `HealthReportPersistenceEntity`: Mapea la tabla `health_reports`. Columnas: `id`, `care_recipient_profile_id`, `generated_by_user_id`, `report_type`, `period_start`, `period_end`, `summary`, `generated_at`, `created_at`, `updated_at`. El campo `summary` (TEXT) persiste la serialización de `summaries` y `recurrentAnomaliesCount`; no existe una tabla `report_summaries` separada.
 
 ##### Spring Data Repositories & Adapters
 
-*   `VitalSignPersistenceRepository`, `VitalSignThresholdPersistenceRepository`, `WearableDevicePersistenceRepository`, `VitalSignTypePersistenceRepository` y `HealthReportPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
-*   `VitalSignRepositoryImpl`, `VitalSignThresholdRepositoryImpl`, `WearableDeviceRepositoryImpl`, `VitalSignTypeRepositoryImpl` y `HealthReportRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia para traducir bidireccionalmente entre entidades JPA y agregados.
+*   `VitalSignPersistenceRepository`, `WearableDevicePersistenceRepository` y `HealthReportPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
+*   `VitalSignRepositoryImpl`, `WearableDeviceRepositoryImpl` y `HealthReportRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia para traducir entre entidades JPA y agregados.
 
-##### Persistence Assemblers
+##### Persistence Assemblers & Converters
 
-*   `VitalSignPersistenceAssembler`: Traduce los tipos primitivos de `VitalSignPersistenceEntity` hacia los Value Objects (`VitalSignValue`, `WearableDeviceId`, `VitalSignTypeId`) y recompone el agregado `VitalSign`.
-*   `VitalSignThresholdPersistenceAssembler`, `WearableDevicePersistenceAssembler`, `VitalSignTypePersistenceAssembler` y `HealthReportPersistenceAssembler`: Traducen entre sus respectivas entidades JPA y agregados de dominio; `HealthReportPersistenceAssembler` serializa/deserializa `summaries` y `recurrentAnomaliesCount` hacia y desde el campo `summary`.
+*   `VitalSignPersistenceAssembler`, `WearableDevicePersistenceAssembler` y `HealthReportPersistenceAssembler`: Traducen entre sus entidades JPA y los agregados de dominio; `HealthReportPersistenceAssembler` serializa y deserializa `summaries` y `recurrentAnomaliesCount` hacia y desde el campo `summary`.
+*   `CareRecipientProfileIdPersistenceConverter`: Convierte el Value Object `CareRecipientProfileId` a la columna UUID.
+
+##### Messaging (MQTT Anti-Corruption Layer)
+
+*   `VitalSignTelemetryMqttSubscriber`: Se suscribe al broker MQTT sobre WebSocket (puerto 9001) en el tópico `guardian/vitals/+` con QoS 1 y se reconecta automáticamente. Solo se activa cuando `health-monitoring.telemetry.mqtt.enabled` es verdadero, como en el perfil `dev`.
+*   `VitalSignTelemetryMessage`: Formato del mensaje publicado por el wearable o el IoT Simulator.
+*   `DetectVitalSignsCommandFromTelemetryMessageAssembler`: Traduce el mensaje de telemetría a `DetectVitalSignsCommand`.
+*   `VitalSignTelemetryMessageHandler`: Descarta mensajes que no son lecturas de signos vitales y despacha el comando al `VitalSignCommandService`.
 
 ##### Scheduling
 
-*   `WeeklyHealthSummaryScheduler`: Tarea periódica anotada con `@Scheduled(cron = "0 0 0 * * SUN")` que invoca `CompileWeeklySummaryCommand` para los pacientes activos.
+*   `WeeklyHealthSummaryScheduler`: Tarea periódica con `@Scheduled(cron = "${health-monitoring.weekly-summary.cron:0 0 0 * * SUN}")`, en la zona horaria `America/Lima`, que invoca `CompileWeeklySummaryCommand` para cada Care Recipient con un dispositivo vinculado.
 
 #### 2.6.2.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.51 presenta las cuatro capas del Bounded Context **Health Monitoring**, su comunicación con la aplicación móvil y con el broker MQTT que entrega la telemetría del wearable, y la publicación de eventos de integración hacia Emergency & Alerting.
+La Figura 2.51 presenta las cuatro capas del Bounded Context **Health Monitoring**, su comunicación con las aplicaciones móviles, con el broker Eclipse Mosquitto que entrega la telemetría del wearable o del IoT Simulator y con la base de datos, y la publicación de eventos de integración hacia Emergency & Alerting.
 
 <a id="figura-2-51"></a>**Figura 2.51.** Diagrama de componentes del Bounded Context Health Monitoring
 
@@ -5277,7 +5271,7 @@ En esta sección se presenta la estructura interna del Bounded Context **Health 
 
 ##### 2.6.2.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.52 presenta la Domain Layer de **Health Monitoring**, con los agregados `VitalSignType`, `VitalSignThreshold`, `VitalSign`, `WearableDevice` y `HealthReport`, sus Value Objects y las interfaces de repositorio que los gestionan.
+El diagrama UML de la Figura 2.52 presenta la Domain Layer de **Health Monitoring**, con los agregados `VitalSign`, `WearableDevice` y `HealthReport`, la entidad `VitalSignSummary`, el catálogo `VitalSignType` con sus Value Objects y las interfaces de repositorio que los gestionan.
 
 <a id="figura-2-52"></a>**Figura 2.52.** Diagrama de clases de la Domain Layer de Health Monitoring
 
@@ -5286,7 +5280,7 @@ El diagrama UML de la Figura 2.52 presenta la Domain Layer de **Health Monitorin
 
 ##### 2.6.2.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.53 presenta el diseño de persistencia de **Health Monitoring**: `wearable_devices` registra los dispositivos asignados a cada persona bajo cuidado, `vital_sign_types` y `vital_sign_thresholds` definen el catálogo de signos vitales y sus umbrales, `vital_sign_readings` almacena cada lectura recibida y `health_reports` guarda los reportes generados.
+La Figura 2.53 presenta el diseño de persistencia de **Health Monitoring**: `wearable_devices` registra los dispositivos vinculados a cada persona bajo cuidado, `vital_sign_readings` almacena cada lectura recibida con el código de su tipo y `health_reports` guarda los reportes generados. El catálogo de tipos de signo vital y sus rangos vive en el dominio, por lo que no tiene tabla propia.
 
 <a id="figura-2-53"></a>**Figura 2.53.** Diagrama de base de datos de Health Monitoring
 
@@ -6391,9 +6385,9 @@ En esta sección se presenta la estructura interna del Bounded Context **Subscri
 
 ##### 2.6.3.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.55 representa los principales elementos que conforman la Domain Layer de **Subscriptions**. El modelo se organiza alrededor de los Aggregate Roots `Subscription` y `EntitlementSet`, responsables respectivamente de controlar el ciclo de vida de una suscripción y administrar los beneficios efectivos asociados al plan vigente.
+El diagrama UML de la Figura 2.54 representa los principales elementos que conforman la Domain Layer de **Subscriptions**. El modelo se organiza alrededor de los Aggregate Roots `Subscription` y `EntitlementSet`, responsables respectivamente de controlar el ciclo de vida de una suscripción y administrar los beneficios efectivos asociados al plan vigente.
 
-<a id="figura-2-55"></a>**Figura 2.55.** Diagrama de clases de la Domain Layer de Subscriptions
+<a id="figura-2-54"></a>**Figura 2.54.** Diagrama de clases de la Domain Layer de Subscriptions
 
 ![Subscriptions Domain Layer Class Diagram](assets/images/chapterII/Subscriptions/SubscriptionsCodeLevelDiagram.png)
 
@@ -6405,9 +6399,9 @@ Los estados de una suscripción se representan mediante `SubscriptionStatus`, cu
 
 ##### 2.6.3.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.56 presenta el diseño de persistencia correspondiente al Bounded Context **Subscriptions**. El modelo almacena la información necesaria para administrar suscripciones, planes y beneficios, manteniendo separadas las responsabilidades de persistencia respecto del procesamiento de pagos.
+La Figura 2.55 presenta el diseño de persistencia correspondiente al Bounded Context **Subscriptions**. El modelo almacena la información necesaria para administrar suscripciones, planes y beneficios, manteniendo separadas las responsabilidades de persistencia respecto del procesamiento de pagos.
 
-<a id="figura-2-56"></a>**Figura 2.56.** Diagrama de base de datos de Subscriptions
+<a id="figura-2-55"></a>**Figura 2.55.** Diagrama de base de datos de Subscriptions
 
 ![Subscriptions Database Design Diagram](assets/images/chapterII/Subscriptions/SubscriptionsDatabaseDesigDiagram.png)
 
@@ -7352,19 +7346,19 @@ Actualmente, la aplicación móvil utiliza el identificador de la cuenta de IAM 
 
 #### 2.6.4.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.57 presenta la arquitectura a nivel de componentes propuesta para el Bounded Context **Profile**. La vista representa la organización general necesaria para administrar perfiles de usuario, perfiles de personas bajo cuidado, relaciones de cuidado y preferencias de aplicación.
+La Figura 2.56 presenta la arquitectura a nivel de componentes del Bounded Context **Profile**, responsable de administrar los perfiles de usuario, los perfiles de las personas bajo cuidado, las relaciones de cuidado y las preferencias de la aplicación. Los componentes con borde continuo están implementados al cierre del Sprint 2, mientras que los que se muestran con borde punteado y sin color, junto con sus relaciones, corresponden a integraciones previstas.
 
-<a id="figura-2-57"></a>**Figura 2.57.** Diagrama de componentes del Bounded Context Profile
+<a id="figura-2-56"></a>**Figura 2.56.** Diagrama de componentes del Bounded Context Profile
 
 ![Profile Component Level Diagram](assets/images/chapterII/Profile/ProofileComponents.png)
 
-La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia los clientes de Guardian+. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`.
+La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia las aplicaciones móviles en Kotlin y Flutter. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`. Esta capa incluye también `ProfileContextFacade`, la interfaz pública que Emergency & Alerting consulta para conocer los cuidadores con una relación de cuidado activa y el nombre de la persona bajo cuidado, sin acceder al modelo interno de Profile.
 
 Las solicitudes recibidas son delegadas hacia la Application Layer, implementada mediante Command Services y Query Services específicos para cada Aggregate Root. Esta capa coordina los casos de uso sin incorporar directamente las reglas propias del dominio.
 
 La lógica principal del dominio se concentra en cuatro Aggregate Roots: `UserProfile`, `CareRecipientProfile`, `CareRelationship` y `UserPreferences`. Adicionalmente, `CareRelationshipPolicy` encapsula la regla que evita establecer relaciones activas duplicadas entre un mismo usuario y una misma persona bajo cuidado.
 
-El diagrama incluye además el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa.
+El diagrama incluye además, con borde punteado, el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa. Del mismo modo, la relación entre el publicador de eventos y los demás Bounded Contexts se muestra punteada, porque ningún contexto consume todavía los Domain Events de Profile.
 
 La **Infrastructure Layer** implementada actualmente incluye los Repository Adapters, entidades JPA, Persistence Repositories, Persistence Assemblers, converters requeridos y la configuración técnica del contexto. La persistencia se realiza sobre las tablas propias de Profile y los Domain Events registrados por los Aggregate Roots son publicados utilizando la infraestructura de eventos proporcionada por Spring.
 
@@ -7376,9 +7370,9 @@ En esta sección se documenta la estructura interna del Bounded Context **Profil
 
 ##### 2.6.4.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.58 presenta la organización general de la Domain Layer de **Profile**.
+El diagrama UML de la Figura 2.57 presenta la organización general de la Domain Layer de **Profile**.
 
-<a id="figura-2-58"></a>**Figura 2.58.** Diagrama de clases de la Domain Layer de Profile
+<a id="figura-2-57"></a>**Figura 2.57.** Diagrama de clases de la Domain Layer de Profile
 
 ![Profile Domain Layer Class Diagram](assets/images/chapterII/Profile/ProfileCodeLevelDiagrams.png)
 
@@ -7389,9 +7383,9 @@ El dominio utiliza los Value Objects `UserProfileId`, `CareRecipientProfileId`, 
 
 ##### 2.6.4.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.59 representa el diseño de persistencia correspondiente al Bounded Context **Profile**. Las tablas reflejan la información que debe almacenarse en el backend para administrar perfiles, personas bajo cuidado, relaciones de cuidado y preferencias.
+La Figura 2.58 representa el diseño de persistencia correspondiente al Bounded Context **Profile**. Las tablas reflejan la información que debe almacenarse en el backend para administrar perfiles, personas bajo cuidado, relaciones de cuidado y preferencias.
 
-<a id="figura-2-59"></a>**Figura 2.59.** Diagrama de base de datos de Profile
+<a id="figura-2-58"></a>**Figura 2.58.** Diagrama de base de datos de Profile
 
 ![Profile Database Design Diagram](assets/images/chapterII/Profile/ProfileDatabaseDesigDiagram.png)
 
@@ -7678,9 +7672,9 @@ Implementa la persistencia técnica en PostgreSQL, la comunicación con el broke
 
 #### 2.6.5.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.60 presenta las cuatro capas del Bounded Context **Care Routines & Wellness**, su relación con la aplicación móvil y con el firmware del wearable, y los eventos de integración que publica hacia Emergency & Alerting.
+La Figura 2.59 presenta las cuatro capas del Bounded Context **Care Routines & Wellness**, su relación con la aplicación móvil y con el firmware del wearable, y los eventos de integración que publica hacia Emergency & Alerting.
 
-<a id="figura-2-60"></a>**Figura 2.60.** Diagrama de componentes del Bounded Context Care Routines & Wellness
+<a id="figura-2-59"></a>**Figura 2.59.** Diagrama de componentes del Bounded Context Care Routines & Wellness
 
 ![Care Routines & Wellness Component Diagram](assets/images/chapterII/tactical-level-domain-driven-desing/care-routines-and-wellness-bc/care-routines-and-wellness-component.png)
 
@@ -7690,32 +7684,37 @@ En esta sección se presenta la estructura interna del Bounded Context **Care Ro
 
 ##### 2.6.5.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.61 presenta la Domain Layer de **Care Routines & Wellness**, con los agregados `Reminder`, `SleepCycleRecord`, `ActivityMonitor` y `MedicationStock`, sus Value Objects y los Domain Services que aplican las políticas de emisión y reemisión de recordatorios y de stock de medicamentos.
+El diagrama UML de la Figura 2.60 presenta la Domain Layer de **Care Routines & Wellness**, con los agregados `Reminder`, `SleepCycleRecord`, `ActivityMonitor` y `MedicationStock`, sus Value Objects y los Domain Services que aplican las políticas de emisión y reemisión de recordatorios y de stock de medicamentos.
 
-<a id="figura-2-61"></a>**Figura 2.61.** Diagrama de clases de la Domain Layer de Care Routines & Wellness
+<a id="figura-2-60"></a>**Figura 2.60.** Diagrama de clases de la Domain Layer de Care Routines & Wellness
 
 ![Care Routines & Wellness Domain Class Diagram](assets/images/chapterII/tactical-level-domain-driven-desing/care-routines-and-wellness-bc/care-routines-and-welness.svg)
 
 ##### 2.6.5.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.62 presenta el diseño de persistencia del Bounded Context **Care Routines & Wellness**, derivado directamente de sus agregados: `reminders` conserva el ciclo de vida de cada recordatorio junto con su contador de reemisiones, `sleep_cycle_records` almacena cada ciclo de sueño cerrado con su clasificación, `activity_monitors` mantiene un único registro de actividad por persona bajo cuidado y `medication_stocks` el balance de dosis restantes que alimenta la sugerencia de reabastecimiento.
+La Figura 2.61 presenta el diseño de persistencia del Bounded Context **Care Routines & Wellness**, derivado directamente de sus agregados: `reminders` conserva el ciclo de vida de cada recordatorio junto con su contador de reemisiones, `sleep_cycle_records` almacena cada ciclo de sueño cerrado con su clasificación, `activity_monitors` mantiene un único registro de actividad por persona bajo cuidado y `medication_stocks` el balance de dosis restantes que alimenta la sugerencia de reabastecimiento.
 
 Las columnas `person_under_care_id` y `wearable_device_id` referencian, respectivamente, los perfiles gobernados por el Bounded Context Profile y los dispositivos gobernados por Health Monitoring, de modo que la telemetría registrada mantiene su trazabilidad hacia el dispositivo que la originó sin que este contexto administre ninguna de las dos entidades.
 
-<a id="figura-2-62"></a>**Figura 2.62.** Diagrama de base de datos de Care Routines & Wellness
+<a id="figura-2-61"></a>**Figura 2.61.** Diagrama de base de datos de Care Routines & Wellness
 
 ![Care Routines & Wellness Database Design Diagram](assets/images/chapterII/databaseDiagrams/care-routines-and-wellnes-db-diagram.png)
 
 ### 2.6.6. Bounded Context: Mobility & Geofencing
 
-El Bounded Context **Mobility & Geofencing** pertenece al Supporting Domain de Guardian+. Su responsabilidad consiste en gestionar el seguimiento de ubicación de un Fragile Citizen, administrar las Safe Zones configuradas y evaluar las ubicaciones recibidas para determinar si la persona permanece dentro de una zona segura o si se ha producido una Safe Zone Violation.
+El Bounded Context **Mobility & Geofencing** (`com.healthify.guardian.platform.mobilitygeofencing`) gestiona el seguimiento de ubicación de un `Fragile Citizen`, la administración de `Safe Zones`, la detección de `SafeZoneViolation` y el canal de comunicación directa. Publica eventos de integración en memoria mediante Spring Application Events hacia Emergency & Alerting y recibe telemetría de ubicación mediante MQTT sobre WebSocket (broker Mosquitto, tópico `location`) y endpoints REST.
 
-Este contexto recibe la ubicación del Wearable Device, valida las coordenadas, mantiene el estado de ubicación y publica el evento de integración `SafeZoneViolation` cuando detecta una salida de la zona segura, que Emergency & Alerting consume para gestionar la respuesta y el escalamiento. A diferencia de Health Monitoring, no interpreta signos vitales, y su responsabilidad termina en la detección y el registro de los eventos de ubicación.
+Está implementado en Java y Spring Boot bajo Tactical DDD y Clean Architecture en cuatro capas:
 
-La arquitectura táctica se implementa sobre Java y Spring Boot con una estructura de paquetes dividida en cuatro capas: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.mobilitygeofencing` del repositorio `guardian-plus-platform`, con la siguiente estructura:
-
-```
+```text
 com.healthify.guardian.platform.mobilitygeofencing/
+├── application/
+│   ├── internal/
+│   │   ├── commandservices/
+│   │   ├── eventhandlers/
+│   │   └── queryservices/
+│   └── ports/
+│       └── inbound/
 ├── domain/
 │   ├── model/
 │   │   ├── aggregates/
@@ -7723,532 +7722,127 @@ com.healthify.guardian.platform.mobilitygeofencing/
 │   │   ├── entities/
 │   │   ├── events/
 │   │   ├── queries/
+│   │   ├── repositories/
 │   │   └── valueobjects/
 │   ├── repositories/
 │   └── services/
-├── interfaces/
-│   ├── events/
-│   ├── rest/
-│   │   ├── controllers/
-│   │   ├── resources/
-│   │   └── transform/
-│   └── transform/
-├── application/
-│   ├── internal/
-│   │   ├── commandservices/
-│   │   └── queryservices/
-│   └── ports/
-│       └── inbound/
-└── infrastructure/
-    ├── persistence/
-    │   └── jpa/
-    │       ├── adapters/
-    │       ├── assemblers/
-    │       ├── entities/
-    │       └── repositories/
-    └── publisher/
+├── infrastructure/
+│   ├── messaging/
+│   │   └── mqtt/
+│   ├── persistence/
+│   │   └── jpa/
+│   │       ├── adapters/
+│   │       ├── assemblers/
+│   │       ├── entities/
+│   │       └── repositories/
+│   └── publisher/
+└── interfaces/
+    ├── events/
+    ├── rest/
+    │   ├── controllers/
+    │   ├── resources/
+    │   └── transform/
+    └── transform/
 ```
 
 #### 2.6.6.1. Domain Layer
 
-Encapsula la lógica pura del dominio de movilidad y geocercas, las reglas de configuración de zonas seguras y la evaluación de las ubicaciones recibidas desde el dispositivo wearable. El dominio determina si una ubicación se encuentra dentro o fuera de una SafeZone y registra una violación cuando corresponde, sin asumir responsabilidades propias de Emergency & Alerting, como la generación de alertas, escalamiento o gestión de incidentes.
+Contiene los agregados, entidades, value objects, servicios, comandos, consultas, eventos y contratos de repositorio del dominio de movilidad, geocercas y comunicación directa.
 
 ##### Aggregates
 
-*   **SafeZone**
-    *   Agregado raíz que representa una zona geográfica segura configurada para un Fragile Citizen.
-    *   Mantiene las reglas y límites necesarios para determinar si una ubicación pertenece a la zona.
-    *   Es responsable de preservar la consistencia de la configuración de la zona, incluyendo su estado activo.
-    *   *Atributos:*
-        *   id: SafeZoneId
-        *   fragileCitizenId: FragileCitizenId
-        *   name: String
-        *   boundary: SafeZoneBoundary
-        *   status: SafeZoneStatus
-        *   createdAt: Instant
-        *   updatedAt: Instant
-    *   *Métodos:*
-        *   SafeZone(CreateSafeZoneCommand command)
-        *   updateBoundary(SafeZoneBoundary boundary): void
-        *   activate(): void
-        *   deactivate(): void
-        *   contains(Location location): boolean
-        *   isActive(): boolean
-
-*   **LocationTracking**
-    *   Agregado raíz que representa el registro de seguimiento de ubicación de un Fragile Citizen.
-    *   Cada ubicación recibida se procesa y conserva como parte del historial de seguimiento, evitando que el agregado SafeZone tenga que mantener una colección potencialmente ilimitada de ubicaciones.
-    *   *Atributos:*
-        *   id: LocationTrackingId
-        *   fragileCitizenId: FragileCitizenId
-        *   currentLocation: Location
-        *   currentStatus: LocationStatus
-        *   lastUpdatedAt: Instant
-    *   *Métodos:*
-        *   LocationTracking(FragileCitizenId fragileCitizenId)
-        *   recordLocation(Location location, LocationStatus status): void
-        *   getCurrentLocation(): Location
-        *   getCurrentStatus(): LocationStatus
+-   **SafeZone:** Zona geográfica segura asociada a un `Fragile Citizen` con límites y estado activo/inactivo.
+    -   *Atributos:* `id: SafeZoneId`, `fragileCitizenId: FragileCitizenId`, `name: String`, `boundary: SafeZoneBoundary`, `status: SafeZoneStatus`, `createdAt: Instant`, `updatedAt: Instant`.
+    -   *Métodos:* `SafeZone(CreateSafeZoneCommand)`, `updateBoundary(SafeZoneBoundary)`, `activate()`, `deactivate()`, `contains(Location): boolean`, `isActive(): boolean`.
+-   **LocationTracking:** Seguimiento vigente e historial de ubicaciones de un `Fragile Citizen`.
+    -   *Atributos:* `id: LocationTrackingId`, `fragileCitizenId: FragileCitizenId`, `currentLocation: Location`, `currentStatus: LocationStatus`, `lastUpdatedAt: Instant`.
+    -   *Métodos:* `LocationTracking(FragileCitizenId)`, `recordLocation(Location, LocationStatus)`, `getCurrentLocation(): Location`, `getCurrentStatus(): LocationStatus`.
+-   **CallSession:** Sesión de comunicación directa asociada a un `Fragile Citizen`.
 
 ##### Entities
 
-*   **ZoneViolation**
-    *   Entidad que representa el registro de una ubicación que fue determinada como externa a una SafeZone activa.
-    *   Su propósito es conservar la ocurrencia de la violación dentro del contexto de movilidad. La generación y gestión de la alerta correspondiente pertenece a Emergency & Alerting.
-    *   *Atributos:*
-        *   id: ZoneViolationId
-        *   safeZoneId: SafeZoneId
-        *   fragileCitizenId: FragileCitizenId
-        *   location: Location
-        *   detectedAt: Instant
-    *   *Métodos:*
-        *   ZoneViolation(SafeZoneId safeZoneId, FragileCitizenId fragileCitizenId, Location location)
-        *   getLocation(): Location
-        *   getDetectedAt(): Instant
+-   **ZoneViolation:** Registro de una ubicación evaluada fuera de una `SafeZone` activa.
+    -   *Atributos:* `id: ZoneViolationId`, `safeZoneId: SafeZoneId`, `fragileCitizenId: FragileCitizenId`, `location: Location`, `detectedAt: Instant`.
+    -   *Métodos:* `ZoneViolation(SafeZoneId, FragileCitizenId, Location)`, `getLocation(): Location`, `getDetectedAt(): Instant`.
+-   **CallLogEntry:** Registro de historial de llamadas realizadas o no atendidas.
 
 ##### Value Objects
 
-*   **Coordinates:** Encapsula las coordenadas geográficas de una ubicación (latitude: Double, longitude: Double). Invariante: latitud entre $-90.0$ y $90.0$, longitud entre $-180.0$ y $180.0$. Método: isValid().
-*   **Location:** Representa una ubicación capturada por el wearable (coordinates: Coordinates, recordedAt: Instant, accuracyInMeters: Double). Es inmutable y representa el valor recibido para un instante determinado.
-*   **SafeZoneBoundary:** Encapsula los límites geográficos de una SafeZone mediante un centro y un radio (center: Coordinates, radiusInMeters: Double). Invariante: radio mayor que 0. Método: contains(Coordinates coordinates).
-*   **LocationStatus:** Representa el resultado de la evaluación de una ubicación respecto a una zona segura. Valores: WITHIN_SAFE_ZONE, OUTSIDE_SAFE_ZONE.
-*   **SafeZoneStatus:** Representa el estado de una zona segura. Valores: ACTIVE, INACTIVE.
-*   **SafeZoneId:** Identificador inmutable de una zona segura, basado en UUID.
-*   **LocationTrackingId:** Identificador inmutable del agregado de seguimiento, basado en UUID.
-*   **ZoneViolationId:** Identificador inmutable de una violación de zona, basado en UUID.
-*   **FragileCitizenId:** Identificador de referencia inmutable del Fragile Citizen monitoreado.
+-   `Coordinates(latitude: Double, longitude: Double)`: Latitud en $[-90.0, 90.0]$ y longitud en $[-180.0, 180.0]$; `isValid()`.
+-   `Location(coordinates: Coordinates, recordedAt: Instant, accuracyInMeters: Double)`: Ubicación inmutable capturada.
+-   `SafeZoneBoundary(center: Coordinates, radiusInMeters: Double)`: Centro y radio mayor que `0`; `contains(Coordinates)`.
+-   `LocationStatus`: `WITHIN_SAFE_ZONE`, `OUTSIDE_SAFE_ZONE`.
+-   `SafeZoneStatus`: `ACTIVE`, `INACTIVE`.
+-   `SafeZoneId`, `LocationTrackingId`, `ZoneViolationId`, `FragileCitizenId`: Identificadores inmutables (`UUID`).
+-   `CallStatus`, `CallType`, `WristbandCapabilityProfile`: Estados, tipos de llamada y capacidades del dispositivo.
 
 ##### Domain Services
 
-*   **GeofenceEvaluationService**
-    *   Servicio de dominio encargado de evaluar una ubicación contra los límites de una SafeZone.
-    *   Se utiliza porque la evaluación geográfica no representa una responsabilidad exclusiva de una única entidad y requiere aplicar una regla espacial del dominio.
-    *   *Métodos:*
-        *   evaluate(Location location, SafeZoneBoundary boundary): LocationStatus
-        *   isInside(Location location, SafeZoneBoundary boundary): boolean
+-   **GeofenceEvaluationService:** Evalúa una `Location` contra un `SafeZoneBoundary` (`evaluate(Location, SafeZoneBoundary): LocationStatus`, `isInside(Location, SafeZoneBoundary): boolean`).
 
-##### Commands & Queries (Domain Model)
+##### Commands & Queries
 
-*   CreateSafeZoneCommand(UUID fragileCitizenId, String name, Coordinates center, Double radiusInMeters)
-*   UpdateSafeZoneCommand(UUID safeZoneId, String name, Coordinates center, Double radiusInMeters)
-*   ActivateSafeZoneCommand(UUID safeZoneId)
-*   DeactivateSafeZoneCommand(UUID safeZoneId)
-*   ReceiveLocationCommand(UUID fragileCitizenId, Coordinates coordinates, Double accuracyInMeters, Instant recordedAt)
-*   EvaluateLocationCommand(UUID fragileCitizenId, UUID locationTrackingId)
-*   GetCurrentLocationQuery(FragileCitizenId fragileCitizenId)
-*   GetLocationHistoryQuery(FragileCitizenId fragileCitizenId, Instant periodStart, Instant periodEnd)
-*   GetActiveSafeZoneQuery(FragileCitizenId fragileCitizenId)
-*   GetLocationStatusQuery(FragileCitizenId fragileCitizenId)
+-   *Commands:* `CreateSafeZoneCommand`, `UpdateSafeZoneCommand`, `ActivateSafeZoneCommand`, `DeactivateSafeZoneCommand`, `DeleteSafeZoneCommand`, `ReceiveLocationCommand`.
+-   *Queries:* `GetLocationHistoryQuery` (y consultas de ubicación actual, estado y zona activa).
 
 ##### Domain Events
 
-*   SafeZoneCreatedEvent: Emitido después de crear correctamente una nueva SafeZone.
-*   LocationReceivedEvent: Emitido después de validar y registrar una ubicación proveniente del wearable.
-*   LocationStatusUpdatedEvent: Emitido después de evaluar una ubicación y determinar su estado respecto a la SafeZone.
-*   SafeZoneViolationDetectedEvent: Emitido cuando una ubicación válida es evaluada como OUTSIDE_SAFE_ZONE. Este evento puede ser publicado hacia Emergency & Alerting, que se encarga de iniciar el flujo correspondiente de alertamiento.
+-   `SafeZoneCreatedEvent`, `SafeZoneUpdatedEvent`, `SafeZoneActivatedEvent`, `SafeZoneDeactivatedEvent`, `SafeZoneDeletedEvent`.
+-   `LocationReceivedEvent`, `LocationStatusUpdatedEvent`, `SafeZoneViolationDetectedEvent`.
 
 ##### Repositories (Domain Interfaces)
 
-*   **SafeZoneRepository:**
-    *   save(SafeZone safeZone): SafeZone
-    *   findById(SafeZoneId id): Optional<SafeZone>
-    *   findActiveByFragileCitizenId(FragileCitizenId citizenId): Optional<SafeZone>
-    *   findAllByFragileCitizenId(FragileCitizenId citizenId): List<SafeZone>
-*   **LocationTrackingRepository:**
-    *   save(LocationTracking tracking): LocationTracking
-    *   findByFragileCitizenId(FragileCitizenId citizenId): Optional<LocationTracking>
-    *   findHistoryByFragileCitizenId(FragileCitizenId citizenId, Instant periodStart, Instant periodEnd): List<Location>
-*   **ZoneViolationRepository:**
-    *   save(ZoneViolation violation): ZoneViolation
-    *   findByFragileCitizenId(FragileCitizenId citizenId): List<ZoneViolation>
-    *   findBySafeZoneId(SafeZoneId safeZoneId): List<ZoneViolation>
+-   `SafeZoneRepository`: `save`, `findById`, `findActiveByFragileCitizenId`, `findAllByFragileCitizenId`.
+-   `LocationTrackingRepository`: `save`, `findByFragileCitizenId`, `findHistoryByFragileCitizenId`.
+-   `ZoneViolationRepository`: `save`, `findByFragileCitizenId`, `findBySafeZoneId`.
+-   `CallSessionRepository`, `CallLogRepository`.
+
 
 #### 2.6.6.2. Interface Layer
 
-Expone las capacidades del Bounded Context Mobility & Geofencing hacia clientes externos y sistemas con los que se integra. Esta capa transforma las solicitudes externas en comandos del dominio y adapta los eventos de dominio para su publicación hacia otros contextos, sin contener reglas propias de negocio.
+Expone la API REST y los adaptadores de entrada/salida de eventos y transformaciones sin lógica de negocio.
 
 ##### REST Controllers
 
-*   **SafeZoneController**
-    *   Expone las operaciones relacionadas con la administración de SafeZone.
-    *   Permite crear, actualizar, activar y desactivar zonas seguras.
-    *   *Endpoints:*
-        *   `POST /api/v1/safe-zones`
-        *   `PUT /api/v1/safe-zones/{safeZoneId}`
-        *   `PATCH /api/v1/safe-zones/{safeZoneId}/activate`
-        *   `PATCH /api/v1/safe-zones/{safeZoneId}/deactivate`
-        *   `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}/active`
+-   `SafeZonesController`: `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}`, `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}/active`, `POST /api/v1/safe-zones`, `PUT /api/v1/safe-zones/{safeZoneId}`, `DELETE /api/v1/safe-zones/{safeZoneId}`, `PATCH /api/v1/safe-zones/{safeZoneId}/activate`, `PATCH /api/v1/safe-zones/{safeZoneId}/deactivate`.
+-   `LocationTrackingController`: `GET /api/v1/location-tracking/{fragileCitizenId}/current`, `GET /api/v1/location-tracking/{fragileCitizenId}/status`, `GET /api/v1/location-tracking/{fragileCitizenId}/history`.
+-   `CommunicationController`: `GET /api/v1/communication/{fragileCitizenId}/device-capabilities`, `POST /api/v1/communication/calls/start`, `POST /api/v1/communication/calls/{callId}/end`, `POST /api/v1/communication/calls/log-unanswered`, `GET /api/v1/communication/{fragileCitizenId}/call-logs`, `POST /api/v1/communication/haptic-alert`.
 
-*   **LocationTrackingController**
-    *   Expone las operaciones relacionadas con la consulta del seguimiento de ubicación.
-    *   Permite consultar la ubicación actual, el estado actual y el historial de ubicaciones de un Fragile Citizen.
-    *   *Endpoints:*
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/current`
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/status`
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/history`
+##### Inbound & Outbound Adapters / Resources / Assemblers
 
-##### Inbound Adapters (Wearable Integration)
-
-*   **WearableLocationConsumer**
-    *   Adaptador de entrada responsable de recibir las ubicaciones enviadas por el Wearable Device.
-    *   Convierte el mensaje externo del dispositivo en un `ReceiveLocationCommand`.
-    *   No realiza directamente la evaluación de la geocerca; delega el procesamiento al Application Layer.
-    *   *Métodos:*
-        *   consumeLocation(WearableLocationMessage message): void
-        *   toCommand(WearableLocationMessage message): ReceiveLocationCommand
-
-*   **WearableLocationMessage**
-    *   Representa el mensaje externo recibido desde el dispositivo wearable.
-    *   *Atributos:*
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   recordedAt: Instant
-
-##### REST Resources
-
-*   **SafeZoneResource**
-    *   Representa la respuesta HTTP asociada a una SafeZone.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   name: String
-        *   latitude: Double
-        *   longitude: Double
-        *   radiusInMeters: Double
-        *   status: String
-
-*   **CurrentLocationResource**
-    *   Representa la ubicación actual del Fragile Citizen.
-    *   *Atributos:*
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-*   **LocationHistoryResource**
-    *   Representa un elemento individual del historial de ubicaciones.
-    *   *Atributos:*
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-##### Transformers & Assemblers
-
-*   **SafeZoneResourceAssembler**
-    *   Transforma entidades del dominio SafeZone en `SafeZoneResource` para respuestas REST.
-    *   *Métodos:*
-        *   toResource(SafeZone safeZone): SafeZoneResource
-
-*   **LocationResourceAssembler**
-    *   Transforma objetos del dominio Location y LocationTracking en recursos REST.
-    *   *Métodos:*
-        *   toCurrentResource(LocationTracking tracking): CurrentLocationResource
-        *   toHistoryResource(Location location): LocationHistoryResource
-
-*   **WearableLocationTransformer**
-    *   Convierte la carga útil del wearable en el comando ejecutable por el Application Layer.
-    *   *Métodos:*
-        *   toCommand(WearableLocationMessage message): ReceiveLocationCommand
-
-##### Outbound Adapters (Event Publishers)
-
-*   **MobilityEventPublisher**
-    *   Adaptador de salida responsable de publicar eventos de integración hacia otros Bounded Contexts.
-    *   Publica principalmente `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-    *   No crea ni gestiona alertas; únicamente comunica el hecho ocurrido en Mobility & Geofencing.
-    *   *Métodos:*
-        *   publish(SafeZoneViolationDetectedEvent event): void
-
-##### Responsabilidades de la Interface Layer
-
-*   Recibir solicitudes HTTP provenientes de clientes autorizados.
-*   Recibir mensajes de telemetría de ubicación provenientes del Wearable Device.
-*   Validar el formato y estructura básica de los datos de entrada.
-*   Transformar DTOs y mensajes externos en comandos de aplicación.
-*   Transformar resultados del dominio en recursos de respuesta normalizados.
-*   Publicar eventos de integración hacia otros Bounded Contexts.
-*   Mantener desacoplada la infraestructura de transporte respecto a la lógica de negocio del dominio.
+-   *Inbound:* `WearableLocationConsumer` transforma `WearableLocationMessage` (`fragileCitizenId`, `latitude`, `longitude`, `accuracyInMeters`, `recordedAt`) en `ReceiveLocationCommand` mediante `WearableLocationTransformer`.
+-   *REST Resources:* `SafeZoneResource`, `CreateSafeZoneResource`, `UpdateSafeZoneResource`, `CurrentLocationResource`, `LocationStatusResource`, `LocationHistoryResource`, `LocationTrackingResource`, `DeviceCapabilitiesResource`, `StartCallRequestResource`, `CallSessionResource`, `RegisterCallLogRequestResource`, `CallLogEntryResource`, `HapticAlertRequestResource`.
+-   *Assemblers:* `SafeZoneResourceAssembler`, `LocationResourceAssembler`, `CommunicationResourceAssembler`.
 
 #### 2.6.6.3. Application Layer
 
-Orquesta los casos de uso del Bounded Context Mobility & Geofencing, coordinando comandos, consultas, agregados, repositorios y eventos de dominio. Esta capa define los flujos de aplicación, pero delega las reglas de negocio y las invariantes al Domain Layer.
+Orquesta comandos, consultas, manejadores de eventos y puertos de entrada/salida delegando las reglas al dominio.
 
-##### Command Services
-
-*   **SafeZoneCommandService**
-    *   Coordina los casos de uso relacionados con la administración del ciclo de vida de SafeZone.
-    *   *Métodos:*
-        *   createSafeZone(CreateSafeZoneCommand command): SafeZone
-        *   updateSafeZone(UpdateSafeZoneCommand command): SafeZone
-        *   activateSafeZone(ActivateSafeZoneCommand command): void
-        *   deactivateSafeZone(DeactivateSafeZoneCommand command): void
-
-*   **LocationTrackingCommandService**
-    *   Coordina la recepción y procesamiento de las ubicaciones provenientes del wearable.
-    *   Utiliza `GeofenceEvaluationService` para determinar si la ubicación se encuentra dentro o fuera de la zona segura.
-    *   Cuando se detecta una salida de la zona, coordina el registro de la `ZoneViolation` y la publicación del evento correspondiente.
-    *   *Métodos:*
-        *   receiveLocation(ReceiveLocationCommand command): void
-        *   evaluateLocation(EvaluateLocationCommand command): LocationStatus
-
-##### Query Services
-
-*   **SafeZoneQueryService**
-    *   Proporciona consultas de solo lectura relacionadas con las zonas seguras configuradas.
-    *   *Métodos:*
-        *   getActiveSafeZone(GetActiveSafeZoneQuery query): Optional<SafeZone>
-        *   getSafeZonesByFragileCitizen(FragileCitizenId fragileCitizenId): List<SafeZone>
-
-*   **LocationTrackingQueryService**
-    *   Proporciona información de seguimiento sin modificar el estado del dominio.
-    *   *Métodos:*
-        *   getCurrentLocation(GetCurrentLocationQuery query): Optional<Location>
-        *   getLocationHistory(GetLocationHistoryQuery query): List<Location>
-        *   getLocationStatus(GetLocationStatusQuery query): Optional<LocationStatus>
-
-##### Command Handlers
-
-*   **CreateSafeZoneCommandHandler**
-    *   Recibe `CreateSafeZoneCommand` y delega la creación al `SafeZoneCommandService`.
-*   **UpdateSafeZoneCommandHandler**
-    *   Procesa `UpdateSafeZoneCommand` y coordina la actualización de los límites de una zona existente.
-*   **ActivateSafeZoneCommandHandler**
-    *   Procesa `ActivateSafeZoneCommand` y activa la zona segura correspondiente.
-*   **DeactivateSafeZoneCommandHandler**
-    *   Procesa `DeactivateSafeZoneCommand` y desactiva la zona segura correspondiente.
-*   **ReceiveLocationCommandHandler**
-    *   Recibe `ReceiveLocationCommand` y valida que la ubicación pueda ser procesada.
-    *   Obtiene la SafeZone activa del Fragile Citizen y coordina la evaluación espacial de la ubicación.
-    *   Actualiza el seguimiento de ubicación (`LocationTracking`).
-    *   Si la ubicación se encuentra fuera de la zona segura, coordina el registro de la `ZoneViolation`.
-
-##### Event Handlers
-
-*   **LocationReceivedEventHandler**
-    *   Procesa `LocationReceivedEvent`.
-    *   Coordina la evaluación de la ubicación recibida respecto a la SafeZone activa.
-*   **LocationStatusUpdatedEventHandler**
-    *   Procesa `LocationStatusUpdatedEvent`.
-    *   Si el resultado es `OUTSIDE_SAFE_ZONE`, coordina el registro de la violación y la generación de `SafeZoneViolationDetectedEvent`.
-*   **SafeZoneViolationDetectedEventHandler**
-    *   Responsable de preparar la publicación del evento de integración hacia Emergency & Alerting a través del puerto de salida correspondiente.
-    *   No genera una alerta ni determina su severidad; su responsabilidad se limita a comunicar que se detectó una violación de zona.
-
-##### Internal Application Services
-
-*   **LocationEvaluationApplicationService**
-    *   Coordina el flujo de extremo a extremo en la evaluación de una ubicación:
-        1. Recupera la SafeZone activa.
-        2. Invoca el `GeofenceEvaluationService`.
-        3. Actualiza el agregado `LocationTracking`.
-        4. Registra una `ZoneViolation` cuando corresponde.
-        5. Publica los eventos de dominio resultantes.
-    *   *Flujo principal:*
-        *   `ReceiveLocationCommand` $\rightarrow$ `LocationTrackingCommandService` $\rightarrow$ `SafeZoneRepository` $\rightarrow$ `GeofenceEvaluationService` $\rightarrow$ `LocationTrackingRepository` $\rightarrow$ `ZoneViolationRepository` $\rightarrow$ `SafeZoneViolationDetectedEvent`
-
-##### Application Ports
-
-*   **Inbound Ports:**
-    *   **WearableLocationInputPort:** Puerto de entrada utilizado para recibir ubicaciones provenientes del adaptador del wearable.
-        *   *Métodos:*
-            *   receiveLocation(ReceiveLocationCommand command): void
-*   **Outbound Ports:**
-    *   **MobilityEventOutputPort:** Puerto de salida utilizado para publicar eventos de integración hacia otros Bounded Contexts.
-        *   *Métodos:*
-            *   publish(SafeZoneViolationDetectedEvent event): void
-
-##### Responsabilidades de la Application Layer
-
-*   Orquestar los casos de uso del Bounded Context.
-*   Coordinar Commands, Queries y Domain Events.
-*   Invocar los agregados y servicios del dominio.
-*   Utilizar las interfaces de repositorio definidas en el Domain Layer.
-*   Coordinar la recepción y evaluación de ubicaciones.
-*   Coordinar el registro de `ZoneViolation`.
-*   Publicar `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-*   Mantener la lógica de negocio compleja fuera de esta capa.
-*   No gestionar alertas, incidentes, severidad ni escalamiento, ya que esas responsabilidades pertenecen a Emergency & Alerting.
+-   *Command Services:* `SafeZoneCommandService`, `LocationTrackingCommandService`, `CommunicationCommandService`.
+-   *Query Services:* `LocationTrackingQueryService`, `CommunicationQueryService` (y consultas de zonas seguras).
+-   *Event Handlers:* `SafeZoneViolationDetectedEventHandler` despacha la publicación de `SafeZoneViolationDetectedEvent` hacia `MobilityEventOutputPort`.
+-   *Ports:* `WearableLocationInputPort` (entrada) y `MobilityEventOutputPort` (salida).
 
 #### 2.6.6.4. Infrastructure Layer
 
-Implementa los mecanismos técnicos que permiten persistir la información del Bounded Context Mobility & Geofencing, recibir ubicaciones desde el Wearable Device y publicar eventos hacia otros Bounded Contexts. Esta capa contiene las implementaciones concretas de los puertos definidos por las capas Domain y Application, sin introducir reglas de negocio propias.
+Implementa la persistencia JPA, la suscripción MQTT y la publicación de eventos en memoria.
 
-##### Persistence Implementations (Repositories)
+##### Persistence & Assemblers
 
-*   **SafeZoneRepositoryImpl**
-    *   Implementación concreta de `SafeZoneRepository`.
-    *   Utiliza Spring Data JPA para persistir y recuperar agregados `SafeZone`.
-    *   *Métodos:*
-        *   save(SafeZone safeZone): SafeZone
-        *   findById(SafeZoneId id): Optional<SafeZone>
-        *   findActiveByFragileCitizenId(FragileCitizenId citizenId): Optional<SafeZone>
-        *   findAllByFragileCitizenId(FragileCitizenId citizenId): List<SafeZone>
+-   *Repositories:* `SafeZoneRepositoryImpl`, `LocationTrackingRepositoryImpl`, `ZoneViolationRepositoryImpl`, `CallSessionRepositoryImpl`, `CallLogRepositoryImpl`, respaldados por sus repositorios Spring Data JPA (`SafeZoneJpaRepository`, `LocationTrackingJpaRepository`, `LocationRecordJpaRepository`, `ZoneViolationJpaRepository`, `SpringDataCallSessionRepository`, `SpringDataCallLogRepository`).
+-   *JPA Entities:* `SafeZoneJpaEntity`, `LocationTrackingJpaEntity`, `LocationRecordJpaEntity`, `ZoneViolationJpaEntity`, `CallSessionJpaEntity`, `CallLogJpaEntity`.
+-   *Assemblers:* `SafeZoneAssembler` (y conversores de persistencia entre agregados y entidades JPA).
 
-*   **LocationTrackingRepositoryImpl**
-    *   Implementación concreta de `LocationTrackingRepository`.
-    *   Gestiona la persistencia del estado actual y el historial de ubicaciones.
-    *   *Métodos:*
-        *   save(LocationTracking tracking): LocationTracking
-        *   findByFragileCitizenId(FragileCitizenId citizenId): Optional<LocationTracking>
-        *   findHistoryByFragileCitizenId(FragileCitizenId citizenId, Instant periodStart, Instant periodEnd): List<Location>
+##### Messaging & Event Publishing
 
-*   **ZoneViolationRepositoryImpl**
-    *   Implementación concreta de `ZoneViolationRepository`.
-    *   Persiste las violaciones de zonas seguras detectadas por el dominio.
-    *   *Métodos:*
-        *   save(ZoneViolation violation): ZoneViolation
-        *   findByFragileCitizenId(FragileCitizenId citizenId): List<ZoneViolation>
-        *   findBySafeZoneId(SafeZoneId safeZoneId): List<ZoneViolation>
-
-##### JPA Entities
-
-*   **SafeZoneJpaEntity**
-    *   Representación persistente del agregado SafeZone en base de datos relacional.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   name: String
-        *   latitude: Double
-        *   longitude: Double
-        *   radiusInMeters: Double
-        *   status: String
-        *   createdAt: Instant
-        *   updatedAt: Instant
-
-*   **LocationTrackingJpaEntity**
-    *   Representación persistente del seguimiento actual de un Fragile Citizen.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   currentLatitude: Double
-        *   currentLongitude: Double
-        *   accuracyInMeters: Double
-        *   currentStatus: String
-        *   lastUpdatedAt: Instant
-
-*   **LocationRecordJpaEntity**
-    *   Representa un registro individual e inmutable del historial de ubicaciones.
-    *   *Atributos:*
-        *   id: UUID
-        *   locationTrackingId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-*   **ZoneViolationJpaEntity**
-    *   Representación persistente de una violación de zona segura detectada.
-    *   *Atributos:*
-        *   id: UUID
-        *   safeZoneId: UUID
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   detectedAt: Instant
-
-##### Spring Data JPA Repositories
-
-*   **SafeZoneJpaRepository**
-    *   Repositorio Spring Data utilizado por `SafeZoneRepositoryImpl`.
-    *   *Métodos:*
-        *   findById(UUID id)
-        *   findByFragileCitizenIdAndStatus(UUID fragileCitizenId, String status)
-        *   findAllByFragileCitizenId(UUID fragileCitizenId)
-
-*   **LocationTrackingJpaRepository**
-    *   Repositorio Spring Data utilizado para acceder al seguimiento actual.
-    *   *Métodos:*
-        *   findByFragileCitizenId(UUID fragileCitizenId)
-
-*   **LocationRecordJpaRepository**
-    *   Repositorio Spring Data utilizado para consultar el historial de telemetría de ubicaciones.
-    *   *Métodos:*
-        *   findByLocationTrackingIdAndRecordedAtBetween(UUID trackingId, Instant start, Instant end)
-
-*   **ZoneViolationJpaRepository**
-    *   Repositorio Spring Data utilizado para consultar las violaciones registradas.
-    *   *Métodos:*
-        *   findByFragileCitizenId(UUID fragileCitizenId)
-        *   findBySafeZoneId(UUID safeZoneId)
-
-##### Assemblers & Converters
-
-*   **SafeZonePersistenceAssembler**
-    *   Convierte bidireccionalmente entre el agregado de dominio `SafeZone` y `SafeZoneJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(SafeZone safeZone): SafeZoneJpaEntity
-        *   toDomain(SafeZoneJpaEntity entity): SafeZone
-
-*   **LocationTrackingPersistenceAssembler**
-    *   Convierte bidireccionalmente entre `LocationTracking` y `LocationTrackingJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(LocationTracking tracking): LocationTrackingJpaEntity
-        *   toDomain(LocationTrackingJpaEntity entity): LocationTracking
-
-*   **ZoneViolationPersistenceAssembler**
-    *   Convierte bidireccionalmente entre `ZoneViolation` y `ZoneViolationJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(ZoneViolation violation): ZoneViolationJpaEntity
-        *   toDomain(ZoneViolationJpaEntity entity): ZoneViolation
-
-*   **CoordinatesConverter**
-    *   Convierte el Value Object `Coordinates` a los campos persistentes `latitude` y `longitude`, y viceversa.
-
-##### Inbound Infrastructure Adapters
-
-*   **WearableLocationAdapter**
-    *   Implementa el mecanismo técnico utilizado para recibir las ubicaciones provenientes del Wearable Device (mediante HTTP, MQTT u otro protocolo IoT).
-    *   Convierte el mensaje externo recibido en `WearableLocationMessage` y lo entrega al `WearableLocationInputPort`.
-    *   No contiene lógica de evaluación de geocercas.
-
-##### Outbound Infrastructure Adapters (Messaging)
-
-*   **MobilityEventPublisherAdapter**
-    *   Implementa el puerto de salida `MobilityEventOutputPort`.
-    *   Publica eventos de integración mediante el mecanismo de mensajería (Message Broker: RabbitMQ/Kafka).
-    *   Publica principalmente `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-    *   *Métodos:*
-        *   publish(SafeZoneViolationDetectedEvent event): void
-
-*   **SafeZoneViolationIntegrationEvent**
-    *   Representación serializable del evento de integración enviado fuera del Bounded Context.
-    *   *Atributos:*
-        *   eventId: UUID
-        *   fragileCitizenId: UUID
-        *   safeZoneId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   detectedAt: Instant
-
-##### Infrastructure Configuration
-
-*   **MobilityPersistenceConfiguration:** Configura los componentes de persistencia JPA, conexiones al pool de base de datos y gestión de transacciones.
-*   **MobilityMessagingConfiguration:** Configura el broker de mensajería, exchanges/topics, serialización JSON y canales de publicación de eventos.
-*   **WearableIntegrationConfiguration:** Configura el conector y los endpoints del protocolo técnico de comunicación con el Wearable Device.
-
-##### Responsabilidades de la Infrastructure Layer
-
-*   Implementar técnicamente los repositorios definidos por el Domain Layer.
-*   Persistir de forma consistente `SafeZone`, `LocationTracking`, `LocationRecord` y `ZoneViolation`.
-*   Implementar la capa técnica de transporte y comunicación con el Wearable Device.
-*   Publicar eventos de integración hacia el broker para el consumo de Emergency & Alerting.
-*   Configurar los beans de Spring para JPA, base de datos y mensajería asíncrona.
-*   Transformar objetos de dominio a entidades de persistencia y viceversa (aislando la base de datos).
-*   Mantener los detalles tecnológicos y dependencias de frameworks fuera del Domain y Application Layer.
-*   No implementar reglas de negocio como la evaluación de geocercas o la determinación de violaciones; estas responsabilidades pertenecen estrictamente al Domain Layer.
+-   `WearableLocationMqttSubscriber` y `WearableLocationMessageHandler`: Suscriben al tópico `location` del broker Mosquitto mediante MQTT sobre WebSocket (QoS 1) y delegan en `WearableLocationInputPort`.
+-   `MobilityEventPublisherAdapter`: Implementa `MobilityEventOutputPort` y publica `SafeZoneViolationIntegrationEvent` (`eventId: UUID`, `fragileCitizenId: UUID`, `safeZoneId: UUID`, `latitude: Double`, `longitude: Double`, `detectedAt: Instant`) en memoria mediante Spring Application Events hacia Emergency & Alerting.
 
 #### 2.6.6.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.63 presenta los componentes del Bounded Context **Mobility & Geofencing**: el consumidor de ubicación del wearable y los controladores REST en la Interface Layer; los servicios de comandos y consultas en la Application Layer; los agregados `SafeZone` y `LocationTracking`, la entidad `ZoneViolation` y el servicio de evaluación de geocercas en la Domain Layer; y los adaptadores de persistencia, la ACL hacia Profile y el publicador de eventos en la Infrastructure Layer.
+La Figura 2.62 presenta los componentes del Bounded Context **Mobility & Geofencing**: el consumidor de ubicación del wearable y los controladores REST en la Interface Layer; los servicios de comandos y consultas en la Application Layer; los agregados `SafeZone` y `LocationTracking`, la entidad `ZoneViolation` y el servicio de evaluación de geocercas en la Domain Layer; y los adaptadores de persistencia, la ACL hacia Profile y el publicador de eventos en la Infrastructure Layer.
 
-<a id="figura-2-63"></a>**Figura 2.63.** Diagrama de componentes del Bounded Context Mobility & Geofencing
+<a id="figura-2-62"></a>**Figura 2.62.** Diagrama de componentes del Bounded Context Mobility & Geofencing
 
 ![Mobility & Geofencing Component Diagram](assets/images/chapterII/c4-diagrams/MobilityandGeofencing.png)
 
@@ -8258,31 +7852,31 @@ En esta sección se presenta la estructura interna del Bounded Context **Mobilit
 
 ##### 2.6.6.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.64 presenta la Domain Layer del Bounded Context **Mobility & Geofencing**, organizada alrededor de los agregados `SafeZone` y `LocationTracking`, la entidad `ZoneViolation` y el Domain Service `GeofenceEvaluationService`, que concentra la regla espacial de evaluación de una ubicación contra los límites de una zona segura.
+El diagrama UML de la Figura 2.63 presenta la Domain Layer del Bounded Context **Mobility & Geofencing**, organizada alrededor de los agregados `SafeZone` y `LocationTracking`, la entidad `ZoneViolation` y el Domain Service `GeofenceEvaluationService`, que concentra la regla espacial de evaluación de una ubicación contra los límites de una zona segura.
 
-<a id="figura-2-64"></a>**Figura 2.64.** Diagrama de clases de la Domain Layer de Mobility & Geofencing
+<a id="figura-2-63"></a>**Figura 2.63.** Diagrama de clases de la Domain Layer de Mobility & Geofencing
 
 ![Mobility & Geofencing Domain Class Diagram](assets/images/chapterII/classDiagrams/geofecingDomainLayerClassDiagram.png)
 
 ##### 2.6.6.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.65 presenta el diseño de persistencia del Bounded Context **Mobility & Geofencing**, derivado de sus agregados: `safe_zones` guarda la configuración de cada zona segura con su centro y radio, `location_trackings` mantiene el estado de ubicación vigente de un Fragile Citizen, `location_records` conserva el historial inmutable de ubicaciones recibidas y `zone_violations` registra cada evaluación que resultó externa a una zona segura activa.
+La Figura 2.64 presenta el diseño de persistencia del Bounded Context **Mobility & Geofencing**, derivado de sus agregados: `safe_zones` guarda la configuración de cada zona segura con su centro y radio, `location_trackings` mantiene el estado de ubicación vigente de un Fragile Citizen, `location_records` conserva el historial inmutable de ubicaciones recibidas y `zone_violations` registra cada evaluación que resultó externa a una zona segura activa.
 
 Las columnas `fragile_citizen_id` y `wearable_device_id` referencian los perfiles gobernados por el Bounded Context Profile y los dispositivos gobernados por Health Monitoring. La resolución de una violación no se persiste en este contexto: su responsabilidad termina en la detección y el registro, mientras que la atención y el cierre pertenecen a Emergency & Alerting.
 
-<a id="figura-2-65"></a>**Figura 2.65.** Diagrama de base de datos de Mobility & Geofencing
+<a id="figura-2-64"></a>**Figura 2.64.** Diagrama de base de datos de Mobility & Geofencing
 
 ![Mobility & Geofencing Database Design Diagram](assets/images/chapterII/databaseDiagrams/mobility-and-geofencing-db-diagram.png)
 
 ### 2.6.7. Bounded Context: IAM
 
-El Bounded Context **IAM** pertenece al Generic Domain de Guardian+. Su responsabilidad consiste en gestionar la identidad digital de cuidadores y familiares: el registro y la verificación de credenciales mediante correo electrónico, la autenticación en dos pasos con un código OTP y la recuperación segura de la contraseña.
+El Bounded Context **IAM** pertenece al Generic Domain de Guardian+. Su responsabilidad consiste en gestionar la identidad digital de cuidadores y familiares: el registro y la verificación de credenciales mediante correo electrónico, la autenticación en dos pasos con un código OTP, el acceso con Google y la recuperación segura de la contraseña.
 
-En la versión entregada, el código OTP es obligatorio en cada inicio de sesión con correo y contraseña, mientras que el acceso con Google no lo solicita. Los elementos del diseño que permiten habilitar o deshabilitar el segundo factor por cuenta (`twoFactorEnabled`, `EnableTwoFactorCommand`, `DisableTwoFactorCommand`, `TwoFactorSettingChangedEvent` y `PUT /{userAccountId}/two-factor`) corresponden a una opción prevista para versiones posteriores y no forman parte de los Web Services actuales.
+El código OTP es obligatorio en cada inicio de sesión con correo y contraseña, mientras que el acceso con Google no lo solicita, ya que Google ya verificó el correo de la cuenta. La opción de habilitar o deshabilitar el segundo factor por cuenta se contempla para versiones posteriores y no forma parte del modelo actual.
 
-A diferencia de los demás contextos, IAM no consume eventos de integración de ningún otro Bounded Context: es el contexto más upstream del dominio y actúa como Open Host Service (OHS), publicando un Published Language (PL) basado en JSON Web Tokens (JWT) firmados que cada contexto descendente valida localmente, sin consultar la base de datos de identidad.
+A diferencia de los demás contextos, IAM no consume eventos de integración de ningún otro Bounded Context: es el contexto más upstream del dominio y actúa como Open Host Service (OHS), publicando un Published Language (PL) basado en JSON Web Tokens (JWT) firmados con RS256 que cada contexto descendente valida localmente, sin consultar la base de datos de identidad.
 
-La arquitectura táctica se diseñó sobre Java y Spring Boot con la misma estructura de paquetes de cuatro capas que el resto de Bounded Contexts: domain, interfaces, application e infrastructure. Su código se organizará en el paquete `com.healthify.guardian.platform.iam` del repositorio `guardian-plus-platform`, con la siguiente estructura:
+La arquitectura táctica se implementa sobre Java y Spring Boot con la misma estructura de paquetes de cuatro capas que el resto de Bounded Contexts: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.iam` del repositorio `guardian-plus-platform`, con la siguiente estructura:
 
 ```
 com.healthify.guardian.platform.iam/
@@ -8292,14 +7886,13 @@ com.healthify.guardian.platform.iam/
 │   │   ├── commands/
 │   │   ├── events/
 │   │   ├── queries/
-│   │   ├── services/
 │   │   └── valueobjects/
-│   └── repositories/
+│   ├── repositories/
+│   └── services/
 ├── interfaces/
 │   ├── acl/
 │   ├── events/
 │   └── rest/
-│       ├── controllers/
 │       ├── resources/
 │       └── transform/
 ├── application/
@@ -8309,6 +7902,7 @@ com.healthify.guardian.platform.iam/
 │   │   ├── commandservices/
 │   │   ├── eventhandlers/
 │   │   └── queryservices/
+│   ├── outboundservices/
 │   └── queryservices/
 └── infrastructure/
     ├── notifications/
@@ -8317,50 +7911,53 @@ com.healthify.guardian.platform.iam/
     │   └── jpa/
     │       ├── adapters/
     │       ├── assemblers/
-    │       ├── converters/
     │       ├── entities/
     │       └── repositories/
     ├── scheduling/
     └── security/
-        └── adapters/
+        ├── adapters/
+        └── configuration/
 ```
 
 #### 2.6.7.1. Domain Layer
 
-Encapsula las reglas de identidad y acceso: la unicidad del correo electrónico, la obligatoriedad de verificación de la cuenta, la vigencia y el consumo de un solo uso de los códigos de segundo factor y de los tokens de recuperación de contraseña. Del Design-Level EventStorming se desprende una decisión de modelado central: los secretos de vida corta se separan de `UserAccount` en agregados propios (`OneTimePassword` y `PasswordResetToken`), ya que poseen un ciclo de vida independiente —emisión, vigencia, consumo— que no debe acoplarse a las invariantes permanentes de la cuenta. Esta separación es la que el diseño de base de datos refleja mediante las tablas `otp_codes` y `password_reset_tokens`.
+Encapsula las reglas de identidad y acceso: la unicidad del correo electrónico, la obligatoriedad de verificación de la cuenta, la vigencia, el consumo de un solo uso y el bloqueo por intentos fallidos de los códigos de segundo factor, y la vigencia del token de recuperación de contraseña. Los códigos OTP se separan de `UserAccount` en un agregado propio (`OneTimePassword`), ya que una cuenta acumula varios códigos con su propio ciclo de emisión, vigencia y consumo. El token de recuperación, en cambio, se guarda en la propia cuenta, porque cada cuenta tiene a lo sumo un token vigente y emitir uno nuevo reemplaza al anterior.
 
-Ninguno de los secretos se conserva en claro: el dominio almacena únicamente su hash (`code_hash` y `token_hash`), de modo que una filtración de la base de datos no permite reconstruir el código enviado al usuario.
+Ninguno de los secretos se conserva en claro: el dominio almacena únicamente su hash (`code_hash` y `password_reset_token_hash`), de modo que una filtración de la base de datos no permite reconstruir el código o el token enviado al usuario.
 
 ##### Aggregates
 
 *   **UserAccount**
     *   Agregado raíz que representa la identidad digital de un cuidador o familiar registrado en Guardian+.
     *   Hereda de `AbstractDomainAggregateRoot<UserAccount>` para registrar y publicar eventos de dominio.
-    *   Gobierna de forma autónoma su ciclo de vida (`PENDING_EMAIL_VERIFICATION → ACTIVE`), rechazando la autenticación mientras el correo no haya sido verificado. El indicador `emailVerified` registra el hecho de la verificación y `status` gobierna la habilitación para autenticarse; la cuenta transiciona a `ACTIVE` únicamente cuando el correo queda verificado.
+    *   Gobierna su ciclo de vida (`PENDING_EMAIL_VERIFICATION → ACTIVE`), rechazando la autenticación mientras el correo no haya sido verificado. El indicador `emailVerified` registra el hecho de la verificación y `status` gobierna la habilitación para autenticarse.
     *   El correo electrónico es la única credencial de identificación: la autenticación no admite nombre de usuario.
     *   *Atributos:*
         *   `id: UserAccountId`
         *   `email: Email`
         *   `passwordHash: HashedPassword`
-        *   `emailVerified: Boolean`
-        *   `twoFactorEnabled: Boolean`
+        *   `emailVerified: boolean`
         *   `status: UserAccountStatus`
+        *   `passwordResetTokenHash: HashedSecret`
+        *   `passwordResetTokenExpiresAt: Instant`
+        *   `googleSubject: GoogleSubject`
         *   `createdAt: Instant`
         *   `updatedAt: Instant`
     *   *Métodos:*
-        *   `UserAccount(RegisterUserCredentialsCommand command, HashedPassword passwordHash)`
+        *   `UserAccount(RegisterUserCredentialsCommand command, HashedPassword passwordHash)`: crea la cuenta en `PENDING_EMAIL_VERIFICATION`.
+        *   `UserAccount(GoogleSubject googleSubject, Email email, HashedPassword unusablePasswordHash)`: crea una cuenta con Google, ya verificada y `ACTIVE`, con una contraseña inutilizable.
+        *   `linkGoogleAccount(GoogleSubject googleSubject, Supplier<HashedPassword> unusablePasswordHash): void`: vincula Google a una cuenta existente; si la cuenta no estaba verificada, la verifica y reemplaza su contraseña por una inutilizable. Rechaza vincular una cuenta de Google distinta a la ya vinculada.
         *   `confirmEmailVerification(): void`
-        *   `validateCredentials(String rawPassword, PasswordHasher hasher): boolean`
-        *   `changePassword(HashedPassword newPasswordHash): void`
-        *   `enableTwoFactor(): void`
-        *   `disableTwoFactor(): void`
-        *   `requiresSecondFactor(): boolean`
+        *   `logIn(String rawPassword, PasswordHasher hasher): boolean`
+        *   `authenticate(): void`
+        *   `generatePasswordResetToken(HashedSecret tokenHash, Instant expiresAt): void`
+        *   `resetPassword(HashedPassword newPasswordHash, Instant now): void`: exige un token vigente y lo consume.
+        *   `hasUsablePasswordResetToken(Instant now): boolean`
         *   `canAuthenticate(): boolean`
-        *   `isEmailVerified(): boolean`
 
 *   **OneTimePassword**
-    *   Agregado raíz que representa un código de un solo uso emitido hacia el correo del usuario, ya sea como segundo factor de un intento de login o como confirmación de la verificación de la cuenta. El propósito de la emisión se declara en `purpose`.
-    *   Su estado no se persiste como columna: se deriva de `usedAt` y `expiresAt`, de modo que un código es utilizable únicamente mientras no haya sido consumido ni haya vencido.
+    *   Agregado raíz que representa un código de un solo uso emitido hacia el correo del usuario, ya sea como segundo factor de un inicio de sesión o como confirmación de la verificación de la cuenta. El propósito de la emisión se declara en `purpose`.
+    *   Su estado no se persiste como columna: un código es utilizable mientras no haya sido consumido, no haya vencido y no acumule cinco intentos fallidos (`MAX_FAILED_ATTEMPTS = 5`).
     *   *Atributos:*
         *   `id: OtpId`
         *   `userAccountId: UserAccountId`
@@ -8368,41 +7965,28 @@ Ninguno de los secretos se conserva en claro: el dominio almacena únicamente su
         *   `purpose: OtpPurpose`
         *   `expiresAt: Instant`
         *   `usedAt: Instant`
+        *   `failedAttempts: int`
         *   `createdAt: Instant`
     *   *Métodos:*
-        *   `OneTimePassword(GenerateOtpCommand command, HashedSecret codeHash, Instant expiresAt)`
-        *   `verify(String candidateCode, SecretHasher hasher, Instant now): boolean`
+        *   `OneTimePassword(UserAccountId userAccountId, OtpPurpose purpose, HashedSecret codeHash, Instant expiresAt)`
+        *   `verify(String candidateCode, SecretHasher hasher, Instant now): boolean`: un código correcto queda consumido; uno incorrecto suma un intento fallido.
         *   `markAsUsed(Instant now): void`
         *   `isUsable(Instant now): boolean`
         *   `isExpired(Instant now): boolean`
         *   `isUsed(): boolean`
+        *   `isLocked(): boolean`
 
-*   **PasswordResetToken**
-    *   Agregado raíz que representa un token opaco de un solo uso emitido para restablecer la contraseña de una cuenta. Se modela como agregado propio porque una cuenta puede acumular varios tokens a lo largo del tiempo, cada uno con su vigencia y su consumo independiente.
-    *   *Atributos:*
-        *   `id: PasswordResetTokenId`
-        *   `userAccountId: UserAccountId`
-        *   `tokenHash: HashedSecret`
-        *   `expiresAt: Instant`
-        *   `usedAt: Instant`
-        *   `createdAt: Instant`
-    *   *Métodos:*
-        *   `PasswordResetToken(RequestPasswordResetCommand command, UserAccountId userAccountId, HashedSecret tokenHash, Instant expiresAt)`
-        *   `matches(String rawToken, SecretHasher hasher): boolean`
-        *   `markAsUsed(Instant now): void`
-        *   `isUsable(Instant now): boolean`
-        *   `isExpired(Instant now): boolean`
-
-Este contexto no requiere entidades internas: los tres agregados son de único nivel, sin objetos hijos con identidad propia.
+Este contexto no requiere entidades internas: ambos agregados son de único nivel, sin objetos hijos con identidad propia.
 
 ##### Value Objects
 
-*   **Email:** Encapsula el correo electrónico (`value: String`). Invariante: formato RFC 5322 válido. Método: `matches(String other)`.
+*   **Email:** Encapsula el correo electrónico normalizado en minúsculas (`value: String`, máximo 254 caracteres). Invariante: formato de correo válido. Método: `matches(String other)`.
+*   **GoogleSubject:** Identificador estable de la cuenta de Google (`value: String`, máximo 255 caracteres).
 *   **HashedPassword:** Encapsula el hash irreversible de la contraseña (`hash: String`). Nunca expone ni acepta la contraseña en texto plano fuera del `PasswordHasher`.
-*   **HashedSecret:** Encapsula el hash irreversible de un secreto de vida corta (`hash: String`), utilizado tanto para los códigos OTP (`code_hash`) como para los tokens de recuperación (`token_hash`).
+*   **HashedSecret:** Encapsula el hash irreversible de un secreto de vida corta (`hash: String`), utilizado para los códigos OTP y para el token de recuperación.
 *   **UserAccountStatus:** Enum (`PENDING_EMAIL_VERIFICATION`, `ACTIVE`). Método: `canAuthenticate()`.
 *   **OtpPurpose:** Enum (`LOGIN`, `EMAIL_VERIFICATION`) que declara para qué fue emitido un código de un solo uso.
-*   **UserAccountId / OtpId / PasswordResetTokenId:** Identificadores inmutables tipo UUID.
+*   **UserAccountId / OtpId:** Identificadores inmutables tipo UUID.
 
 ##### Domain Services (Puertos)
 
@@ -8413,13 +7997,14 @@ Este contexto no requiere entidades internas: los tres agregados son de único n
 ##### Commands & Queries (Domain Model)
 
 *   `RegisterUserCredentialsCommand(String email, String rawPassword)`
-*   `GenerateOtpCommand(UUID userAccountId, String purpose)`
+*   `SendEmailVerificationRequestCommand(UUID userAccountId)`
 *   `VerifyEmailCommand(UUID userAccountId, String code)`
 *   `LoginCommand(String email, String rawPassword)`
+*   `TriggerTwoFactorCommand(UUID userAccountId)`
+*   `ResendLoginOtpCommand(UUID userAccountId)`
 *   `VerifyOtpCommand(UUID userAccountId, String code)`
 *   `AuthenticateUserCommand(UUID userAccountId)`
-*   `EnableTwoFactorCommand(UUID userAccountId)`
-*   `DisableTwoFactorCommand(UUID userAccountId)`
+*   `SignInWithGoogleCommand(String idToken)`
 *   `RequestPasswordResetCommand(String email)`
 *   `ResetPasswordCommand(String token, String newRawPassword)`
 *   `GetUserAccountByIdQuery(UserAccountId userAccountId)`
@@ -8429,15 +8014,15 @@ Este contexto no requiere entidades internas: los tres agregados son de único n
 
 ##### Domain Events
 
-*   `UserCredentialsRegisteredEvent`: Emitido al registrar exitosamente las credenciales, con la cuenta en estado `PENDING_EMAIL_VERIFICATION`.
-*   `OtpGeneratedEvent`: Emitido tras emitir un código de un solo uso, portando su propósito y su vencimiento; el código en claro viaja únicamente hacia el adaptador de notificaciones y nunca se persiste.
-*   `OtpVerifiedEvent`: Emitido cuando el código ingresado coincide con el hash almacenado dentro de la ventana de vigencia.
-*   `EmailVerifiedEvent`: Emitido cuando el usuario confirma su correo con un código de propósito `EMAIL_VERIFICATION`; transiciona la cuenta a `ACTIVE`.
-*   `CredentialsValidatedEvent`: Emitido cuando `Login` valida correctamente el correo y la contraseña.
-*   `UserAuthenticatedEvent`: Emitido al concluir exitosamente el flujo de autenticación; dispara la emisión del JWT firmado.
-*   `TwoFactorSettingChangedEvent`: Emitido al habilitar o deshabilitar el segundo factor de una cuenta (previsto para versiones posteriores).
-*   `PasswordResetTokenIssuedEvent`: Emitido al emitir un token de recuperación de contraseña, portando su vencimiento.
-*   `PasswordResetCompletedEvent`: Emitido al completar el cambio de contraseña con un token vigente, que queda consumido.
+*   `UserCredentialsRegisteredEvent(UserAccountId userAccountId, Email email, Instant registeredAt)`: Emitido al registrar las credenciales, con la cuenta en `PENDING_EMAIL_VERIFICATION`.
+*   `UserSignedUpWithGoogleEvent(UserAccountId userAccountId, Email email, Instant signedUpAt)`: Emitido al crear una cuenta con Google.
+*   `OtpGeneratedEvent(OtpId otpId, UserAccountId userAccountId, OtpPurpose purpose, Instant expiresAt)`: Emitido tras emitir un código de un solo uso; el código en claro viaja únicamente hacia el adaptador de correo y nunca se persiste.
+*   `OtpVerifiedEvent(OtpId otpId, UserAccountId userAccountId, OtpPurpose purpose, Instant verifiedAt)`: Emitido cuando el código ingresado coincide con el hash almacenado dentro de su vigencia.
+*   `EmailVerifiedEvent(UserAccountId userAccountId, Email email, Instant verifiedAt)`: Emitido cuando la cuenta queda verificada y pasa a `ACTIVE`.
+*   `UserLoggedInEvent(UserAccountId userAccountId, Instant loggedInAt)`: Emitido cuando `Login` valida correctamente el correo y la contraseña.
+*   `UserAuthenticatedEvent(UserAccountId userAccountId, Instant authenticatedAt)`: Emitido al concluir el flujo de autenticación, antes de emitir el JWT.
+*   `PasswordResetTokenGeneratedEvent(UserAccountId userAccountId, Email email, Instant expiresAt)`: Emitido al generar un token de recuperación de contraseña.
+*   `PasswordResetCompletedEvent(UserAccountId userAccountId, Instant completedAt)`: Emitido al completar el cambio de contraseña con un token vigente, que queda consumido.
 
 ##### Repositories (Domain Interfaces)
 
@@ -8446,129 +8031,140 @@ Este contexto no requiere entidades internas: los tres agregados son de único n
     *   `findById(UserAccountId id): Optional<UserAccount>`
     *   `findByEmail(Email email): Optional<UserAccount>`
     *   `existsByEmail(Email email): boolean`
+    *   `findByPasswordResetTokenHash(HashedSecret tokenHash): Optional<UserAccount>`
+    *   `findByGoogleSubject(GoogleSubject googleSubject): Optional<UserAccount>`
 *   **OneTimePasswordRepository:**
     *   `save(OneTimePassword otp): OneTimePassword`
     *   `findById(OtpId id): Optional<OneTimePassword>`
     *   `findLatestUsableByUserAccountIdAndPurpose(UserAccountId userAccountId, OtpPurpose purpose, Instant now): Optional<OneTimePassword>`
-    *   `deleteExpiredUnusedBefore(Instant threshold): int`
-*   **PasswordResetTokenRepository:**
-    *   `save(PasswordResetToken token): PasswordResetToken`
-    *   `findById(PasswordResetTokenId id): Optional<PasswordResetToken>`
-    *   `findUsableByTokenHash(HashedSecret tokenHash, Instant now): Optional<PasswordResetToken>`
+    *   `countIssuedSince(UserAccountId userAccountId, OtpPurpose purpose, Instant since): int`
     *   `deleteExpiredUnusedBefore(Instant threshold): int`
 
 #### 2.6.7.2. Interface Layer
 
-Traduce estímulos externos hacia comandos y consultas de aplicación y expone contratos HTTP RESTful para la app móvil. Al ser el contexto más upstream del dominio, no canaliza eventos de integración entrantes.
+Traduce estímulos externos hacia comandos y consultas de aplicación y expone contratos HTTP RESTful para las aplicaciones móviles. Al ser el contexto más upstream del dominio, no canaliza eventos de integración entrantes.
 
 ##### REST Controllers
 
-*   **AuthController** (`/api/v1/auth`):
-    *   `POST /register`: Registra nuevas credenciales de usuario.
-    *   `POST /verify-email`: Confirma el correo electrónico mediante el código de propósito `EMAIL_VERIFICATION` enviado.
+*   **AuthController** (`/api/v1/auth`), público:
+    *   `POST /register`: Registra nuevas credenciales de usuario y envía el código de verificación de correo.
+    *   `POST /verify-email`: Confirma el correo electrónico con el código de propósito `EMAIL_VERIFICATION`.
     *   `POST /verify-email/resend`: Reemite el código de verificación de correo.
-    *   `POST /login`: Valida correo y contraseña y dispara el desafío OTP.
+    *   `POST /login`: Valida correo y contraseña y envía el código OTP de propósito `LOGIN`; una cuenta sin verificar recibe `403` con su identificador.
     *   `POST /otp/verify`: Verifica el código OTP de propósito `LOGIN` y, de ser correcto, emite el JWT de sesión.
-    *   `POST /password-reset/request`: Emite y envía el token de recuperación de contraseña.
-    *   `POST /password-reset/confirm`: Establece la nueva contraseña a partir de un token vigente y no consumido.
+    *   `POST /otp/resend`: Reemite el código OTP de un inicio de sesión en curso.
+    *   `POST /google`: Inicia sesión o registra la cuenta con un ID token de Google y emite el JWT de sesión, sin código OTP.
+    *   `POST /password-reset/request`: Genera y envía el token de recuperación de contraseña.
+    *   `POST /password-reset/confirm`: Establece la nueva contraseña a partir de un token vigente.
 *   **UserAccountsController** (`/api/v1/user-accounts`):
+    *   `GET /me`: Recupera la cuenta del JWT de la petición; siempre exige autenticación.
     *   `GET /{userAccountId}`: Recupera el detalle de una cuenta.
-    *   `GET /availability`: Consulta la disponibilidad de un correo electrónico (`Email Available?`).
-    *   `PUT /{userAccountId}/two-factor`: Habilita o deshabilita el segundo factor de autenticación de la cuenta (previsto para versiones posteriores).
+    *   `GET /availability?email=`: Consulta la disponibilidad de un correo electrónico (`Email Available?`); es público.
 
 ##### Resources & Assemblers
 
-*   *Resources (DTOs):* `RegisterUserCredentialsResource`, `VerifyEmailResource`, `LoginResource`, `VerifyOtpResource`, `TwoFactorSettingResource`, `RequestPasswordResetResource`, `ResetPasswordResource`, `UserAccountResource`, `AuthenticatedSessionResource`.
-*   *Assemblers (Mappers):* `RegisterUserCredentialsCommandFromResourceAssembler`, `LoginCommandFromResourceAssembler`, `VerifyOtpCommandFromResourceAssembler`, `TwoFactorCommandFromResourceAssembler`, `UserAccountResourceFromEntityAssembler`, `AuthenticatedSessionResourceFromTokenAssembler`.
+*   *Resources (DTOs):* `RegisterUserCredentialsResource`, `SendEmailVerificationRequestResource`, `VerifyEmailResource`, `LoginResource`, `OtpChallengeResource`, `VerifyOtpResource`, `ResendLoginOtpResource`, `SignInWithGoogleResource`, `RequestPasswordResetResource`, `ResetPasswordResource`, `UserAccountResource`, `AuthenticatedSessionResource`, `EmailAvailabilityResource`, además del `MessageResource` compartido para las respuestas de confirmación. Las contraseñas deben tener entre 8 y 72 caracteres y los códigos, seis dígitos.
+*   *Assemblers (Mappers):* `RegisterUserCredentialsCommandFromResourceAssembler`, `SendEmailVerificationRequestCommandFromResourceAssembler`, `VerifyEmailCommandFromResourceAssembler`, `LoginCommandFromResourceAssembler`, `VerifyOtpCommandFromResourceAssembler`, `ResendLoginOtpCommandFromResourceAssembler`, `SignInWithGoogleCommandFromResourceAssembler`, `RequestPasswordResetCommandFromResourceAssembler`, `ResetPasswordCommandFromResourceAssembler`, `UserAccountResourceFromEntityAssembler`, `AuthenticatedSessionResourceFromTokenAssembler`.
 
-Los recursos de salida nunca exponen el hash de la contraseña ni el de un código o token: `UserAccountResource` publica únicamente el identificador, el correo, el estado, la verificación del correo y la habilitación del segundo factor.
+Los recursos de salida nunca exponen el hash de la contraseña ni el de un código o token: `UserAccountResource` publica únicamente el identificador, el correo, el estado y la verificación del correo, y `AuthenticatedSessionResource` publica el identificador de la cuenta, el JWT, su tipo (`Bearer`) y su vencimiento.
 
 ##### Integration Events & ACL Facade
 
 *   *Eventos publicados (outbound):*
-    *   `UserAccountRegisteredIntegrationEvent`: Notifica a `Profile` el alta de una nueva identidad, mediante Event-Carried State Transfer, para la creación del perfil asociado.
-    *   `UserAccountVerifiedIntegrationEvent`: Notifica la activación definitiva de la cuenta.
+    *   `UserAccountRegisteredIntegrationEvent(UUID userAccountId, String email, Instant registeredAt)`: Notifica el alta de una nueva identidad, tanto por registro con correo como con Google, mediante Event-Carried State Transfer. Está previsto para que `Profile` cree el perfil asociado; en la versión actual ningún contexto lo consume todavía.
+    *   `UserAccountVerifiedIntegrationEvent(UUID userAccountId, String email, Instant verifiedAt)`: Notifica la activación definitiva de la cuenta.
 *   *Eventos consumidos (inbound):* Ninguno. IAM no depende de señales de negocio de otros contextos.
-*   `IamContextFacade`: Interfaz expuesta para la validación síncrona de tokens y la consulta puntual de existencia de una `UserAccount` desde otros contextos, sin exponer el modelo interno de credenciales.
+*   `IamContextFacade`: Fachada para consultas sincrónicas desde otros contextos, sin exponer el modelo interno de credenciales:
+    *   `existsUserAccount(UUID userAccountId): boolean`
+    *   `fetchEmailByUserAccountId(UUID userAccountId): Optional<String>`
+    *   `fetchUserAccountIdBySessionToken(String accessToken): Optional<UUID>`
 
 #### 2.6.7.3. Application Layer
 
-Orquesta los flujos de registro, verificación, autenticación y recuperación de contraseña delegando las reglas de negocio en los agregados correspondientes. Los Event Handlers materializan directamente las policies identificadas en el Design-Level EventStorming.
+Orquesta los flujos de registro, verificación, autenticación y recuperación de contraseña delegando las reglas de negocio en los agregados correspondientes. Los Event Handlers materializan las policies identificadas en el Design-Level EventStorming. Los servicios retornan `Result<T, ApplicationError>`, que la capa de interfaz traduce a respuestas HTTP.
 
 ##### Command Services
 
 *   **UserAccountCommandService & UserAccountCommandServiceImpl:**
-    *   `handle(RegisterUserCredentialsCommand command): Optional<UserAccount>`: Valida la disponibilidad del correo, aplica `PasswordHasher` y persiste el agregado en estado `PENDING_EMAIL_VERIFICATION`, con `emailVerified` en falso.
-    *   `handle(VerifyEmailCommand command): void`: Recupera el código utilizable de propósito `EMAIL_VERIFICATION`, lo verifica contra su hash, lo marca como usado y transiciona la cuenta a `ACTIVE`.
-    *   `handle(EnableTwoFactorCommand command): void` y `handle(DisableTwoFactorCommand command): void`: Modifican la exigencia del segundo factor de la cuenta (previstos para versiones posteriores).
-    *   `handle(ResetPasswordCommand command): void`: Recupera el token utilizable por su hash, lo marca como usado y reemplaza el `HashedPassword` de la cuenta asociada.
-*   **PasswordResetCommandService & PasswordResetCommandServiceImpl:**
-    *   `handle(RequestPasswordResetCommand command): Optional<PasswordResetToken>`: Emite un token opaco mediante `SecretGenerator`, persiste únicamente su hash y publica `PasswordResetTokenIssuedEvent`. Si el correo no corresponde a ninguna cuenta, la operación no revela esa condición al solicitante.
+    *   `handle(RegisterUserCredentialsCommand command)`: Rechaza un correo ya registrado, aplica `PasswordHasher` y persiste la cuenta en `PENDING_EMAIL_VERIFICATION`.
+    *   `handle(VerifyEmailCommand command)`: Verifica el código de propósito `EMAIL_VERIFICATION` y activa la cuenta.
+    *   `handle(RequestPasswordResetCommand command)`: Genera un token opaco con `SecretGenerator`, guarda su hash en la cuenta con una vigencia de 30 minutos y lo envía por correo.
+    *   `handle(ResetPasswordCommand command)`: Busca la cuenta por el hash del token, comprueba su vigencia y reemplaza el `HashedPassword`.
+*   **OneTimePasswordCommandService & OneTimePasswordCommandServiceImpl:**
+    *   `handle(SendEmailVerificationRequestCommand command)`: Emite y envía un código de verificación de correo.
+    *   `handle(TriggerTwoFactorCommand command)`: Emite y envía el código OTP de un inicio de sesión.
+    *   `handle(ResendLoginOtpCommand command)`: Reemite el código OTP solo si la cuenta inició sesión dentro de la vigencia del código.
+    *   Cada código tiene seis dígitos y una vigencia de 10 minutos, y se emiten como máximo cinco por cuenta y propósito cada 15 minutos.
 *   **AuthenticationCommandService & AuthenticationCommandServiceImpl:**
-    *   `handle(LoginCommand command): void`: Valida credenciales mediante `PasswordHasher.matches()`, verifica que la cuenta pueda autenticarse y publica `CredentialsValidatedEvent`.
-    *   `handle(GenerateOtpCommand command): Optional<OneTimePassword>`: Construye y persiste el agregado `OneTimePassword` con el hash del código generado por `SecretGenerator`, según el propósito recibido.
-    *   `handle(VerifyOtpCommand command): void`: Recupera el código utilizable del propósito `LOGIN` y lo verifica dentro de su vigencia, marcándolo como usado.
-    *   `handle(AuthenticateUserCommand command): String`: Emite el JWT firmado con `UserId` y roles tras la validación exitosa del flujo de autenticación.
+    *   `handle(LoginCommand command)`: Valida credenciales con `UserAccount.logIn()`; un correo inexistente y una contraseña incorrecta reciben la misma respuesta.
+    *   `handle(VerifyOtpCommand command)`: Verifica el código de propósito `LOGIN` y, si es correcto, despacha `AuthenticateUserCommand`.
+    *   `handle(AuthenticateUserCommand command)`: Emite el JWT firmado de la sesión mediante `SessionTokenService`.
+    *   `handle(SignInWithGoogleCommand command)`: Verifica el ID token con `GoogleIdTokenVerifier`, busca la cuenta por su `GoogleSubject` o por su correo, la vincula o la crea y emite el JWT.
 
 ##### Query Services
 
 *   **UserAccountQueryService & UserAccountQueryServiceImpl:** Resuelve `GetUserAccountByIdQuery`, `GetUserAccountByEmailQuery` y `GetEmailAvailabilityQuery`.
 *   **OneTimePasswordQueryService & OneTimePasswordQueryServiceImpl:** Resuelve `GetUsableOtpByUserAccountIdAndPurposeQuery`.
 
+##### Outbound Services (Puertos)
+
+*   `EmailNotificationSender`: Envía el código de verificación de correo, el código de inicio de sesión y el token de recuperación.
+*   `GoogleIdTokenVerifier`: Verifica un ID token de Google y retorna su `GoogleIdentity` (sujeto y correo).
+*   `SessionTokenService`: Emite el `SessionToken` (JWT y vencimiento) de una cuenta y resuelve la cuenta de un JWT.
+
 ##### Event Handlers
 
-*   `UserCredentialsRegisteredEventHandler`: Implementa la policy **Mandatory Email Verification**. Despacha `GenerateOtpCommand` con propósito `EMAIL_VERIFICATION` tras el registro.
-*   `CredentialsValidatedEventHandler`: Implementa la policy **Two-Factor OTP Authentication**. Despacha `GenerateOtpCommand` con propósito `LOGIN` en cada inicio de sesión con correo y contraseña.
-*   `OtpGeneratedEventHandler`: Despacha el envío del código por correo mediante el adaptador de notificaciones, según el propósito de la emisión.
-*   `OtpVerifiedEventHandler`: Despacha `AuthenticateUserCommand` cuando el propósito es `LOGIN`, cerrando el flujo de autenticación.
+*   `UserCredentialsRegisteredEventHandler`: Implementa la policy **Mandatory Email Verification**. Despacha `SendEmailVerificationRequestCommand` tras el registro y publica `UserAccountRegisteredIntegrationEvent`.
+*   `UserLoggedInEventHandler`: Implementa la policy **Two-Factor OTP Authentication**. Despacha `TriggerTwoFactorCommand` en cada inicio de sesión con correo y contraseña.
+*   `UserSignedUpWithGoogleEventHandler`: Publica `UserAccountRegisteredIntegrationEvent` para las cuentas creadas con Google.
 *   `EmailVerifiedEventHandler`: Publica `UserAccountVerifiedIntegrationEvent` hacia los contextos descendentes.
-*   `PasswordResetTokenIssuedEventHandler`: Despacha el envío del correo con el enlace de recuperación, que porta el token en claro una única vez.
 
 ##### Application ACL Implementation
 
-*   `IamContextFacadeImpl`: Implementa la fachada de acceso público del contexto (validación de tokens y existencia de cuentas).
+*   `IamContextFacadeImpl`: Implementa la fachada de acceso público del contexto.
 
 #### 2.6.7.4. Infrastructure Layer
 
-Implementa la persistencia técnica en PostgreSQL, el hashing de contraseñas, la firma/validación de JWT, la integración con el proveedor de correo electrónico y los componentes de programación temporal que sostienen la vigencia de tokens y códigos OTP.
+Implementa la persistencia técnica en PostgreSQL, el hashing de contraseñas y secretos, la firma y validación de JWT, la verificación de Google, la integración con el proveedor de correo y la limpieza periódica de códigos vencidos.
 
 ##### Persistence JPA Entities
 
-*   `UserAccountPersistenceEntity`: Mapea la tabla `user_accounts`. Columnas: `id`, `email` (única), `password_hash`, `email_verified`, `two_factor_enabled`, `status`, `created_at`, `updated_at`. Hereda campos de auditoría de `AuditableAbstractPersistenceEntity`.
-*   `OneTimePasswordPersistenceEntity`: Mapea la tabla `otp_codes`. Columnas: `id`, `user_id`, `code_hash`, `purpose`, `expires_at`, `used_at`, `created_at`.
-*   `PasswordResetTokenPersistenceEntity`: Mapea la tabla `password_reset_tokens`. Columnas: `id`, `user_id`, `token_hash`, `expires_at`, `used_at`, `created_at`.
-*   *Converters:* `UserAccountStatusConverter` y `OtpPurposeConverter` traducen los enums de dominio hacia columnas `VARCHAR(30)`.
+*   `UserAccountPersistenceEntity`: Mapea la tabla `user_accounts`. Columnas: `id`, `email` (única), `password_hash`, `email_verified`, `status`, `password_reset_token_hash` (única), `password_reset_token_expires_at`, `google_subject` (única), `created_at`, `updated_at`. Hereda los campos de auditoría de `AuditableAbstractPersistenceEntity`.
+*   `OneTimePasswordPersistenceEntity`: Mapea la tabla `otp_codes`, con un índice por cuenta y propósito. Columnas: `id`, `user_account_id`, `code_hash`, `purpose`, `expires_at`, `used_at`, `failed_attempts`, `created_at`, `updated_at`.
+*   Los enums `UserAccountStatus` y `OtpPurpose` se persisten como texto con `@Enumerated(EnumType.STRING)`.
 
 ##### Spring Data Repositories & Adapters
 
-*   `UserAccountPersistenceRepository`, `OneTimePasswordPersistenceRepository` y `PasswordResetTokenPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
-*   `UserAccountRepositoryImpl`, `OneTimePasswordRepositoryImpl` y `PasswordResetTokenRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia para traducir bidireccionalmente entre entidades JPA y agregados.
+*   `UserAccountPersistenceRepository` y `OneTimePasswordPersistenceRepository`: Extienden `JpaRepository<..., UUID>`.
+*   `UserAccountRepositoryImpl` y `OneTimePasswordRepositoryImpl`: Implementan las interfaces de dominio usando los assemblers de persistencia y publican los eventos de dominio de cada agregado al guardarlo.
 
 ##### Persistence Assemblers
 
-*   `UserAccountPersistenceAssembler`: Traduce entre `UserAccountPersistenceEntity` y el agregado `UserAccount`, recomponiendo `Email`, `HashedPassword` y `UserAccountStatus`.
-*   `OneTimePasswordPersistenceAssembler` y `PasswordResetTokenPersistenceAssembler`: Traducen entre sus respectivas entidades JPA y agregados, recomponiendo `HashedSecret` y, en el caso del OTP, `OtpPurpose`.
+*   `UserAccountPersistenceAssembler`: Traduce entre `UserAccountPersistenceEntity` y el agregado `UserAccount`, recomponiendo `Email`, `HashedPassword`, `HashedSecret`, `GoogleSubject` y `UserAccountStatus`.
+*   `OneTimePasswordPersistenceAssembler`: Traduce entre `OneTimePasswordPersistenceEntity` y el agregado `OneTimePassword`, recomponiendo `HashedSecret` y `OtpPurpose`.
 
 ##### Security Adapters
 
 *   `BCryptPasswordHasherAdapter`: Implementa `PasswordHasher` sobre el algoritmo BCrypt.
-*   `BCryptSecretHasherAdapter`: Implementa `SecretHasher` para el hashing y la comparación de los códigos OTP y de los tokens de recuperación.
-*   `SecureRandomSecretGeneratorAdapter`: Implementa `SecretGenerator` sobre un generador criptográficamente seguro, produciendo códigos numéricos de seis dígitos y tokens opacos.
-*   `JwtTokenProviderAdapter`: Implementa la emisión y validación de JWT firmados (RS256) con `UserId` y roles como claims; materializa el Published Language del Open Host Service de IAM.
+*   `HmacSha256SecretHasherAdapter`: Implementa `SecretHasher` con HMAC-SHA256 y comparación en tiempo constante; la clave proviene de `IAM_SECRETS_HMAC_KEY`. Un HMAC permite buscar el token de recuperación por su hash, lo que BCrypt no admite.
+*   `SecureRandomSecretGeneratorAdapter`: Implementa `SecretGenerator` sobre `SecureRandom`, produciendo códigos numéricos y tokens opacos de 32 bytes.
+*   `JwtTokenProviderAdapter`: Implementa `SessionTokenService`: emite y valida JWT firmados con RS256, con el identificador de la cuenta como `sub`, el correo como claim, el emisor `guardian-plus-platform` y una vigencia de 480 minutos; materializa el Published Language del Open Host Service de IAM.
+*   `NimbusGoogleIdTokenVerifierAdapter`: Implementa `GoogleIdTokenVerifier` validando la firma con las claves públicas de Google, el emisor, la audiencia (`IAM_GOOGLE_CLIENT_IDS`) y que el correo esté verificado.
+*   `JwtConfiguration` y `WebSecurityConfiguration`: Configuran las claves RSA del JWT y el servidor de recursos sin estado. Las rutas de `/api/v1/auth`, la disponibilidad de correo y la documentación de la API son públicas, y `/api/v1/user-accounts/me` siempre exige un JWT. El resto de rutas exige un JWT cuando `IAM_SECURITY_ENFORCE_AUTHENTICATION` está activo, opción que la versión actual mantiene desactivada.
 
 ##### Notification Adapters
 
-*   `EmailProviderAdapter`: Envía los correos de verificación de cuenta, los códigos OTP y los enlaces de recuperación de contraseña.
+*   `BrevoEmailProviderAdapter`: Implementa `EmailNotificationSender` sobre la API transaccional de Brevo, con las plantillas de `IamEmailTemplates`. Si no se configuran la clave de la API o el remitente, solo registra los correos en el log.
 
 ##### Scheduling
 
-*   `ExpiredSecretsCleanupScheduler`: Tarea periódica que purga de `otp_codes` y `password_reset_tokens` los secretos vencidos y no consumidos, invocando `deleteExpiredUnusedBefore`. La invalidación no requiere una transición de estado persistida: un secreto deja de ser utilizable en cuanto vence su `expires_at` o se registra su `used_at`.
+*   `ExpiredOtpCleanupScheduler`: Tarea periódica, cada hora, que purga de `otp_codes` los códigos vencidos y no consumidos invocando `deleteExpiredUnusedBefore`. La invalidación no requiere una transición de estado persistida: un código deja de ser utilizable en cuanto vence su `expires_at`, se registra su `used_at` o se bloquea por intentos fallidos.
 
 #### 2.6.7.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.66 presenta las cuatro capas del Bounded Context **IAM**, su relación con la aplicación móvil, la base de datos y el proveedor de correo, y la emisión del JWT firmado que validan los Bounded Contexts descendentes.
+La Figura 2.65 presenta las cuatro capas del Bounded Context **IAM**, su relación con las aplicaciones móviles, la base de datos, Google y el proveedor de correo Brevo, y la emisión del JWT firmado que validan los Bounded Contexts descendentes.
 
-<a id="figura-2-66"></a>**Figura 2.66.** Diagrama de componentes del Bounded Context IAM
+<a id="figura-2-65"></a>**Figura 2.65.** Diagrama de componentes del Bounded Context IAM
 
 ![IAM Component Diagram](assets/images/chapterII/c4-diagrams/IAM_Components.png)
 
@@ -8578,27 +8174,27 @@ En esta sección se presenta la estructura interna del Bounded Context **IAM** a
 
 ##### 2.6.7.6.1. Bounded Context Domain Layer Class Diagrams
 
-El diagrama UML de la Figura 2.67 presenta la Domain Layer de **IAM**, con los agregados `UserAccount`, `OneTimePassword` y `PasswordResetToken`, sus Value Objects y enumeraciones, y las interfaces de repositorio y de hashing que utiliza.
+El diagrama UML de la Figura 2.66 presenta la Domain Layer de **IAM**, con los agregados `UserAccount` y `OneTimePassword`, sus Value Objects y enumeraciones, y las interfaces de repositorio, hashing y generación de secretos que utiliza.
 
-<a id="figura-2-67"></a>**Figura 2.67.** Diagrama de clases de la Domain Layer de IAM
+<a id="figura-2-66"></a>**Figura 2.66.** Diagrama de clases de la Domain Layer de IAM
 
 ![IAM Domain Class Diagram](assets/images/chapterII/classDiagrams/IAM-class-diagram.png)
 
 ##### 2.6.7.6.2. Bounded Context Database Design Diagram
 
-La Figura 2.68 presenta el diseño de persistencia de **IAM**: `user_accounts` almacena las cuentas con su correo, su contraseña cifrada y su estado, mientras que `otp_codes` y `password_reset_tokens` registran los códigos de segundo factor y los tokens de recuperación de contraseña de cada cuenta.
+La Figura 2.67 presenta el diseño de persistencia de **IAM**: `user_accounts` almacena las cuentas con su correo, su contraseña cifrada, su estado, el hash del token de recuperación vigente y la cuenta de Google vinculada, mientras que `otp_codes` registra los códigos de segundo factor y de verificación de correo de cada cuenta.
 
-<a id="figura-2-68"></a>**Figura 2.68.** Diagrama de base de datos de IAM
+<a id="figura-2-67"></a>**Figura 2.67.** Diagrama de base de datos de IAM
 
 ![IAM Database Design Diagram](assets/images/chapterII/databaseDiagrams/IAM-database.png)
 
 ### Guardian+ Physical Database Schema
 
-Como complemento a los Database Design Diagrams definidos individualmente para cada Bounded Context, la Figura 2.69 presenta una vista consolidada del esquema físico de persistencia de **Guardian+**.
+Como complemento a los Database Design Diagrams definidos individualmente para cada Bounded Context, la Figura 2.68 presenta una vista consolidada del esquema físico de persistencia de **Guardian+**.
 
 El Physical Schema ERD integra las principales tablas utilizadas por los distintos contextos del sistema y permite visualizar de manera conjunta sus claves primarias, claves foráneas y relaciones. Esta representación facilita la comprensión de cómo los datos persistentes de identidad, perfiles, suscripciones, monitoreo de salud, alertas, rutinas de cuidado y demás capacidades de Guardian+ se relacionan dentro de la infraestructura de almacenamiento.
 
-<a id="figura-2-69"></a>**Figura 2.69.** Esquema físico consolidado de la base de datos de Guardian+
+<a id="figura-2-68"></a>**Figura 2.68.** Esquema físico consolidado de la base de datos de Guardian+
 
 ![Guardian+ Physical Schema ERD](assets/images/chapterII/databaseDiagrams/PhysicalSchemaERD.png)
 
@@ -11738,14 +11334,14 @@ La Tabla 4.28 presenta las decisiones consideradas en el despliegue.
 
 <a id="tabla-4-28"></a>**Tabla 4.28.** Consideraciones de despliegue
 
-| Decision | Description |
+| Decisión | Descripción |
 |---|---|
-| **Transporte de telemetría** | En la presente iteración, la pulsera es reemplazada por el IoT Simulator, que publica la telemetría y los eventos del dispositivo mediante MQTT en canales independientes (`vitals`, `alerts`, `location`, `activity` y `sleep`), de modo que cada Bounded Context se suscriba únicamente a lo que consume. El broker Mosquitto se despliega en la misma máquina virtual y el backend se suscribe mediante MQTT sobre WebSocket. Las alertas críticas se publican con QoS 1 y la telemetría de rutina con QoS 0. Un broker gestionado, como HiveMQ Cloud o EMQX, podrá reemplazar a Mosquitto cuando se integre la pulsera física, modificando únicamente la dirección configurada en el backend. |
-| **Seguridad del simulador y del broker** | El broker permite conexiones anónimas y la API del simulador no implementa autenticación, además de utilizar el servidor de desarrollo de Flask. Por ello, el acceso se restringe mediante el firewall de la red a las direcciones IP del equipo y del backend, y el simulador se utiliza únicamente como herramienta de desarrollo y validación. |
-| **Ciclo de vida de la infraestructura** | La infraestructura del simulador se encuentra definida como código y puede crearse o destruirse con un solo comando, por lo que se mantiene activa únicamente durante las pruebas y demostraciones. |
-| **Eventos de integración** | Debido a que los Bounded Contexts se despliegan dentro de una única REST API, los eventos de integración entre ellos se publican en memoria mediante Spring Application Events, sin requerir infraestructura adicional. Los puertos de salida definidos en cada contexto, como `MobilityEventOutputPort`, permiten reemplazar este mecanismo por un Message Broker como RabbitMQ si en el futuro los contextos se despliegan de forma independiente. |
-| **Ubicación de los servicios** | La REST API y la base de datos se despliegan en la región Chile Central de Azure, la más cercana a Lima, para reducir la latencia hacia los usuarios y entre ambos servicios. |
-| **Recursos de la máquina virtual** | La máquina virtual de los Web Services cuenta con 1 GiB de RAM, por lo que el contenedor de la API se limita a 768 MB y la JVM utiliza el recolector de basura serial y un máximo del 70 % de esa memoria. |
+| **Transporte de telemetría** | El IoT Simulator publica la telemetría en Mosquitto mediante MQTT sobre TCP (puerto 1883), en tópicos independientes (`vitals`, `alerts`, `location`, `activity`, `sleep`), con QoS 0 para la telemetría de rutina y QoS 1 para las señales críticas. El backend se suscribe mediante MQTT sobre WebSocket (puerto 9001) con QoS 1 a los tópicos `vitals` (Health Monitoring), `location` (Mobility & Geofencing) y `activity` y `sleep` (Care Routines & Wellness); la suscripción al tópico `alerts` está prevista para una versión posterior. |
+| **Seguridad del simulador y broker** | Mosquitto admite conexiones anónimas y el simulador Flask carece de autenticación, por lo que el acceso se restringe por firewall a las IPs del equipo y del backend exclusivamente en pruebas. |
+| **Ciclo de vida del simulador** | Definido como código y levantado o destruido bajo demanda durante pruebas y demostraciones. |
+| **Eventos de integración** | Publicados en memoria mediante Spring Application Events dentro de la API Spring Boot a través de `MobilityEventOutputPort` y `MobilityEventPublisherAdapter`. |
+| **Ubicación de servicios** | API REST y base de datos PostgreSQL desplegadas en Azure Chile Central. |
+| **Recursos de la VM** | Máquina virtual de 1 GiB de RAM con contenedor limitado a 768 MB, recolector Serial GC y tope del 70 % de memoria asignada. |
 
 #### Deployment Diagram
 
@@ -11780,7 +11376,7 @@ Las pantallas core que se habilitan en este Sprint son, en consecuencia, las del
 | Time | 07:00 PM |
 | Location | Reunión virtual mediante Discord, en el canal de voz del equipo. |
 | Prepared By | Equipo Healthify — Guardian+ |
-| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
+| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
 | Sprint 0 Review Summary | No aplica. El Sprint 1 es el primer Sprint de implementación del proyecto, por lo que no existe un Sprint previo del cual reportar resultados de software. El antecedente inmediato es el hito AV1, en el que se entregaron los Capítulos I y II del informe: el análisis de los segmentos objetivo, el Product Backlog con 33 User Stories estimadas en Story Points y el diseño estratégico del dominio con sus cinco Bounded Contexts. Esos artefactos constituyen la línea base sobre la que se planifica este Sprint. |
 | Sprint 0 Retrospective Summary | No aplica por la misma razón. En su lugar, el equipo estableció en esta reunión los acuerdos de trabajo que regirán el Sprint: la estrategia de ramificación GitFlow y las convenciones de nomenclatura de ramas definidas en la sección 4.1.2.1, el uso de Conventional Commits, la obligatoriedad de revisión por Pull Request antes de integrar a `develop` y el registro del avance de cada tarea en el tablero de ClickUp. |
 | **Sprint Goal & User Stories** | |
@@ -11847,32 +11443,32 @@ La Tabla 4.32 detalla las tareas del Sprint 1 y su estado.
 | **User Story Id** | **User Story Title** | **Work-Item / Task Id** | **Work-Item / Task Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
 | — | — | TA-01 | General Style Guidelines | Definir la guía de estilos general: branding, tipografía, colores, espaciado y tono de comunicación. | 6 | Azama Fukuda, Juan Pablo | Done |
 | — | — | TA-02 | Organization Systems | Documentar los sistemas de organización del contenido de la Landing Page y la aplicación. | 3 | Mechan Montenegro, Luciana Carolina | Done |
-| — | — | TA-03 | Labelling Systems | Definir las etiquetas de las secciones y opciones de la Landing Page y la aplicación. | 3 | Lopez Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-03 | Labelling Systems | Definir las etiquetas de las secciones y opciones de la Landing Page y la aplicación. | 3 | López Monroy, Rodrigo Alfredo | Done |
 | — | — | TA-04 | SEO Tags and Meta Tags | Definir los meta tags de la Landing Page y los metadatos de la aplicación para tiendas. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
 | — | — | TA-05 | Searching Systems | Documentar las opciones de búsqueda y filtrado de la aplicación. | 3 | Azama Fukuda, Juan Pablo | Done |
-| — | — | TA-06 | Navigation Systems | Documentar la navegación entre secciones de la Landing Page y pantallas de la aplicación. | 3 | Lopez Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-06 | Navigation Systems | Documentar la navegación entre secciones de la Landing Page y pantallas de la aplicación. | 3 | López Monroy, Rodrigo Alfredo | Done |
 | — | — | TA-07 | Landing Page Wireframe | Diseñar los wireframes de la Landing Page para escritorio y móvil. | 5 | Mechan Montenegro, Luciana Carolina | Done |
 | — | — | TA-08 | Landing Page Mock-up | Diseñar los mock-ups de la Landing Page aplicando la guía de estilos. | 6 | Mechan Montenegro, Luciana Carolina | Done |
-| — | — | TA-09 | Software Development Environment Configuration | Documentar las herramientas y el entorno de desarrollo del proyecto. | 3 | Lopez Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-09 | Software Development Environment Configuration | Documentar las herramientas y el entorno de desarrollo del proyecto. | 3 | López Monroy, Rodrigo Alfredo | Done |
 | — | — | TA-10 | Source Code Management | Configurar los repositorios en GitHub y documentar su gestión. | 2 | Luis Miranda, Diego Andres / Azama Fukuda, Juan Pablo | To-do |
 | — | — | TA-11 | GitFlow & Branching Strategy | Definir la estrategia GitFlow y las convenciones de ramas y commits. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
 | — | — | TA-12 | Source Code Style Guide & Coding Conventions | Definir las guías de estilo y convenciones de código por lenguaje. | 3 | Sanchez Cuadrado, Juan Antonio | Done |
-| — | — | TA-13 | Software Deployment Configuration | Configurar y documentar el despliegue de la Landing Page y los Web Services. | 4 | Luis Miranda, Diego Andres / Lopez Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-13 | Software Deployment Configuration | Configurar y documentar el despliegue de la Landing Page y los Web Services. | 4 | Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo | Done |
 | — | — | TA-14 | Sprint 1 Planning | Elaborar el Sprint Planning con el objetivo, la velocidad y las User Stories del Sprint. | 3 | Azama Fukuda, Juan Pablo | Done |
 | — | — | TA-15 | Aspect Leaders and Collaborators Matrix | Elaborar la matriz de líderes y colaboradores por aspecto del Sprint. | 1 | Azama Fukuda, Juan Pablo | To-do |
 | — | — | TA-16 | Sprint 1 Backlog | Elaborar el Sprint Backlog con el tablero y la tabla de tareas del Sprint. | 2 | Azama Fukuda, Juan Pablo | To-do |
 | — | — | TA-17 | Development Evidence for Sprint 1 | Registrar los commits de implementación de cada repositorio. | 2 | Luis Miranda, Diego Andres | To-do |
 | — | — | TA-18 | Execution Evidence for Sprint 1 | Registrar capturas y video de las funcionalidades implementadas. | 3 | Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-19 | Testing Suite | Implementar las pruebas unitarias, de integración y de aceptación del Sprint. | 8 | Sanchez Cuadrado, Juan Antonio / Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-Review |
-| — | — | TA-20 | Services Documentation Evidence for Sprint 1 | Documentar los endpoints de los Web Services con OpenAPI. | 3 | Lopez Monroy, Rodrigo Alfredo | To-do |
+| — | — | TA-19 | Testing Suite | Implementar las pruebas unitarias, de integración y de aceptación del Sprint. | 8 | Sanchez Cuadrado, Juan Antonio / Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-Review |
+| — | — | TA-20 | Services Documentation Evidence for Sprint 1 | Documentar los endpoints de los Web Services con OpenAPI. | 3 | López Monroy, Rodrigo Alfredo | To-do |
 | — | — | TA-21 | Software Deployment Evidence for Sprint 1 | Registrar la evidencia del despliegue de la Landing Page y los Web Services. | 2 | Luis Miranda, Diego Andres | To-do |
 | — | — | TA-22 | Team Collaboration Insights for Sprint 1 | Registrar las analíticas de colaboración de los repositorios. | 1 | Azama Fukuda, Juan Pablo | To-do |
 | — | — | TA-23 | Interview Design | Elaborar el guion de entrevistas de validación. | 2 | Mechan Montenegro, Luciana Carolina | To-do |
-| — | — | TA-24 | Interview Registry | Realizar y registrar entre 3 y 5 entrevistas de validación. | 5 | Azama Fukuda, Juan Pablo / Sanchez Cuadrado, Juan Antonio / Mechan Montenegro, Luciana Carolina / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-do |
-| — | — | TA-25 | Heuristic Evaluations | Evaluar la usabilidad de la Landing Page y la aplicación con principios heurísticos. | 4 | Mechan Montenegro, Luciana Carolina / Lopez Monroy, Rodrigo Alfredo / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres | Done |
-| — | — | TA-26 | Prototyping Development Flow | Diseñar los flujos, wireframes y mock-ups de la aplicación por Bounded Context. | 10 | Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-do |
+| — | — | TA-24 | Interview Registry | Realizar y registrar entre 3 y 5 entrevistas de validación. | 5 | Azama Fukuda, Juan Pablo / Sanchez Cuadrado, Juan Antonio / Mechan Montenegro, Luciana Carolina / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-do |
+| — | — | TA-25 | Heuristic Evaluations | Evaluar la usabilidad de la Landing Page y la aplicación con principios heurísticos. | 4 | Mechan Montenegro, Luciana Carolina / López Monroy, Rodrigo Alfredo / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres | Done |
+| — | — | TA-26 | Prototyping Development Flow | Diseñar los flujos, wireframes y mock-ups de la aplicación por Bounded Context. | 10 | Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-do |
 | — | — | TA-27 | Version Registry | Registrar las versiones del informe y sus cambios. | 1 | Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-28 | Fill in Student Outcome | Completar la sección de Student Outcome del informe. | 2 | Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres / Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo | In-Process |
+| — | — | TA-28 | Fill in Student Outcome | Completar la sección de Student Outcome del informe. | 2 | Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres / Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo | In-Process |
 
 #### 4.2.1.4. Development Evidence for Sprint Review
 
@@ -12651,7 +12247,7 @@ El Sprint 2 se ejecuta entre el 20 de octubre y el 13 de noviembre de 2026 y con
 
 El alcance comprometido corresponde a las nueve User Stories que el Product Backlog asigna al Sprint 2. La primera parte completa la épica EP01: la visualización en tiempo real de los cinco signos vitales que mide la pulsera (US01 a US05) y la sincronización de las lecturas que el wearable almacena mientras no tiene conexión (US21). La segunda parte continúa la épica EP03 sobre el circuito de emergencia entregado en el Sprint 1: la confirmación de bienestar tras un incidente (US10), el aviso de batería crítica de la pulsera (US20) y el despacho simultáneo de las alertas críticas a todo el Care Circle (US25).
 
-Junto con ese alcance, el equipo acordó dos frentes de trabajo técnico, registrados en el Product Backlog como las Technical Stories TS03 a TS06 (Tablas 2.48 a 2.51). El primero es la incorporación de los Bounded Contexts que la aplicación necesita para operar con cuentas reales: IAM, con registro, verificación de correo, inicio de sesión con código OTP y recuperación de contraseña, y Profile & Subscriptions, con el perfil de la persona bajo cuidado y el ciclo de vida de la suscripción. El segundo es la segunda implementación de la aplicación móvil en Flutter, requerida por el curso, que reproduce los Bounded Contexts de la aplicación en Kotlin con la arquitectura de cuatro capas y las librerías `http` y `get_it`. La Tabla 4.60 resume la planificación del Sprint 2.
+Junto con ese alcance, el equipo acordó dos frentes de trabajo técnico, que al cierre del Sprint se registraron en el Product Backlog como las Technical Stories TS03 a TS06 (Tablas 2.48 a 2.51). El primero es la incorporación de los Bounded Contexts que la aplicación necesita para operar con cuentas reales: IAM, con registro, verificación de correo, inicio de sesión con código OTP y recuperación de contraseña, y Profile & Subscriptions, con el perfil de la persona bajo cuidado y el ciclo de vida de la suscripción. El segundo es la segunda implementación de la aplicación móvil en Flutter, requerida por el curso, que reproduce los Bounded Contexts de la aplicación en Kotlin con la arquitectura de cuatro capas y las librerías `http` y `get_it`. La Tabla 4.60 resume la planificación del Sprint 2.
 
 <a id="tabla-4-60"></a>**Tabla 4.60.** Sprint Planning del Sprint 2
 
@@ -12662,7 +12258,7 @@ Junto con ese alcance, el equipo acordó dos frentes de trabajo técnico, regist
 | Time | 07:00 PM |
 | Location | Reunión virtual mediante Discord, en el canal de voz del equipo. |
 | Prepared By | Equipo Healthify — Guardian+ |
-| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
+| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
 | Sprint 1 Review Summary | El Sprint 1 cerró con las 10 User Stories comprometidas implementadas (39 Story Points). El Landing Page quedó publicado en Cloudflare Pages en su versión `v1.0.0`, con las User Stories US30 a US33. Los Web Services quedaron desplegados en Microsoft Azure con los Bounded Contexts Emergency & Alerting, Health Monitoring, Care Routines & Wellness, Mobility & Geofencing y Profile, y 63 rutas documentadas en Swagger UI. La aplicación móvil en Kotlin implementó las pantallas de Inicio, Salud y Alertas conectadas a esos servicios, y el IoT Simulator publicó la telemetría de cuatro pulseras desde Google Cloud. Como avance no comprometido, Health Monitoring y Care Routines & Wellness se implementaron en el backend antes de su Sprint planificado. |
 | Sprint 1 Retrospective Summary | El equipo identificó tres aspectos por mejorar. Primero, el tablero de ClickUp no reflejó el avance real: varias tareas implementadas permanecieron en estado *To-do*. Segundo, la integración del Pull Request #11 de Mobility & Geofencing hizo fallar el job `test` del workflow `Deploy`, por lo que esa versión no se publicó hasta la integración siguiente. Tercero, la mayor parte de las integraciones se concentró en los dos últimos días del Sprint (5 y 6 de octubre). Los acuerdos para el Sprint 2 fueron actualizar el estado de cada tarea al abrir y al integrar su Pull Request, ejecutar las pruebas del backend antes de solicitar la revisión e integrar cada Bounded Context apenas esté listo, sin esperar al cierre del Sprint. |
 | **Sprint Goal & User Stories** | |
@@ -12730,16 +12326,16 @@ La Tabla 4.63 detalla las tareas del Sprint 2 y su estado al cierre del Sprint. 
 | Sprint # | Sprint 2 | | | | | | |
 |---|---|---|---|---|---|---|---|
 | **User Story Id** | **User Story Title** | **Work-Item / Task Id** | **Work-Item / Task Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| — | — | TA-00 | Sprint Planning 2 meeting | Revisar los resultados del Sprint 1, recalcular la velocidad y seleccionar las User Stories del Sprint 2. | 2 | Mechan Montenegro, Luciana Carolina / Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-00 | Sprint Planning 2 meeting | Revisar los resultados del Sprint 1, recalcular la velocidad y seleccionar las User Stories del Sprint 2. | 2 | Mechan Montenegro, Luciana Carolina / Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Sanchez Cuadrado, Juan Antonio | Done |
 | US01 | Visualización de ritmo cardíaco en tiempo real | TA-19 | US01 - Visualización de ritmo cardíaco en tiempo real | Mostrar la frecuencia cardíaca en vivo y clasificarla contra el rango de 60 a 100 lpm. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US02 | Visualización de presión arterial estimada | TA-20 | US02 - Visualización de presión arterial estimada | Mostrar la presión sistólica y diastólica en vivo y señalar los picos hipertensivos. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US03 | Visualización de saturación de oxígeno periférico (SpO₂) | TA-21 | US03 - Visualización de saturación de oxígeno periférico (SpO₂) | Mostrar la SpO₂ en vivo y señalar la hipoxemia bajo el 90 %. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US04 | Supervisión de temperatura corporal continua | TA-22 | US04 - Supervisión de temperatura corporal continua | Mostrar la temperatura en vivo y registrar su serie temporal en el historial. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US05 | Visualización de frecuencia respiratoria estimada | TA-23 | US05 - Visualización de frecuencia respiratoria estimada | Mostrar la frecuencia respiratoria en vivo y señalar los valores fuera de 12 a 20 rpm. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US21 | Sincronización y persistencia resiliente de telemetría (Offline Sync) | TA-27 | US21 - Sincronización y persistencia resiliente de telemetría (Offline Sync) | Registrar en orden cronológico las lecturas que el wearable envía en lote al recuperar la conexión. | 16 | Azama Fukuda, Juan Pablo | Done |
-| US10 | Confirmación manual de estado de bienestar tras incidente | TA-24 | US10 - Confirmación manual de estado de bienestar tras incidente | Permitir descartar una advertencia desde la pulsera y avisar al cuidador que fue descartada. | 6 | Lopez Monroy, Rodrigo Alfredo | In Progress |
-| US20 | Notificación de nivel crítico de batería en wearable | TA-25 | US20 - Notificación de nivel crítico de batería en wearable | Avisar al cuidador cuando la batería de la pulsera baje del 20 % y del 5 %. | 4 | Lopez Monroy, Rodrigo Alfredo | To-do |
-| US25 | Despacho simultáneo a múltiples contactos de auxilio | TA-26 | US25 - Despacho simultáneo a múltiples contactos de auxilio | Difundir las alertas críticas a todo el Care Circle por notificación push e informar quién asumió la respuesta. | 6 | Lopez Monroy, Rodrigo Alfredo | Done |
+| US10 | Confirmación manual de estado de bienestar tras incidente | TA-24 | US10 - Confirmación manual de estado de bienestar tras incidente | Permitir descartar una advertencia desde la pulsera y avisar al cuidador que fue descartada. | 6 | López Monroy, Rodrigo Alfredo | In Progress |
+| US20 | Notificación de nivel crítico de batería en wearable | TA-25 | US20 - Notificación de nivel crítico de batería en wearable | Avisar al cuidador cuando la batería de la pulsera baje del 20 % y del 5 %. | 4 | López Monroy, Rodrigo Alfredo | To-do |
+| US25 | Despacho simultáneo a múltiples contactos de auxilio | TA-26 | US25 - Despacho simultáneo a múltiples contactos de auxilio | Difundir las alertas críticas a todo el Care Circle por notificación push e informar quién asumió la respuesta. | 6 | López Monroy, Rodrigo Alfredo | Done |
 | TS03 | Gestión de identidad y acceso con cuentas reales (IAM) | TA-06 | Bounded context IAM and login | Implementar el registro, la verificación de correo, el inicio de sesión con OTP, la recuperación de contraseña y el acceso con Google. | 20 | Azama Fukuda, Juan Pablo | Done |
 | — | — | TA-03 | Bounded context routines | Conectar las pantallas de Rutinas de la aplicación a los Web Services de Care Routines & Wellness. | 16 | Mechan Montenegro, Luciana Carolina | Done |
 | — | — | TA-04 | Bounded context mobility | Implementar las pantallas de ubicación y zonas seguras de la aplicación y completar sus Web Services. | 16 | Luis Miranda, Diego Andres | Done |
@@ -12748,11 +12344,11 @@ La Tabla 4.63 detalla las tareas del Sprint 2 y su estado al cierre del Sprint. 
 | US13 | Programación y notificación de consultas médicas | TA-31 | US13 - Programación y notificación de consultas médicas | Programar citas médicas y notificarlas por push a los cuidadores antes de su hora. | 6 | Mechan Montenegro, Luciana Carolina | Done |
 | US07 | Análisis comparativo y tendencias históricas de signos vitales | TA-29 | US07 - Análisis comparativo y tendencias históricas de signos vitales | Filtrar el historial por periodo, signo vital y estado y comparar sus tendencias. | 10 | Azama Fukuda, Juan Pablo | In Progress |
 | US23 | Establecimiento de canal de comunicación directa | TA-33 | US23 - Establecimiento de canal de comunicación directa | Iniciar llamadas de voz o video con la pulsera y registrar las llamadas no atendidas. | 10 | Luis Miranda, Diego Andres | In Progress |
-| US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | TA-35 | US28 - Delimitación y monitoreo perimetral mediante geocercas múltiples | Administrar varias zonas seguras por persona y alertar cuando sale de la zona activa. | 10 | Luis Miranda, Diego Andres / Lopez Monroy, Rodrigo Alfredo | In Progress |
-| — | — | TA-01 | Validation interviews | Realizar las entrevistas de validación de la aplicación móvil. | 8 | Azama Fukuda, Juan Pablo / Luis Miranda, Diego Andres / Lopez Monroy, Rodrigo Alfredo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | To-do |
-| — | — | TA-02 | App Validation Video | Grabar el video de validación de la aplicación móvil. | 4 | Lopez Monroy, Rodrigo Alfredo | To-do |
-| — | — | TA-07 | About the team | Grabar el video de presentación del equipo. | 2 | Lopez Monroy, Rodrigo Alfredo / Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-08 | Video About the Product | Grabar el video de presentación del producto. | 4 | Azama Fukuda, Juan Pablo | To-do |
+| US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | TA-35 | US28 - Delimitación y monitoreo perimetral mediante geocercas múltiples | Administrar varias zonas seguras por persona y alertar cuando sale de la zona activa. | 10 | Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo | In Progress |
+| — | — | TA-01 | Validation interviews | Realizar las entrevistas de validación de la aplicación móvil. | 8 | Azama Fukuda, Juan Pablo / Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-02 | App Validation Video | Grabar el video de validación de la aplicación móvil. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-07 | About the team | Grabar el video de presentación del equipo. | 2 | López Monroy, Rodrigo Alfredo / Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-08 | Video About the Product | Grabar el video de presentación del producto. | 4 | Azama Fukuda, Juan Pablo | Done |
 
 #### 4.2.2.4. Development Evidence for Sprint Review
 
@@ -13486,6 +13082,149 @@ Durante el Sprint 2 el equipo trabajó en los repositorios de los Web Services, 
 
 ![flutter-app-insights](assets/images/chatper4/sprint2/insights/flutter-app-insights.png)
 
+### 4.2.3. Sprint 3
+
+#### 4.2.3.1. Sprint Planning 3
+
+#### 4.2.3.2. Aspect Leaders and Collaborators
+
+#### 4.2.3.3. Sprint Backlog 3
+
+#### 4.2.3.4. Development Evidence for Sprint Review
+En esta sección se registran los commits que implementan el alcance del Sprint 3 en cada repositorio. Para los Bounded Contexts con mayor volumen de cambios se presentan los commits más representativos por funcionalidad. En guardian-plus-mobile-app-flutter se integraron los flujos de autenticación (Google Sign-In, OTP y recuperación de contraseña), perfil y preferencias, movilidad y geoperimetraje, contexto de alertas de emergencia y localización bilingüe de rutinas de cuidado. En guardian-plus-platform se incorporaron la desvinculación de wearables, el envío de recordatorios de citas vía FCM y el catálogo de planes de suscripción.
+
+<a id="tabla-X-XX"></a>**Tabla x.xx.** Commits de Web Services y Flutter
+
+##### Mobile App (Flutter)
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 5a04a02 | feat(profile): add profile and settings screens | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | b04bd66 | feat(profile): add personal data and care management flows | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 6eb652c | feat(profile): add language and accessibility preferences | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 591aa44 | feat(profile): integrate profile navigation with app shell | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 634d526 | feat(auth): add IAM authentication data layer | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 6b4f3ab | feat(auth): wire persistent session and bearer authentication | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | b04326e | feat(auth): add sign-in use cases and care context loading | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 816110a | feat(auth): connect login otp and session start flow | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | ebd1ff4 | feat(auth): add user registration and email verification flow | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | dd7fac8 | feat(profile): add account onboarding flow | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | a5cd30d | fix(profile): initialize user preferences before updates | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | b3578f1 | feat(profile): apply persisted accessibility preferences | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `origin/feat/profile-subscriptions-flutter, feat/profile-subscriptions-flutter` | 4d5c99c | feat(profile): connect home avatar with profile | 2026-11-18 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 85632d7 | feat(mobility-geofencing): add PATCH method to ApiClient and handle empty responses for DELETE/PATCH | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 4b17077 | feat(mobility-geofencing): add unit tests for StartCallUseCase and safe zone functionalities | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | e54926f | feat(mobility-geofencing): add unit tests for PerimeterMonitor functionality | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 76d02a3 | feat(mobility-geofencing): add comprehensive unit tests for mobility mappers functionality | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 2a18369 | feat(mobility-geofencing): implement SafeZonesViewModel and state management for safe zones | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 7ffacdc | feat(mobility-geofencing): add SafeZoneEditorPage for creating and editing safe zones | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 939f9f3 | feat(mobility-geofencing): implement SafeZonesPage for managing safe zones with map and list view | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 31910e8 | feat(mobility-geofencing): add PerimeterMonitoringViewModel and state management for perimeter monitoring | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 60184bc | feat(mobility-geofencing): add PerimeterMonitoringPage for real-time perimeter monitoring and alerts | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 9effaf7 | feat(mobility-geofencing): add LocationHistoryPage for displaying location history of care recipients | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 3e494cc | feat(mobility-geofencing): add ZonesMap for displaying safe zones on OpenStreetMap | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 0d5e7f1 | feat(mobility-geofencing): add MobilityErrorState widget for error handling and time formatting utilities | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 7e6a154 | feat(mobility-geofencing): implement LocationTrackingRepository and CommunicationRepository for location and call management | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 5e1fbdb | feat(mobility-geofencing): add CallPage for direct communication with call management features | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 064cbcf | feat(mobility-geofencing): add JSON mappers for LocationReading, MobilityStatus, SafeZone, and CallSession | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 014c94a | feat(mobility-geofencing): implement MobilityGeofencingApi for location tracking and communication features | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | a3130fc | feat(mobility-geofencing): add PerimeterEvent and PerimeterMonitor classes for perimeter tracking logic | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 4b09603 | feat(mobility-geofencing): add LocationReading and MobilityStatus classes for GPS and perimeter tracking | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | bbe48ca | feat(mobility-geofencing): add CommunicationCapability, CallType, CallStatus enums and DeviceCapabilities, CallSession, CallLogEntry classes for communication features | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | a672663 | feat(mobility-geofencing): add use cases for location tracking and safe zone management | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | a36cac3 | feat(mobility-geofencing): add communication use cases for device capabilities, call management, and haptic alerts | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 93c730b | feat(mobility-geofencing): integrate video call and location monitoring features in home page | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `origin/feat/mobilitygeofencing, feat/mobilitygeofencing` | e9a9cd4 | refactor(mobility-geofencing): clean up comments in mobility_geofencing_dependencies.dart | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 1d2fba9 | feat(profile): add localized profile and subscription status flows | 2026-11-19 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | dd3597e | feat(emergency-alerting): add alert context domain and use case | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | 15893e8 | feat(emergency-alerting): read alert context from health monitoring and mobility | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | f43ea61 | feat(emergency-alerting): show vital signs and location in the alert detail | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | d4c38dc | test(emergency-alerting): cover the alert context repository and place names | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | fb79b06 | feat(emergency-alerting): add Spanish and English texts of emergency alerting | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | 3a33855 | feat(emergency-alerting): localize the emergency alerting screens | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/emergency-alerting-flutter` | be80425 | test(emergency-alerting): cover the alert screens in English | 2026-11-21 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | becdc87 | feat(mobility-geofencing): integrate perimeter monitoring page into main navigation | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 4b70ec2 | fix(call): update unanswered log message to include timeout duration in Spanish | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 122ff48 | fix(safe-zone): change execute method return type to void in SaveSafeZoneUseCase | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | ebbcfd4 | refactor(mobility): update method return types and JSON mappings for safe zones and calls | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | f282ab1 | feat(mobility): enhance status display with localized labels and improve JSON handling | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 78df88f | fix(mobility): improve error handling and logging in perimeter and safe zones view models | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | d1b6a23 | refactor(mobility): update call handling and improve test coverage for location and communication resources | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | f790019 | fix(mobility): improve logging for unanswered calls and refine safe zone creation tests | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 243fa74 | feat(mobility-geofencing): integrate perimeter monitoring page into main navigation | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | f1a8e8a | fix(call): update unanswered log message to include timeout duration in Spanish | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 6a95bbe | fix(safe-zone): change execute method return type to void in SaveSafeZoneUseCase | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | def8fda | refactor(mobility): update method return types and JSON mappings for safe zones and calls | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 490e1de | feat(mobility): enhance status display with localized labels and improve JSON handling | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 340e368 | fix(mobility): improve error handling and logging in perimeter and safe zones view models | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 43aa9f9 | refactor(mobility): update call handling and improve test coverage for location and communication resources | 2026-11-24 |
+| guardian-plus-mobile-app-flutter | `feat/mobilitygeofencing` | 2c7ca74 | fix(mobility): improve logging for unanswered calls and refine safe zone creation tests | 2026-11-24 |
+| guardian-plus-platform | `feat/subscriptions` | fdae055 | feat(subscriptions): expose plan catalog and seed subscription plans | 2026-11-25 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e3c3707 | feat(auth): add password reset and email availability endpoints to the IAM data layer | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | d425da3 | feat(auth): add password reset and email availability use cases | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 302d606 | feat(auth): add Spanish and English texts of sign-up, OTP and password recovery | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | b10f023 | feat(auth): add shared layout and form components of the auth screens | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | c55fa0f | feat(auth): localize the validation messages of the auth forms | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 955a96e | refactor(auth): rebuild the OTP verification screen after the prototype | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | d7d82c8 | feat(auth): check email availability before creating the account | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 51b4fbf | refactor(auth): rebuild the sign-up screen after the prototype | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e8c1bfa | feat(auth): add password recovery view models | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 08d20f6 | feat(auth): add forgot password and reset password screens | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e4971ad | feat(auth): open password recovery from the login | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 02ef8a2 | refactor(auth): remove texts of the replaced sign-up and OTP screens | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | dcafff4 | test(auth): cover email masking and validation | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | ce12313 | test(auth): cover the sign-up and password recovery view models | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 141d693 | test(auth): cover the OTP verification screen | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 946b159 | build(deps): add google_sign_in | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | bfe6c14 | feat(auth): exchange the Google ID token for a platform session | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 2e11684 | feat(auth): sign in with Google from the login | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 09e865e | test(auth): cover the Google sign-in | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | c01ba7d | fix(auth): show an error when Google rejects the picked account | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 28e0e2c | feat(auth): sign up with Google from the sign-up screen | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | e5af9ae | test(auth): cover the sign-up with Google | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 0a0b652 | feat(auth): keep the full name typed at sign-up | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 550c6e8 | fix(profile): prefill the onboarding with the sign-up name | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 2c3f16c | test(profile): cover the sign-up name prefill | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/auth-flutter` | 67f3843 | feat(auth): get the signed-in account from the platform | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 63a79fe | feat(profile): resolve the signed-in account through the platform | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | 5f05ff0 | feat(profile): show the account email in personal data | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/profile-subscriptions-flutter` | eb6557e | test(profile): cover the signed-in account lookup | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | f38d373 | feat(care-routines): add the routine policies and whole days of supply to the domain | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 6be5806 | feat(l10n): add the Care Routines & Wellness texts in Spanish and English | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 422dbab | refactor(care-routines): localize the shared labels, dates and messages | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 89694c6 | feat(care-routines): localize the routines overview | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | c593092 | feat(care-routines): localize medication and take the reissue time from the policy | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 8a4c5f8 | feat(care-routines): localize medical appointments | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 566f17d | feat(care-routines): localize light activity | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 0c92d04 | feat(care-routines): localize hydration and document its default plan | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 81b7ef5 | fix(care-routines): show the night's real interruptions on fragmented sleep | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | 03d1680 | feat(care-routines): localize inactivity | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | a72da69 | feat(care-routines): localize medication stock | 2026-11-28 |
+| guardian-plus-mobile-app-flutter | `feat/care-routines-flutter` | de0f902 | test(care-routines): cover repositories, screen states and both languages | 2026-11-28 |
+| guardian-plus-platform | `feat/health-monitoring` | 7ae7564 | feat(health-monitoring): add the unlink wearable device command | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | e70715f | feat(health-monitoring): delete wearable devices from the repository | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | 3e41361 | feat(health-monitoring): unlink wearable devices in the command service | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | 0e88f76 | feat(health-monitoring): add the unlink wearable device endpoint | 2026-11-12 |
+| guardian-plus-platform | `feat/health-monitoring` | 533aefd | test(health-monitoring): cover unlinking wearable devices | 2026-11-12 |
+| guardian-plus-platform | `feat/profile` | 48ec9e3 | feat(profile): add the profile context facade | 2026-11-12 |
+| guardian-plus-platform | `feat/profile` | 38ac332 | test(profile): cover the profile context facade | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | 366aa35 | feat(emergency-alerting): read caregivers through the profile context facade | 2026-11-12 |
+| guardian-plus-platform | `feat/care-routines-wellness` | 6153a07 | feat(care-routines-wellness): publish an integration event when an appointment reminder is issued | 2026-11-12 |
+| guardian-plus-platform | `feat/care-routines-wellness` | f3f82c9 | test(care-routines-wellness): cover the appointment reminder integration event | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | 2884c81 | feat(emergency-alerting): send appointment reminders to every caregiver | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | cc5b205 | feat(emergency-alerting): push appointment reminders through FCM | 2026-11-12 |
+| guardian-plus-platform | `feat/emergency-alerting` | 823a513 | test(emergency-alerting): cover appointment reminder push notifications | 2026-11-12 |
+
+#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+#### 4.2.3.6. Execution Evidence for Sprint Review
+
+#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+#### 4.2.3.9. Team Collaboration Insights during Sprint
+
+
 ## 4.3. Validation Interviews
 
 En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
@@ -13722,7 +13461,7 @@ La Tabla 4.104 presenta los datos generales de la evaluación.
 | **NRC** | 13980 |
 | **PROFESORES** | Mayta Guillermo, Jorge Luis |
 | **AUDITOR** | Healthify |
-| **CLIENTE(S)** | Azama Fukuda, Juan Pablo, Mechan Montenegro, Luciana Carolina,Luis Miranda, Diego Andres, López Monroy, Rodrigo Alfredo, Sanchez Cuadrado, Juan Antonio |
+| **CLIENTE(S)** | Azama Fukuda, Juan Pablo, Mechan Montenegro, Luciana Carolina, Luis Miranda, Diego Andres, López Monroy, Rodrigo Alfredo, Sanchez Cuadrado, Juan Antonio |
 
 **SITE o APP A EVALUAR:** Guardian+ (prototipo de alta fidelidad — módulos de Salud, Alertas y Rutinas)
 
@@ -13961,15 +13700,15 @@ Ceroni Gutierrez, D. (2021). Adultos mayores entre el abandono y la soledad en e
 
 Guerrero Tandazo, J. E., & Orellana Pardo, G. E. (2024). Apoyo familiar y su incidencia en los adultos mayores del proyecto Envejeciendo Juntos, Paltas. Revista Científica y Arbitrada de Ciencias Sociales y Trabajo Social: Tejedora, 7(15ep), 223-234. [Enlace](https://doi.org/10.56124/tj.v7i15ep.014)
 
-Instituto Nacional de Estadística e Informática. (2017). Perfil sociodemográfico de la población con discapacidad, 2017: Capítulo III. Resultados generales sobre la población con discapacidad. INEI. [Enlace](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1675/cap03.pdf)
-
 Instituto Nacional de Estadística e Informática. (2014). En el Perú 1 millón 575 mil personas presentan algún tipo de discapacidad [Nota de prensa]. INEI. [Enlace](https://m.inei.gob.pe/prensa/noticias/en-el-peru-1-millon-575-mil-personas-presentan-alg/)
 
-Instituto Nacional de Estadística e Informática. (2017). 47 de cada 100 personas con discapacidad son adultos mayores [Nota de prensa]. INEI. [Enlace](https://m.inei.gob.pe/prensa/noticias/47-de-cada-100-personas-con-discapacidad-son-adultos-mayores-10226/)
+Instituto Nacional de Estadística e Informática. (2017a). 47 de cada 100 personas con discapacidad son adultos mayores [Nota de prensa]. INEI. [Enlace](https://m.inei.gob.pe/prensa/noticias/47-de-cada-100-personas-con-discapacidad-son-adultos-mayores-10226/)
+
+Instituto Nacional de Estadística e Informática. (2017b). Perfil sociodemográfico de la población con discapacidad, 2017: Capítulo III. Resultados generales sobre la población con discapacidad. INEI. [Enlace](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1675/cap03.pdf)
 
 Instituto Nacional de Estadística e Informática. (2025). Situación de la población adulta mayor: III trimestre 2025 (Informe Técnico N.° 04). INEI. [Enlace](https://www.inei.gob.pe/media/MenuRecursivo/boletines/situacion-de-la-poblacion-adulta-mayor-iii-trimestre-2025.pdf)
 
-Mestanza Barboza, A. del C., & Rojas Vásquez, A. Y. (2025). Factores de riesgo de accidentes en adultos mayores del caserío San Antonio de la Iraca - Chota 2024 [Tesis de licenciatura, Universidad Nacional Autónoma de Chota]. Repositorio Institucional UNACH. [Enlace](https://repositorio.unach.edu.pe/handle/20.500.14142/673)
+Mestanza Barboza, A. del C., & Rojas Vásquez, A. Y. (2025). Factores de riesgo de accidentes en adultos mayores del caserío San Antonio de la Iraca – Chota 2024 [Tesis de licenciatura, Universidad Nacional Autónoma de Chota]. Repositorio Institucional UNACH. [Enlace](https://repositorio.unach.edu.pe/handle/20.500.14142/673)
 
 Ministerio de Salud. (2018, 13 de diciembre). Uno de cada tres adultos mayores de 65 años sufre una caída. Gob.pe. [Enlace](https://www.gob.pe/institucion/minsa/noticias/23629-uno-de-cada-tres-adultos-mayores-de-65-anos-sufre-una-caida)
 
