@@ -793,7 +793,7 @@ La Tabla 4.28 presenta las decisiones consideradas en el despliegue.
 
 | Decisión | Descripción |
 |---|---|
-| **Transporte de telemetría** | El IoT Simulator publica telemetría en MQTT sobre tópicos independientes (`vitals`, `alerts`, `location`, `activity`, `sleep`); el backend se suscribe al tópico `location` sobre Mosquitto vía MQTT sobre WebSocket con QoS 0 para telemetría de rutina y QoS 1 para alertas críticas. |
+| **Transporte de telemetría** | El IoT Simulator publica la telemetría en Mosquitto mediante MQTT sobre TCP (puerto 1883), en tópicos independientes (`vitals`, `alerts`, `location`, `activity`, `sleep`), con QoS 0 para la telemetría de rutina y QoS 1 para las señales críticas. El backend se suscribe mediante MQTT sobre WebSocket (puerto 9001) con QoS 1 a los tópicos `vitals` (Health Monitoring), `location` (Mobility & Geofencing) y `activity` y `sleep` (Care Routines & Wellness); la suscripción al tópico `alerts` está prevista para una versión posterior. |
 | **Seguridad del simulador y broker** | Mosquitto admite conexiones anónimas y el simulador Flask carece de autenticación, por lo que el acceso se restringe por firewall a las IPs del equipo y del backend exclusivamente en pruebas. |
 | **Ciclo de vida del simulador** | Definido como código y levantado o destruido bajo demanda durante pruebas y demostraciones. |
 | **Eventos de integración** | Publicados en memoria mediante Spring Application Events dentro de la API Spring Boot a través de `MobilityEventOutputPort` y `MobilityEventPublisherAdapter`. |
