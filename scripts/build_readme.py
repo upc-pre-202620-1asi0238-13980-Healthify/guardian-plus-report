@@ -1,11 +1,11 @@
 """Rebuild README.md from the chapter files.
 
-Keeps the README front matter (cover, version registry, insights, contents, student outcome
-and SMART objectives) and the closing sections (conclusions and bibliography), regenerates the
+Takes the front matter (cover, version registry, insights, contents, student outcome and SMART
+objectives) from report/00-chapter.md, regenerates the
 table and figure indexes from the captions in each chapter, and inserts the chapters with their
-image paths adjusted to the repository root. The front matter is also written to
-report/00-chapter.md, with its image paths relative to that folder and its links pointing to
-the chapter files, so both stay in sync.
+image paths adjusted to the repository root. The front matter is written back to
+report/00-chapter.md with the new indexes, its image paths relative to that folder and its links
+pointing to the chapter files, so both stay in sync.
 
 Usage, from the repository root:
     python3 scripts/build_readme.py
@@ -14,16 +14,20 @@ import re
 
 PB = '<div style="page-break-before: always; break-before: page;"></div>'
 
-readme = open('README.md', encoding='utf-8').read()
-front = readme[:readme.index(PB + '\n\n# Capítulo I:')].rstrip() + '\n'
-closing = readme[readme.index(PB + '\n\n# Conclusiones y recomendaciones'):].strip() + '\n'
+# the front matter is edited in report/00-chapter.md; bring its paths and links back to the README form
+front = open('report/00-chapter.md', encoding='utf-8').read().replace('\r\n', '\n').rstrip() + '\n'
+front = re.sub(r'(\]\(<?|src=")\.\./assets/', r'\1assets/', front)
+front = re.sub(r'\]\((?:0[1-4]-chapter\.md|\.\./README\.md)#', '](#', front)
 chapters = [open(f'report/0{n}-chapter.md', encoding='utf-8').read().strip() + '\n' for n in '1234']
+# the conclusions, videos and bibliography are at the end of report/04-chapter.md
+cut = chapters[3].index(PB + '\n\n# Conclusiones\n')
+closing = chapters[3][cut:]
 
 
 def index(kind, title):
     out = [PB, '', f'# {title}', '']
-    for chapter in chapters:
-        name = re.search(r'^# (Capítulo [IV]+: .+)$', chapter, re.M).group(1)
+    sections = [(re.search(r'^# (Capítulo [IV]+: .+)$', c, re.M).group(1), c) for c in chapters[:3] + [chapters[3][:cut]]]
+    for name, chapter in sections + [('Conclusiones', closing)]:
         items = re.findall(rf'<a id="({kind.lower()}-[\d-]+)"></a>\*\*({kind} [\d.]+)\*\* (.+)$', chapter, re.M)
         if not items:
             continue
@@ -72,9 +76,9 @@ def link(match):
 
 
 front_file = re.sub(r'(\]\(<?|src=")assets/', r'\1../assets/', front)
-open('report/00-chapter.md', 'w', encoding='utf-8').write(re.sub(r'\]\(#([^)]+)\)', link, front_file))
+open('report/00-chapter.md', 'w', encoding='utf-8', newline='\r\n').write(re.sub(r'\]\(#([^)]+)\)', link, front_file))
 
-body = '\n'.join([front] + chapters + [closing])
+body = '\n'.join([front] + chapters)
 body = re.sub(r'(\]\(<?|src=")\.\./assets/', r'\1assets/', body)
 open('README.md', 'w', encoding='utf-8').write(body)
 print(f"Tablas: {indexes.count('](#tabla-')} | Figuras: {indexes.count('](#figura-')}")

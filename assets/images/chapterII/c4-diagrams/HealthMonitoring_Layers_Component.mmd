@@ -1,0 +1,89 @@
+---
+config:
+  theme: neutral
+  layout: elk
+  elk:
+    mergeEdges: true
+    nodePlacementStrategy: BRANDES_KOEPF
+  themeVariables:
+    fontFamily: Helvetica
+  flowchart:
+    curve: linear
+    nodeSpacing: 55
+    rankSpacing: 70
+---
+flowchart TB
+    apps["<b>Guardian+ Mobile Apps</b><br/>[Container: Kotlin / Flutter]<br/>Vinculan wearables, consultan signos vitales<br/>en vivo y solicitan reportes de salud."]
+    simulator["<b>Guardian+ IoT Simulator</b><br/>[Container: Python]<br/>Reemplaza a la pulsera: obtiene los dispositivos<br/>vinculados y publica su telemetría."]
+    broker[("<b>MQTT Broker</b><br/>[Container: Eclipse Mosquitto]<br/>Recibe la telemetría por MQTT/TCP (1883)<br/>y la entrega por MQTT/WebSocket (9001).")]
+
+    subgraph platform["Guardian+ Platform [Software System]"]
+        subgraph bc["Health Monitoring [Container: Spring Boot]"]
+            subgraph interfaces["Interface Layer"]
+                rest["<b>REST Controllers</b><br/>[Component]<br/>Vital Signs, Vital Sign Types,<br/>Wearable Devices y Health Reports."]
+                facade["<b>HealthMonitoringContextFacade</b><br/>[Component]<br/>Consultas sincrónicas de<br/>otros contextos."]
+            end
+            subgraph application["Application Layer"]
+                cmd["<b>Command Services</b><br/>[Component]<br/>Detectan, emiten y evalúan lecturas;<br/>vinculan dispositivos y generan reportes."]
+                qry["<b>Query Services</b><br/>[Component]<br/>Lecturas en vivo e históricas,<br/>dispositivos y reportes."]
+                handlers["<b>Event Handlers</b><br/>[Component]<br/>Detect → Emit → Evaluate y<br/>Regla de Tolerancia (3 lecturas)."]
+            end
+            subgraph domain["Domain Layer"]
+                vitalsign["<b>VitalSign</b><br/>[Component]<br/>Agregado raíz: una lectura de<br/>un tipo de signo vital."]
+                device["<b>WearableDevice</b><br/>[Component]<br/>Agregado raíz: dispositivo vinculado<br/>a un Care Recipient."]
+                report["<b>HealthReport</b><br/>[Component]<br/>Agregado raíz: resumen por tipo<br/>de signo vital en un período."]
+                catalog["<b>VitalSignType</b><br/>[Component]<br/>Catálogo de tipos con rango normal<br/>y límites físicos."]
+            end
+            subgraph infrastructure["Infrastructure Layer"]
+                mqtt["<b>Telemetry MQTT Subscriber</b><br/>[Component: Eclipse Paho]<br/>ACL: guardian/vitals/+ →<br/>DetectVitalSignsCommand."]
+                repos["<b>Repository Adapters</b><br/>[Component: Spring Data JPA]<br/>Implementan las interfaces<br/>de dominio."]
+                scheduler["<b>WeeklyHealthSummaryScheduler</b><br/>[Component]<br/>Reporte semanal cada<br/>domingo a medianoche."]
+            end
+        end
+    end
+
+    db[("<b>Guardian+ Database</b><br/>[Container: PostgreSQL]<br/>wearable_devices, vital_sign_readings<br/>y health_reports.")]
+    alerting["<b>Emergency &amp; Alerting</b><br/>[Bounded Context]<br/>Genera la alerta ante una<br/>anomalía de signos vitales."]
+
+    apps -.->|"JSON/HTTPS"| rest
+    simulator -.->|"GET /wearable-devices"| rest
+    simulator -.->|"Publica lecturas (MQTT/TCP)"| broker
+    broker -.->|"Entrega telemetría (MQTT/WebSocket)"| mqtt
+
+    rest -.->|"Despacha comandos"| cmd
+    rest -.->|"Resuelve consultas"| qry
+    mqtt -.->|"DetectVitalSignsCommand"| cmd
+    scheduler -.->|"CompileWeeklySummaryCommand"| cmd
+    facade -.->|"Consulta"| qry
+
+    cmd -.->|"Instancia y muta"| vitalsign
+    cmd -.->|"Instancia"| device
+    cmd -.->|"Instancia"| report
+    vitalsign -.->|"Clasifica con"| catalog
+    vitalsign -.->|"Eventos de dominio"| handlers
+    handlers -.->|"Emit / Evaluate"| cmd
+
+    cmd -.->|"Persiste"| repos
+    qry -.->|"Lee"| repos
+    handlers -.->|"Lee la racha"| repos
+    repos -.->|"JDBC"| db
+    handlers -.->|"VitalSignAnomalyDetected"| alerting
+
+    classDef person fill:#0f4c81,stroke:#0a3459,color:#ffffff
+    classDef iface fill:#1868b8,stroke:#0f4c81,color:#ffffff
+    classDef app fill:#6b2fa0,stroke:#4a1f70,color:#ffffff
+    classDef dom fill:#1f7a37,stroke:#155526,color:#ffffff
+    classDef infra fill:#d9741a,stroke:#a35512,color:#ffffff
+    classDef ext fill:#8c8c8c,stroke:#6b6b6b,color:#ffffff
+    classDef store fill:#1868b8,stroke:#0f4c81,color:#ffffff
+    classDef broker fill:#d4a017,stroke:#a37a0f,color:#1a1a1a
+    classDef plain fill:#ffffff,stroke:#8c8c8c,color:#1a1a1a
+
+    class apps,simulator plain
+    class rest,facade iface
+    class cmd,qry,handlers app
+    class vitalsign,device,report,catalog dom
+    class mqtt,repos,scheduler infra
+    class alerting ext
+    class db store
+    class broker broker

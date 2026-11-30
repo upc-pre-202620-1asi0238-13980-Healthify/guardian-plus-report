@@ -137,11 +137,20 @@ Las versiones de lenguajes y frameworks corresponden a las configuradas actualme
 | | Spring Boot | 4.1.1 |
 | | springdoc-openapi | 3.1.0 |
 | | PostgreSQL | Driver JDBC gestionado por Spring Boot |
+| | stripe-java | 34.1.0 |
 | **Mobile Application** | Kotlin | 2.2.10 |
 | | Android Gradle Plugin | 9.4.1 |
 | | Jetpack Compose BOM | 2026.02.01 |
 | | Material Design 3 | Gestionado por Compose BOM |
 | | Android SDK | `compileSdk` y `targetSdk` 37, `minSdk` 24 |
+| | Stripe Android SDK | 23.26.0 |
+| **Mobile Application (Flutter)** | Dart SDK | 3.13.5 o superior |
+| | http | 1.6.0 |
+| | get_it | 9.3.0 |
+| | flutter_map | 8.2.2 |
+| | google_sign_in | 7.2.0 |
+| | flutter_stripe | 15.0.0 |
+| | pdf | 3.13.1 |
 | **IoT Simulator** | Python | 3.14 (imagen Docker); Python 3 de Debian 12 en la VM |
 | | Flask | 3.1.0 |
 | | paho-mqtt | 2.1.0 |
@@ -791,14 +800,14 @@ La Tabla 4.28 presenta las decisiones consideradas en el despliegue.
 
 <a id="tabla-4-28"></a>**Tabla 4.28.** Consideraciones de despliegue
 
-| Decision | Description |
+| Decisión | Descripción |
 |---|---|
-| **Transporte de telemetría** | En la presente iteración, la pulsera es reemplazada por el IoT Simulator, que publica la telemetría y los eventos del dispositivo mediante MQTT en canales independientes (`vitals`, `alerts`, `location`, `activity` y `sleep`), de modo que cada Bounded Context se suscriba únicamente a lo que consume. El broker Mosquitto se despliega en la misma máquina virtual y el backend se suscribe mediante MQTT sobre WebSocket. Las alertas críticas se publican con QoS 1 y la telemetría de rutina con QoS 0. Un broker gestionado, como HiveMQ Cloud o EMQX, podrá reemplazar a Mosquitto cuando se integre la pulsera física, modificando únicamente la dirección configurada en el backend. |
-| **Seguridad del simulador y del broker** | El broker permite conexiones anónimas y la API del simulador no implementa autenticación, además de utilizar el servidor de desarrollo de Flask. Por ello, el acceso se restringe mediante el firewall de la red a las direcciones IP del equipo y del backend, y el simulador se utiliza únicamente como herramienta de desarrollo y validación. |
-| **Ciclo de vida de la infraestructura** | La infraestructura del simulador se encuentra definida como código y puede crearse o destruirse con un solo comando, por lo que se mantiene activa únicamente durante las pruebas y demostraciones. |
-| **Eventos de integración** | Debido a que los Bounded Contexts se despliegan dentro de una única REST API, los eventos de integración entre ellos se publican en memoria mediante Spring Application Events, sin requerir infraestructura adicional. Los puertos de salida definidos en cada contexto, como `MobilityEventOutputPort`, permiten reemplazar este mecanismo por un Message Broker como RabbitMQ si en el futuro los contextos se despliegan de forma independiente. |
-| **Ubicación de los servicios** | La REST API y la base de datos se despliegan en la región Chile Central de Azure, la más cercana a Lima, para reducir la latencia hacia los usuarios y entre ambos servicios. |
-| **Recursos de la máquina virtual** | La máquina virtual de los Web Services cuenta con 1 GiB de RAM, por lo que el contenedor de la API se limita a 768 MB y la JVM utiliza el recolector de basura serial y un máximo del 70 % de esa memoria. |
+| **Transporte de telemetría** | El IoT Simulator publica la telemetría en Mosquitto mediante MQTT sobre TCP (puerto 1883), en tópicos independientes (`vitals`, `alerts`, `location`, `activity`, `sleep`), con QoS 0 para la telemetría de rutina y QoS 1 para las señales críticas. El backend se suscribe mediante MQTT sobre WebSocket (puerto 9001) con QoS 1 a los tópicos `vitals` (Health Monitoring), `location` (Mobility & Geofencing) y `activity` y `sleep` (Care Routines & Wellness); la suscripción al tópico `alerts` está prevista para una versión posterior. |
+| **Seguridad del simulador y broker** | Mosquitto admite conexiones anónimas y el simulador Flask carece de autenticación, por lo que el acceso se restringe por firewall a las IPs del equipo y del backend exclusivamente en pruebas. |
+| **Ciclo de vida del simulador** | Definido como código y levantado o destruido bajo demanda durante pruebas y demostraciones. |
+| **Eventos de integración** | Publicados en memoria mediante Spring Application Events dentro de la API Spring Boot a través de `MobilityEventOutputPort` y `MobilityEventPublisherAdapter`. |
+| **Ubicación de servicios** | API REST y base de datos PostgreSQL desplegadas en Azure Chile Central. |
+| **Recursos de la VM** | Máquina virtual de 1 GiB de RAM con contenedor limitado a 768 MB, recolector Serial GC y tope del 70 % de memoria asignada. |
 
 #### Deployment Diagram
 
@@ -833,7 +842,7 @@ Las pantallas core que se habilitan en este Sprint son, en consecuencia, las del
 | Time | 07:00 PM |
 | Location | Reunión virtual mediante Discord, en el canal de voz del equipo. |
 | Prepared By | Equipo Healthify — Guardian+ |
-| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
+| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
 | Sprint 0 Review Summary | No aplica. El Sprint 1 es el primer Sprint de implementación del proyecto, por lo que no existe un Sprint previo del cual reportar resultados de software. El antecedente inmediato es el hito AV1, en el que se entregaron los Capítulos I y II del informe: el análisis de los segmentos objetivo, el Product Backlog con 33 User Stories estimadas en Story Points y el diseño estratégico del dominio con sus cinco Bounded Contexts. Esos artefactos constituyen la línea base sobre la que se planifica este Sprint. |
 | Sprint 0 Retrospective Summary | No aplica por la misma razón. En su lugar, el equipo estableció en esta reunión los acuerdos de trabajo que regirán el Sprint: la estrategia de ramificación GitFlow y las convenciones de nomenclatura de ramas definidas en la sección 4.1.2.1, el uso de Conventional Commits, la obligatoriedad de revisión por Pull Request antes de integrar a `develop` y el registro del avance de cada tarea en el tablero de ClickUp. |
 | **Sprint Goal & User Stories** | |
@@ -900,32 +909,32 @@ La Tabla 4.32 detalla las tareas del Sprint 1 y su estado.
 | **User Story Id** | **User Story Title** | **Work-Item / Task Id** | **Work-Item / Task Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
 | — | — | TA-01 | General Style Guidelines | Definir la guía de estilos general: branding, tipografía, colores, espaciado y tono de comunicación. | 6 | Azama Fukuda, Juan Pablo | Done |
 | — | — | TA-02 | Organization Systems | Documentar los sistemas de organización del contenido de la Landing Page y la aplicación. | 3 | Mechan Montenegro, Luciana Carolina | Done |
-| — | — | TA-03 | Labelling Systems | Definir las etiquetas de las secciones y opciones de la Landing Page y la aplicación. | 3 | Lopez Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-03 | Labelling Systems | Definir las etiquetas de las secciones y opciones de la Landing Page y la aplicación. | 3 | López Monroy, Rodrigo Alfredo | Done |
 | — | — | TA-04 | SEO Tags and Meta Tags | Definir los meta tags de la Landing Page y los metadatos de la aplicación para tiendas. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
 | — | — | TA-05 | Searching Systems | Documentar las opciones de búsqueda y filtrado de la aplicación. | 3 | Azama Fukuda, Juan Pablo | Done |
-| — | — | TA-06 | Navigation Systems | Documentar la navegación entre secciones de la Landing Page y pantallas de la aplicación. | 3 | Lopez Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-06 | Navigation Systems | Documentar la navegación entre secciones de la Landing Page y pantallas de la aplicación. | 3 | López Monroy, Rodrigo Alfredo | Done |
 | — | — | TA-07 | Landing Page Wireframe | Diseñar los wireframes de la Landing Page para escritorio y móvil. | 5 | Mechan Montenegro, Luciana Carolina | Done |
 | — | — | TA-08 | Landing Page Mock-up | Diseñar los mock-ups de la Landing Page aplicando la guía de estilos. | 6 | Mechan Montenegro, Luciana Carolina | Done |
-| — | — | TA-09 | Software Development Environment Configuration | Documentar las herramientas y el entorno de desarrollo del proyecto. | 3 | Lopez Monroy, Rodrigo Alfredo | Done |
-| — | — | TA-10 | Source Code Management | Configurar los repositorios en GitHub y documentar su gestión. | 2 | Luis Miranda, Diego Andres / Azama Fukuda, Juan Pablo | To-do |
+| — | — | TA-09 | Software Development Environment Configuration | Documentar las herramientas y el entorno de desarrollo del proyecto. | 3 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-10 | Source Code Management | Configurar los repositorios en GitHub y documentar su gestión. | 2 | Luis Miranda, Diego Andres / Azama Fukuda, Juan Pablo | Done |
 | — | — | TA-11 | GitFlow & Branching Strategy | Definir la estrategia GitFlow y las convenciones de ramas y commits. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
 | — | — | TA-12 | Source Code Style Guide & Coding Conventions | Definir las guías de estilo y convenciones de código por lenguaje. | 3 | Sanchez Cuadrado, Juan Antonio | Done |
-| — | — | TA-13 | Software Deployment Configuration | Configurar y documentar el despliegue de la Landing Page y los Web Services. | 4 | Luis Miranda, Diego Andres / Lopez Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-13 | Software Deployment Configuration | Configurar y documentar el despliegue de la Landing Page y los Web Services. | 4 | Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo | Done |
 | — | — | TA-14 | Sprint 1 Planning | Elaborar el Sprint Planning con el objetivo, la velocidad y las User Stories del Sprint. | 3 | Azama Fukuda, Juan Pablo | Done |
-| — | — | TA-15 | Aspect Leaders and Collaborators Matrix | Elaborar la matriz de líderes y colaboradores por aspecto del Sprint. | 1 | Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-16 | Sprint 1 Backlog | Elaborar el Sprint Backlog con el tablero y la tabla de tareas del Sprint. | 2 | Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-17 | Development Evidence for Sprint 1 | Registrar los commits de implementación de cada repositorio. | 2 | Luis Miranda, Diego Andres | To-do |
-| — | — | TA-18 | Execution Evidence for Sprint 1 | Registrar capturas y video de las funcionalidades implementadas. | 3 | Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-19 | Testing Suite | Implementar las pruebas unitarias, de integración y de aceptación del Sprint. | 8 | Sanchez Cuadrado, Juan Antonio / Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-Review |
-| — | — | TA-20 | Services Documentation Evidence for Sprint 1 | Documentar los endpoints de los Web Services con OpenAPI. | 3 | Lopez Monroy, Rodrigo Alfredo | To-do |
-| — | — | TA-21 | Software Deployment Evidence for Sprint 1 | Registrar la evidencia del despliegue de la Landing Page y los Web Services. | 2 | Luis Miranda, Diego Andres | To-do |
-| — | — | TA-22 | Team Collaboration Insights for Sprint 1 | Registrar las analíticas de colaboración de los repositorios. | 1 | Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-23 | Interview Design | Elaborar el guion de entrevistas de validación. | 2 | Mechan Montenegro, Luciana Carolina | To-do |
-| — | — | TA-24 | Interview Registry | Realizar y registrar entre 3 y 5 entrevistas de validación. | 5 | Azama Fukuda, Juan Pablo / Sanchez Cuadrado, Juan Antonio / Mechan Montenegro, Luciana Carolina / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-do |
-| — | — | TA-25 | Heuristic Evaluations | Evaluar la usabilidad de la Landing Page y la aplicación con principios heurísticos. | 4 | Mechan Montenegro, Luciana Carolina / Lopez Monroy, Rodrigo Alfredo / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres | Done |
-| — | — | TA-26 | Prototyping Development Flow | Diseñar los flujos, wireframes y mock-ups de la aplicación por Bounded Context. | 10 | Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | To-do |
-| — | — | TA-27 | Version Registry | Registrar las versiones del informe y sus cambios. | 1 | Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-28 | Fill in Student Outcome | Completar la sección de Student Outcome del informe. | 2 | Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres / Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo | In-Process |
+| — | — | TA-15 | Aspect Leaders and Collaborators Matrix | Elaborar la matriz de líderes y colaboradores por aspecto del Sprint. | 1 | Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-16 | Sprint 1 Backlog | Elaborar el Sprint Backlog con el tablero y la tabla de tareas del Sprint. | 2 | Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-17 | Development Evidence for Sprint 1 | Registrar los commits de implementación de cada repositorio. | 2 | Luis Miranda, Diego Andres | Done |
+| — | — | TA-18 | Execution Evidence for Sprint 1 | Registrar capturas y video de las funcionalidades implementadas. | 3 | Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-19 | Testing Suite | Implementar las pruebas unitarias, de integración y de aceptación del Sprint. | 8 | Sanchez Cuadrado, Juan Antonio / Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | Done |
+| — | — | TA-20 | Services Documentation Evidence for Sprint 1 | Documentar los endpoints de los Web Services con OpenAPI. | 3 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-21 | Software Deployment Evidence for Sprint 1 | Registrar la evidencia del despliegue de la Landing Page y los Web Services. | 2 | Luis Miranda, Diego Andres | Done |
+| — | — | TA-22 | Team Collaboration Insights for Sprint 1 | Registrar las analíticas de colaboración de los repositorios. | 1 | Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-23 | Interview Design | Elaborar el guion de entrevistas de validación. | 2 | Mechan Montenegro, Luciana Carolina | Done |
+| — | — | TA-24 | Interview Registry | Realizar y registrar entre 3 y 5 entrevistas de validación. | 5 | Azama Fukuda, Juan Pablo / Sanchez Cuadrado, Juan Antonio / Mechan Montenegro, Luciana Carolina / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | Done |
+| — | — | TA-25 | Heuristic Evaluations | Evaluar la usabilidad de la Landing Page y la aplicación con principios heurísticos. | 4 | Mechan Montenegro, Luciana Carolina / López Monroy, Rodrigo Alfredo / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres | Done |
+| — | — | TA-26 | Prototyping Development Flow | Diseñar los flujos, wireframes y mock-ups de la aplicación por Bounded Context. | 10 | Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres | Done |
+| — | — | TA-27 | Version Registry | Registrar las versiones del informe y sus cambios. | 1 | Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-28 | Fill in Student Outcome | Completar la sección de Student Outcome del informe. | 2 | Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio / Luis Miranda, Diego Andres / Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo | Done |
 
 #### 4.2.1.4. Development Evidence for Sprint Review
 
@@ -1704,7 +1713,7 @@ El Sprint 2 se ejecuta entre el 20 de octubre y el 13 de noviembre de 2026 y con
 
 El alcance comprometido corresponde a las nueve User Stories que el Product Backlog asigna al Sprint 2. La primera parte completa la épica EP01: la visualización en tiempo real de los cinco signos vitales que mide la pulsera (US01 a US05) y la sincronización de las lecturas que el wearable almacena mientras no tiene conexión (US21). La segunda parte continúa la épica EP03 sobre el circuito de emergencia entregado en el Sprint 1: la confirmación de bienestar tras un incidente (US10), el aviso de batería crítica de la pulsera (US20) y el despacho simultáneo de las alertas críticas a todo el Care Circle (US25).
 
-Junto con ese alcance, el equipo acordó dos frentes de trabajo que no figuran como User Stories en el Product Backlog y que absorben la capacidad restante del Sprint. El primero es la incorporación de los Bounded Contexts que la aplicación necesita para operar con cuentas reales: IAM, con registro, verificación de correo, inicio de sesión con código OTP y recuperación de contraseña, y Profile & Subscriptions, con el perfil de la persona bajo cuidado y el ciclo de vida de la suscripción. El segundo es la segunda implementación de la aplicación móvil en Flutter, requerida por el curso, que reproduce los Bounded Contexts de la aplicación en Kotlin con la arquitectura de cuatro capas y las librerías `http` y `get_it`. La Tabla 4.60 resume la planificación del Sprint 2.
+Junto con ese alcance, el equipo acordó dos frentes de trabajo técnico, que al cierre del Sprint se registraron en el Product Backlog como las Technical Stories TS03 a TS06 (Tablas 2.48 a 2.51). El primero es la incorporación de los Bounded Contexts que la aplicación necesita para operar con cuentas reales: IAM, con registro, verificación de correo, inicio de sesión con código OTP y recuperación de contraseña, y Profile & Subscriptions, con el perfil de la persona bajo cuidado y el ciclo de vida de la suscripción. El segundo es la segunda implementación de la aplicación móvil en Flutter, requerida por el curso, que reproduce los Bounded Contexts de la aplicación en Kotlin con la arquitectura de cuatro capas y las librerías `http` y `get_it`. La Tabla 4.60 resume la planificación del Sprint 2.
 
 <a id="tabla-4-60"></a>**Tabla 4.60.** Sprint Planning del Sprint 2
 
@@ -1715,17 +1724,17 @@ Junto con ese alcance, el equipo acordó dos frentes de trabajo que no figuran c
 | Time | 07:00 PM |
 | Location | Reunión virtual mediante Discord, en el canal de voz del equipo. |
 | Prepared By | Equipo Healthify — Guardian+ |
-| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
+| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
 | Sprint 1 Review Summary | El Sprint 1 cerró con las 10 User Stories comprometidas implementadas (39 Story Points). El Landing Page quedó publicado en Cloudflare Pages en su versión `v1.0.0`, con las User Stories US30 a US33. Los Web Services quedaron desplegados en Microsoft Azure con los Bounded Contexts Emergency & Alerting, Health Monitoring, Care Routines & Wellness, Mobility & Geofencing y Profile, y 63 rutas documentadas en Swagger UI. La aplicación móvil en Kotlin implementó las pantallas de Inicio, Salud y Alertas conectadas a esos servicios, y el IoT Simulator publicó la telemetría de cuatro pulseras desde Google Cloud. Como avance no comprometido, Health Monitoring y Care Routines & Wellness se implementaron en el backend antes de su Sprint planificado. |
 | Sprint 1 Retrospective Summary | El equipo identificó tres aspectos por mejorar. Primero, el tablero de ClickUp no reflejó el avance real: varias tareas implementadas permanecieron en estado *To-do*. Segundo, la integración del Pull Request #11 de Mobility & Geofencing hizo fallar el job `test` del workflow `Deploy`, por lo que esa versión no se publicó hasta la integración siguiente. Tercero, la mayor parte de las integraciones se concentró en los dos últimos días del Sprint (5 y 6 de octubre). Los acuerdos para el Sprint 2 fueron actualizar el estado de cada tarea al abrir y al integrar su Pull Request, ejecutar las pruebas del backend antes de solicitar la revisión e integrar cada Bounded Context apenas esté listo, sin esperar al cierre del Sprint. |
 | **Sprint Goal & User Stories** | |
 | Sprint 2 Goal | *Our focus is on letting a family follow the vital signs of the person under their care as they happen —heart rate, blood pressure, oxygen saturation, temperature and respiratory rate— without losing the readings taken while the wristband was offline, and on making a critical alert reach the whole care circle at the same time.*<br><br>*We believe it delivers to caregivers a continuous and trustworthy picture of the health of the person under their care, and a faster response when an emergency happens, because every member of the care circle is warned at once instead of one after another.*<br><br>*This will be confirmed when a caregiver opens the Health section and sees each vital sign refreshed live and classified against its normal range, when the readings the wristband kept while offline appear in the history after it reconnects, and when a critical alert reaches the phone of every emergency contact as a push notification.*<br><br>**Métrica de cumplimiento:** la sección Salud muestra la última lectura de los cinco signos vitales con su clasificación (normal, en observación o fuera de rango) según los rangos de US01 a US05; las lecturas enviadas en lote por el wearable tras recuperar la conexión se registran en el historial en su orden cronológico (US21); una alerta crítica con difusión inmediata se entrega como notificación push a todos los contactos de emergencia activos, y cuando uno asume la respuesta los demás son informados (US25); y las 9 User Stories del alcance quedan verificadas contra sus criterios de aceptación (31 Story Points completados). |
-| Sprint 2 Velocity | 40 Story Points. El equipo mantuvo la velocidad del Sprint 1, cuya estimación se confirmó al completarse los 39 Story Points comprometidos con la misma dedicación de cinco integrantes. |
-| Sum of Story Points | 31 Story Points. |
+| Sprint 2 Velocity | 40 Story Points (velocidad prevista). El equipo tomó como referencia el Sprint 1, en el que se completaron los 39 Story Points comprometidos con la misma dedicación de cinco integrantes. |
+| Sum of Story Points | 55 Story Points: 31 de User Stories y 24 de Technical Stories. |
 
-Las User Stories que conforman el alcance comprometido del Sprint 2 son las siguientes, tomadas del Product Backlog en su orden de prioridad, como se presenta en la Tabla 4.61:
+Las User Stories y Technical Stories que conforman el alcance comprometido del Sprint 2 son las siguientes, tomadas del Product Backlog en su orden de prioridad, como se presenta en la Tabla 4.61:
 
-<a id="tabla-4-61"></a>**Tabla 4.61.** User Stories comprometidas en el Sprint 2
+<a id="tabla-4-61"></a>**Tabla 4.61.** User Stories y Technical Stories comprometidas en el Sprint 2
 
 | # Orden | User Story Id | Título | Story Points | Bounded Context / Producto |
 |---|---|---|---|---|
@@ -1738,9 +1747,13 @@ Las User Stories que conforman el alcance comprometido del Sprint 2 son las sigu
 | 7 | US20 | Notificación de nivel crítico de batería en wearable | 2 | Emergency & Alerting |
 | 8 | US25 | Despacho simultáneo a múltiples contactos de auxilio | 3 | Emergency & Alerting |
 | 9 | US21 | Sincronización y persistencia resiliente de telemetría (Offline Sync) | 8 | Health Monitoring |
-| | | **Total** | **31** | |
+| 10 | TS03 | Gestión de identidad y acceso con cuentas reales (IAM) | 8 | IAM |
+| 11 | TS04 | Integración del perfil y de la persona bajo cuidado en la aplicación | 3 | Profile |
+| 12 | TS05 | Ciclo de vida de la suscripción con pagos simulados | 5 | Subscriptions |
+| 13 | TS06 | Implementación de la aplicación móvil en Flutter | 8 | Mobile App (Flutter) |
+| | | **Total** | **55** | |
 
-La suma de 31 Story Points se ubica 9 puntos por debajo de la velocidad establecida. Ese margen se reservó para los dos frentes acordados en la reunión que no están representados como User Stories: los Bounded Contexts IAM y Profile & Subscriptions, de los que dependen el inicio de sesión con cuentas reales y el contexto de cuidado de cada usuario, y la implementación de la aplicación en Flutter.
+En la reunión de planificación se reservó a estos dos frentes el margen de 9 puntos entre las User Stories y la velocidad prevista. Al registrarlos como Technical Stories, su estimación suma 24 Story Points, por lo que el alcance comprometido de 55 Story Points supera en 15 puntos la velocidad prevista. La sección 4.2.2.6 compara esta velocidad con los puntos completados al cierre del Sprint.
 
 #### 4.2.2.2. Aspect Leaders and Collaborators
 
@@ -1772,36 +1785,30 @@ El tablero del Sprint 2 está disponible en el siguiente enlace: [Sprint Backlog
 
 ![sprint-2-board-2](../assets/images/chatper4/sprint2/sprint-2-board-2.png)
 
-La Tabla 4.63 detalla las tareas del Sprint 2 y su estado al cierre del Sprint. Las tareas US06, US07, US13, US23 y US28 pertenecen al Sprint 3 en el Product Backlog y se registran porque su implementación se adelantó durante este Sprint.
+La Tabla 4.63 detalla las tareas completadas en el Sprint 2. La tarea de US13 pertenece al Sprint 3 en el Product Backlog y se registra aquí porque se completó durante este Sprint. Las tareas de US10 y US20, junto con el avance adelantado de US06, US07, US23 y US28, continuaron en el Sprint 3 y se registran en su Sprint Backlog (sección 4.2.3.3).
 
 <a id="tabla-4-63"></a>**Tabla 4.63.** Sprint Backlog 2
 
 | Sprint # | Sprint 2 | | | | | | |
 |---|---|---|---|---|---|---|---|
 | **User Story Id** | **User Story Title** | **Work-Item / Task Id** | **Work-Item / Task Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| — | — | TA-00 | Sprint Planning 2 meeting | Revisar los resultados del Sprint 1, recalcular la velocidad y seleccionar las User Stories del Sprint 2. | 2 | Mechan Montenegro, Luciana Carolina / Azama Fukuda, Juan Pablo / Lopez Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-00 | Sprint Planning 2 meeting | Revisar los resultados del Sprint 1, recalcular la velocidad y seleccionar las User Stories del Sprint 2. | 2 | Mechan Montenegro, Luciana Carolina / Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Sanchez Cuadrado, Juan Antonio | Done |
 | US01 | Visualización de ritmo cardíaco en tiempo real | TA-19 | US01 - Visualización de ritmo cardíaco en tiempo real | Mostrar la frecuencia cardíaca en vivo y clasificarla contra el rango de 60 a 100 lpm. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US02 | Visualización de presión arterial estimada | TA-20 | US02 - Visualización de presión arterial estimada | Mostrar la presión sistólica y diastólica en vivo y señalar los picos hipertensivos. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US03 | Visualización de saturación de oxígeno periférico (SpO₂) | TA-21 | US03 - Visualización de saturación de oxígeno periférico (SpO₂) | Mostrar la SpO₂ en vivo y señalar la hipoxemia bajo el 90 %. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US04 | Supervisión de temperatura corporal continua | TA-22 | US04 - Supervisión de temperatura corporal continua | Mostrar la temperatura en vivo y registrar su serie temporal en el historial. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US05 | Visualización de frecuencia respiratoria estimada | TA-23 | US05 - Visualización de frecuencia respiratoria estimada | Mostrar la frecuencia respiratoria en vivo y señalar los valores fuera de 12 a 20 rpm. | 6 | Azama Fukuda, Juan Pablo | Done |
 | US21 | Sincronización y persistencia resiliente de telemetría (Offline Sync) | TA-27 | US21 - Sincronización y persistencia resiliente de telemetría (Offline Sync) | Registrar en orden cronológico las lecturas que el wearable envía en lote al recuperar la conexión. | 16 | Azama Fukuda, Juan Pablo | Done |
-| US10 | Confirmación manual de estado de bienestar tras incidente | TA-24 | US10 - Confirmación manual de estado de bienestar tras incidente | Permitir descartar una advertencia desde la pulsera y avisar al cuidador que fue descartada. | 6 | Lopez Monroy, Rodrigo Alfredo | In Progress |
-| US20 | Notificación de nivel crítico de batería en wearable | TA-25 | US20 - Notificación de nivel crítico de batería en wearable | Avisar al cuidador cuando la batería de la pulsera baje del 20 % y del 5 %. | 4 | Lopez Monroy, Rodrigo Alfredo | To-do |
-| US25 | Despacho simultáneo a múltiples contactos de auxilio | TA-26 | US25 - Despacho simultáneo a múltiples contactos de auxilio | Difundir las alertas críticas a todo el Care Circle por notificación push e informar quién asumió la respuesta. | 6 | Lopez Monroy, Rodrigo Alfredo | Done |
-| — | — | TA-06 | Bounded context IAM and login | Implementar el registro, la verificación de correo, el inicio de sesión con OTP, la recuperación de contraseña y el acceso con Google. | 20 | Azama Fukuda, Juan Pablo | Done |
+| US25 | Despacho simultáneo a múltiples contactos de auxilio | TA-26 | US25 - Despacho simultáneo a múltiples contactos de auxilio | Difundir las alertas críticas a todo el Care Circle por notificación push e informar quién asumió la respuesta. | 6 | López Monroy, Rodrigo Alfredo | Done |
+| TS03 | Gestión de identidad y acceso con cuentas reales (IAM) | TA-06 | Bounded context IAM and login | Implementar el registro, la verificación de correo, el inicio de sesión con OTP, la recuperación de contraseña y el acceso con Google. | 20 | Azama Fukuda, Juan Pablo | Done |
 | — | — | TA-03 | Bounded context routines | Conectar las pantallas de Rutinas de la aplicación a los Web Services de Care Routines & Wellness. | 16 | Mechan Montenegro, Luciana Carolina | Done |
 | — | — | TA-04 | Bounded context mobility | Implementar las pantallas de ubicación y zonas seguras de la aplicación y completar sus Web Services. | 16 | Luis Miranda, Diego Andres | Done |
-| — | — | TA-05 | Bounded context profiles, subscriptions, configuration | Implementar el ciclo de vida de la suscripción y los flujos de perfil y configuración de la aplicación. | 16 | Sanchez Cuadrado, Juan Antonio | Done |
-| US06 | Emisión y confirmación de recordatorios de medicación | TA-28 | US06 - Emisión y confirmación de recordatorios de medicación | Programar, confirmar y marcar como omitidos los recordatorios de medicación desde la aplicación. | 10 | Mechan Montenegro, Luciana Carolina | In Progress |
+| TS04 / TS05 | Integración del perfil y ciclo de vida de la suscripción | TA-05 | Bounded context profiles, subscriptions, configuration | Implementar el ciclo de vida de la suscripción y los flujos de perfil y configuración de la aplicación. | 16 | Sanchez Cuadrado, Juan Antonio | Done |
 | US13 | Programación y notificación de consultas médicas | TA-31 | US13 - Programación y notificación de consultas médicas | Programar citas médicas y notificarlas por push a los cuidadores antes de su hora. | 6 | Mechan Montenegro, Luciana Carolina | Done |
-| US07 | Análisis comparativo y tendencias históricas de signos vitales | TA-29 | US07 - Análisis comparativo y tendencias históricas de signos vitales | Filtrar el historial por periodo, signo vital y estado y comparar sus tendencias. | 10 | Azama Fukuda, Juan Pablo | In Progress |
-| US23 | Establecimiento de canal de comunicación directa | TA-33 | US23 - Establecimiento de canal de comunicación directa | Iniciar llamadas de voz o video con la pulsera y registrar las llamadas no atendidas. | 10 | Luis Miranda, Diego Andres | In Progress |
-| US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | TA-35 | US28 - Delimitación y monitoreo perimetral mediante geocercas múltiples | Administrar varias zonas seguras por persona y alertar cuando sale de la zona activa. | 10 | Luis Miranda, Diego Andres / Lopez Monroy, Rodrigo Alfredo | In Progress |
-| — | — | TA-01 | Validation interviews | Realizar las entrevistas de validación de la aplicación móvil. | 8 | Azama Fukuda, Juan Pablo / Luis Miranda, Diego Andres / Lopez Monroy, Rodrigo Alfredo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | To-do |
-| — | — | TA-02 | App Validation Video | Grabar el video de validación de la aplicación móvil. | 4 | Lopez Monroy, Rodrigo Alfredo | To-do |
-| — | — | TA-07 | About the team | Grabar el video de presentación del equipo. | 2 | Lopez Monroy, Rodrigo Alfredo / Azama Fukuda, Juan Pablo | To-do |
-| — | — | TA-08 | Video About the Product | Grabar el video de presentación del producto. | 4 | Azama Fukuda, Juan Pablo | To-do |
+| — | — | TA-01 | Validation interviews | Realizar las entrevistas de validación de la aplicación móvil. | 8 | Azama Fukuda, Juan Pablo / Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-02 | App Validation Video | Grabar el video de validación de la aplicación móvil. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-07 | About the team | Grabar el video de presentación del equipo. | 2 | López Monroy, Rodrigo Alfredo / Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-08 | Video About the Product | Grabar el video de presentación del producto. | 4 | Azama Fukuda, Juan Pablo | Done |
 
 #### 4.2.2.4. Development Evidence for Sprint Review
 
@@ -2294,6 +2301,10 @@ Al cierre del Sprint 2, la aplicación móvil en Kotlin opera con cuentas reales
 
 De las 9 User Stories comprometidas se completaron 7, con 26 de los 31 Story Points. US10 quedó en progreso: la ventana para descartar una caída desde la pulsera y su escalamiento al vencer ya funcionan, pero el cuidador todavía no recibe el aviso de que el evento fue descartado. US20 no se inició, porque el backend aún no procesa el nivel de batería que publica el IoT Simulator; ambas pasan al Sprint 3.
 
+De las Technical Stories, TS03 (IAM), TS04 (Profile) y TS05 (Subscriptions) se completaron, con 16 Story Points, y TS06 (Flutter) quedó en progreso. En total se completaron 42 de los 55 Story Points comprometidos, frente a una velocidad prevista de 40 Story Points. Las User Stories del Sprint 3 que se adelantaron no se suman a esta cifra.
+
+El avance de la aplicación en Flutter se midió por pantallas: al cierre del Sprint, la rama `develop` de Flutter (commit `0ced4d7`) tiene 18 de las 47 pantallas que tiene la rama `develop` de Kotlin (commit `d33414a`), es decir, un 38 %. Están implementadas las secciones Salud y Rutinas conectadas a los Web Services, además de la configuración de alertas y los contactos de emergencia. El inicio de sesión todavía no se conecta a IAM y las secciones de perfil, suscripción y Ubicación quedan pendientes para el Sprint 3.
+
 ##### Mobile Application
 
 La Figura 4.23 muestra la aplicación móvil en Kotlin ejecutándose en el emulador de Android Studio.
@@ -2531,6 +2542,526 @@ Durante el Sprint 2 el equipo trabajó en los repositorios de los Web Services, 
 
 ![flutter-app-insights](../assets/images/chatper4/sprint2/insights/flutter-app-insights.png)
 
+### 4.2.3. Sprint 3
+
+En esta sección se documenta el Sprint 3 de Guardian+, último Sprint del proyecto y base de la entrega TB2: su planificación, la distribución de responsabilidades, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación de servicios y despliegue presentadas en el Sprint Review, y los insights de colaboración del equipo.
+
+#### 4.2.3.1. Sprint Planning 3
+
+El Sprint 3 se ejecuta entre el 16 y el 30 de noviembre de 2026 y concluye con la entrega TB2 de la semana 15. Su planificación se realizó en una reunión virtual del equipo el primer día del Sprint, en la que se revisaron los resultados y la retroalimentación de la entrega AV2, se registraron en Miro las opiniones de cada integrante sobre el Sprint 2 y se seleccionaron del Product Backlog de la sección 2.4.3 los elementos del Sprint 3. La Figura 4.32 muestra la reunión.
+
+<a id="figura-4-32"></a>**Figura 4.32.** Reunión de Sprint Planning 3 en Google Meet y Miro
+
+![sprint-3-planning-meeting](../assets/images/chatper4/sprint3/sprint-3-planning-meeting.png)
+
+Al ser el último Sprint, el alcance comprometido busca que el producto quede completo. Comprende las User Stories que el Product Backlog asigna al Sprint 3, las User Stories US10 y US20 que no se completaron en el Sprint 2, las User Stories de rutinas de bienestar y de silenciamiento de alertas que estaban previstas para un Sprint 4, cuyos Web Services y versión en Kotlin ya se habían adelantado, la Technical Story TS01 y el Spike SP02. También incluye el cierre de la Technical Story TS06, porque la aplicación en Flutter debía alcanzar a la versión en Kotlin, y la integración real de pagos con Stripe en modo de prueba, que reemplaza el flujo de pago simulado de TS05. La Tabla 4.97 resume la planificación del Sprint 3.
+
+<a id="tabla-4-97"></a>**Tabla 4.97.** Sprint Planning del Sprint 3
+
+| Sprint # | Sprint 3 |
+|---|---|
+| **Sprint Planning Background** | |
+| Date | 2026-11-16 |
+| Time | 03:00 PM |
+| Location | Reunión virtual mediante Google Meet, con el tablero de Miro del equipo para registrar la retrospectiva. |
+| Prepared By | Equipo Healthify — Guardian+ |
+| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
+| Sprint 2 Review Summary | El Sprint 2 cerró con 42 de los 55 Story Points comprometidos: 7 de las 9 User Stories (26 Story Points) y las Technical Stories TS03, TS04 y TS05 (16 Story Points). La aplicación en Kotlin pasó a operar con cuentas reales gracias a IAM, mostró en vivo los cinco signos vitales y recibió las alertas críticas como notificaciones push en todo el Care Circle. Los Web Services quedaron publicados en Microsoft Azure con 97 rutas documentadas. La aplicación en Flutter llegó a 18 de las 47 pantallas de la versión en Kotlin, sin conexión a IAM. En la revisión de la entrega AV2 se pidió diferenciar la arquitectura objetivo de la implementada, registrar en el Product Backlog el trabajo técnico del Sprint, diferenciar la velocidad prevista de los puntos completados y mejorar la legibilidad de los diagramas. |
+| Sprint 2 Retrospective Summary | Juan Pablo señaló que hubo demasiadas ausencias en el equipo y que debimos organizarnos mejor para cumplir con todos los cursos sin descuidar este. Juan Antonio pidió más atención a la revisión de los Pull Requests. Diego indicó que faltó hacer QA antes de integrar. Luciana comentó que las pantallas se probaron tarde contra los Web Services y que varias diferencias en los contratos de los endpoints aparecieron recién al integrar. Rodrigo indicó que las coordinaciones empezaron muy tarde, aunque el avance fue considerable. Los acuerdos para el Sprint 3 fueron dos reuniones cortas de seguimiento por semana, revisar cada Pull Request por un integrante distinto de su autor, ejecutar las pruebas y una prueba manual en el emulador antes de pedir la revisión, y revisar el contrato del endpoint con el responsable del backend antes de empezar cada pantalla. |
+| **Sprint Goal & User Stories** | |
+| Sprint 3 Goal | *Our focus is on delivering the final release of Guardian+, in which a family can use either mobile app, Kotlin or Flutter, to create its account, pay its subscription with a card and look after the person under its care through health reports, alerts, safe zones, calls and care routines.*<br><br>*We believe it delivers to family members and caregivers a complete care tool that works the same whichever app they install, and the confidence that the plan they pay for is active.*<br><br>*This will be confirmed when a caregiver completes in the Flutter app the same flows as in the Kotlin app (sign-up with OTP or Google, care recipient profile, plan payment, health reports, safe zones and calls) and when a payment with a Stripe test card activates the subscription.*<br><br>**Métrica de cumplimiento:** la aplicación en Flutter implementa los siete Bounded Contexts de la aplicación en Kotlin conectados a los Web Services; un pago con una tarjeta de prueba de Stripe confirma la suscripción mediante el webhook `payment_intent.succeeded`; el historial de signos vitales se filtra por periodo, se exporta en PDF y se resume en el reporte semanal (US07, US19 y US24); y los 18 elementos del alcance quedan verificados contra sus criterios de aceptación (69 Story Points completados). |
+| Sprint 3 Velocity | 45 Story Points (velocidad prevista). El equipo tomó como referencia los 42 Story Points completados en el Sprint 2 con la misma dedicación de cinco integrantes. |
+| Sum of Story Points | 69 Story Points: 55 de User Stories, 3 de la Technical Story TS01, 3 del Spike SP02 y 8 del cierre de la Technical Story TS06. |
+
+Los elementos que conforman el alcance comprometido del Sprint 3 se presentan en la Tabla 4.98, en su orden de prioridad:
+
+<a id="tabla-4-98"></a>**Tabla 4.98.** User Stories, Technical Stories y Spikes comprometidos en el Sprint 3
+
+| # Orden | User Story Id | Título | Story Points | Bounded Context / Producto |
+|---|---|---|---|---|
+| 1 | US10 | Confirmación manual de estado de bienestar tras incidente | 3 | Emergency & Alerting |
+| 2 | US20 | Notificación de nivel crítico de batería en wearable | 2 | Emergency & Alerting |
+| 3 | US06 | Emisión y confirmación de recordatorios de medicación | 5 | Care Routines & Wellness |
+| 4 | US07 | Análisis comparativo y tendencias históricas de signos vitales | 5 | Health Monitoring |
+| 5 | US12 | Configuración y parametrización de niveles de alerta | 3 | Emergency & Alerting |
+| 6 | US19 | Exportación de reporte cronológico de telemetría médica | 3 | Health Monitoring |
+| 7 | US23 | Establecimiento de canal de comunicación directa | 5 | Mobility & Geofencing |
+| 8 | US24 | Consolidación y despacho de reporte semanal de salud | 3 | Health Monitoring |
+| 9 | US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | 5 | Mobility & Geofencing |
+| 10 | TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | 3 | Emergency & Alerting |
+| 11 | SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | 3 | Subscriptions |
+| 12 | US14 | Recordatorios programados para actividad física ligera | 2 | Care Routines & Wellness |
+| 13 | US17 | Registro y evaluación de la calidad del sueño | 5 | Care Routines & Wellness |
+| 14 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Emergency & Alerting |
+| 15 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Care Routines & Wellness |
+| 16 | US27 | Detección de inactividad física prolongada | 5 | Care Routines & Wellness |
+| 17 | US29 | Previsión de agotamiento de stock y pedidos de medicinas | 5 | Care Routines & Wellness |
+| 18 | TS06 | Implementación de la aplicación móvil en Flutter (cierre) | 8 | Mobile App (Flutter) |
+| | | **Total** | **69** | |
+
+US13 no se incluye porque se completó durante el Sprint 2 (sección 4.2.2.3). El alcance comprometido supera en 24 Story Points la velocidad prevista. El equipo lo aceptó porque los Web Services y la versión en Kotlin de US06, US07, US23, US28 y de las User Stories de rutinas de bienestar se habían adelantado en el Sprint 2, de modo que la mayor parte del trabajo restante era su implementación en Flutter. La sección 4.2.3.6 compara la velocidad prevista con los puntos completados al cierre del Sprint.
+
+#### 4.2.3.2. Aspect Leaders and Collaborators
+
+Para el Sprint 3 el equipo mantuvo los aspectos funcionales del Sprint 2 y agregó tres: **Payments (Stripe)**, que comprende la integración de pagos con tarjeta en los Web Services y en las dos aplicaciones; **IoT Simulator**, que comprende la sincronización en vivo de las pulseras simuladas con los vínculos registrados en la plataforma; y **Validation & Videos**, que comprende las entrevistas de validación y los videos finales de la entrega. Como acuerdo de la retrospectiva, el aspecto **Testing & QA** pasó a ser liderado por Diego, que propuso reforzar la revisión antes de integrar. El aspecto UX/UI Design no se considera en este Sprint, porque las pantallas de Flutter replican los prototipos ya validados para la versión en Kotlin.
+
+La Leadership-and-Collaboration Matrix (LACX) de la Tabla 4.99 indica el líder (L) y los colaboradores (C) de cada aspecto.
+
+<a id="tabla-4-99"></a>**Tabla 4.99.** Leadership-and-Collaboration Matrix del Sprint 3
+
+| Team Member (Last Name, First Name) | GitHub Username | Health Monitoring | Emergency & Alerting | Mobility & Geofencing | Care Routines & Wellness | IAM | Profile & Subscriptions | Payments (Stripe) | Mobile App (Flutter) | IoT Simulator | Testing & QA | Validation & Videos |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Azama Fukuda, Juan Pablo | Llummo | L | C | C | C | L | C | C | L | L | C | C |
+| Mechan Montenegro, Luciana Carolina | luuu6 | C | C | C | L | C | C | C | C | C | C | C |
+| Luis Miranda, Diego Andres | Andrewdmr | C | C | L | C | C | C | C | C | C | L | C |
+| López Monroy, Rodrigo Alfredo | rodrigolopezu | C | L | C | C | C | C | C | C | C | C | L |
+| Sanchez Cuadrado, Juan Antonio | JuanASC05 | C | C | C | C | C | L | L | C | C | C | C |
+
+#### 4.2.3.3. Sprint Backlog 3
+
+El objetivo del Sprint 3 es entregar la versión final de Guardian+, con las dos aplicaciones móviles completas y el pago de la suscripción con tarjeta. Para lograrlo, el equipo organizó el trabajo en la lista *Sprint-Backlog-tb2* de ClickUp, con una tarea por cada User Story, Technical Story y Spike comprometido, una tarea por cada Bounded Context que faltaba en Flutter y las tareas de documentación, validación y videos de la entrega. La Figura 4.33 muestra el tablero durante el Sprint.
+
+<a id="figura-4-33"></a>**Figura 4.33.** Tablero del Sprint 3 en ClickUp
+
+![sprint-3-board](../assets/images/chatper4/sprint3/sprint-3-board.png)
+
+La Tabla 4.100 detalla las tareas del Sprint 3. Las tareas TA-19 (TS02) y TA-20 (SP01) se cancelaron durante el Sprint, porque la ingesta por lotes de la telemetría ya se había implementado con US21 y el protocolo MQTT se adoptó desde el Sprint 1, por lo que no se incluyen en la tabla.
+
+<a id="tabla-4-100"></a>**Tabla 4.100.** Sprint Backlog 3
+
+| Sprint # | Sprint 3 | | | | | | |
+|---|---|---|---|---|---|---|---|
+| **User Story Id** | **User Story Title** | **Work-Item / Task Id** | **Work-Item / Task Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| — | — | TA-00 | Sprint Planning 3 meeting | Revisar los resultados y la retroalimentación del Sprint 2, registrar la retrospectiva y seleccionar los elementos del Sprint 3. | 2 | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | Done |
+| US07 | Análisis comparativo y tendencias históricas de signos vitales | TA-01 | US07 - Análisis comparativo y tendencias históricas de signos vitales | Filtrar el historial por periodo y signo vital y mostrar su tendencia en la aplicación en Flutter. | 8 | Azama Fukuda, Juan Pablo | Done |
+| US19 | Exportación de reporte cronológico de telemetría médica | TA-02 | US19 - Exportación de reporte cronológico de telemetría médica | Exportar el historial de signos vitales del periodo elegido en un PDF y compartirlo desde el teléfono. | 6 | Azama Fukuda, Juan Pablo | Done |
+| US24 | Consolidación y despacho de reporte semanal de salud | TA-03 | US24 - Consolidación y despacho de reporte semanal de salud | Mostrar el reporte semanal con el resumen de cada signo vital y sus alertas. | 6 | Azama Fukuda, Juan Pablo | Done |
+| US10 | Confirmación manual de estado de bienestar tras incidente | TA-04 | US10 - Confirmación manual de estado de bienestar tras incidente | Avisar a los cuidadores cuando la caída se descarta desde la pulsera. | 6 | López Monroy, Rodrigo Alfredo | Done |
+| US12 | Configuración y parametrización de niveles de alerta | TA-05 | US12 - Configuración y parametrización de niveles de alerta | Configurar los canales y el nivel de las alertas de la persona bajo cuidado desde las dos aplicaciones. | 6 | López Monroy, Rodrigo Alfredo | Done |
+| US20 | Notificación de nivel crítico de batería en wearable | TA-06 | US20 - Notificación de nivel crítico de batería en wearable | Avisar al cuidador cuando la batería de la pulsera baje del 20 % y del 5 %. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| US22 | Silenciamiento de alertas no críticas en el Care Circle | TA-07 | US22 - Silenciamiento de alertas no críticas en el Care Circle | Activar y desactivar el modo silencioso, que mantiene solo las alertas críticas. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| US06 | Emisión y confirmación de recordatorios de medicación | TA-08 | US06 - Emisión y confirmación de recordatorios de medicación | Programar, confirmar y marcar como omitidos los recordatorios de medicación, con el tiempo de reemisión de la política de rutinas. | 8 | Mechan Montenegro, Luciana Carolina | Done |
+| — | — | TA-09 | Sincronización en vivo de las pulseras con el IoT Simulator | Publicar en el broker los vínculos y desvínculos de pulseras para que el IoT Simulator los siga sin reiniciarse. | 8 | Azama Fukuda, Juan Pablo | Done |
+| US23 | Establecimiento de canal de comunicación directa | TA-10 | US23 - Establecimiento de canal de comunicación directa | Iniciar llamadas con la pulsera y registrar las no atendidas desde la aplicación en Flutter. | 8 | Luis Miranda, Diego Andres | Done |
+| US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | TA-11 | US28 - Delimitación y monitoreo perimetral mediante geocercas múltiples | Administrar las zonas seguras en el mapa y monitorear el perímetro desde la aplicación en Flutter. | 10 | Luis Miranda, Diego Andres | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-12 | Flutter - IAM bounded context | Conectar el registro, la verificación del correo, el inicio de sesión con OTP o Google y la recuperación de contraseña a IAM. | 16 | Sanchez Cuadrado, Juan Antonio / Azama Fukuda, Juan Pablo | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-13 | Flutter - Mobility & Geofencing bounded context | Implementar la ubicación, las zonas seguras, el monitoreo perimetral y las llamadas con la pulsera. | 16 | Luis Miranda, Diego Andres | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-14 | Flutter - Profile & Subscriptions bounded contexts | Implementar el perfil, las preferencias de idioma y accesibilidad, el onboarding y el estado de la suscripción. | 12 | Sanchez Cuadrado, Juan Antonio | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-15 | Flutter - Emergency incidents & SOS screens | Mostrar en el detalle de la alerta los signos vitales y la ubicación del incidente, en español e inglés. | 10 | López Monroy, Rodrigo Alfredo | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-16 | Flutter - Care Routines & Wellness | Completar las pantallas de rutinas con sus políticas y traducirlas al español y al inglés. | 12 | Mechan Montenegro, Luciana Carolina | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-17 | Flutter - Health Monitoring reports | Implementar los reportes de salud y desvincular la pulsera desde su detalle. | 10 | Azama Fukuda, Juan Pablo | Done |
+| TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | TA-18 | TS01 - Endpoint RESTful para consulta y filtrado de incidentes | Paginar y filtrar los incidentes por persona, tipo de evento, severidad y rango de fechas. | 6 | Sanchez Cuadrado, Juan Antonio | Done |
+| SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | TA-21 | SP02 - Investigación de pasarela de pagos y cobro recurrente | Comparar los flujos de Stripe y probar en modo de prueba el pago con PaymentIntent y su webhook. | 8 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-22 | Stripe payments in Web Services | Exponer el catálogo de planes, iniciar el pago y la renovación con Stripe y procesar sus webhooks sin duplicar eventos. | 12 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-23 | Stripe payments in the mobile apps | Pagar los planes y las renovaciones con la PaymentSheet de Stripe en las aplicaciones en Kotlin y Flutter. | 10 | Azama Fukuda, Juan Pablo / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-24 | Landing Page deployed (final version) | Verificar la versión final del Landing Page publicada en Cloudflare Pages y sus enlaces a los videos. | 2 | Mechan Montenegro, Luciana Carolina | Done |
+| US14 | Recordatorios programados para actividad física ligera | TA-25 | US14 - Recordatorios programados para actividad física ligera | Mostrar y configurar los recordatorios de actividad ligera en la aplicación en Flutter. | 4 | Mechan Montenegro, Luciana Carolina | Done |
+| US17 | Registro y evaluación de la calidad del sueño | TA-26 | US17 - Registro y evaluación de la calidad del sueño | Registrar las noches de sueño de la persona bajo cuidado con sus interrupciones. | 6 | Mechan Montenegro, Luciana Carolina | Done |
+| US26 | Recordatorios periódicos de hidratación y pausas activas | TA-27 | US26 - Recordatorios periódicos de hidratación y pausas activas | Configurar el plan de hidratación y su intervalo, respetando las horas de sueño. | 4 | Mechan Montenegro, Luciana Carolina | Done |
+| US27 | Detección de inactividad física prolongada | TA-28 | US27 - Detección de inactividad física prolongada | Configurar el umbral de inactividad y mostrar la actividad reciente. | 6 | Mechan Montenegro, Luciana Carolina | Done |
+| — | — | TA-29 | CH4.2.3.1-3 - Sprint 3 Planning, Aspect Leaders & Sprint Backlog | Redactar la planificación, la matriz de líderes y el Sprint Backlog del Sprint 3. | 3 | Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-30 | CH4.2.3.4 - Development Evidence for Sprint 3 | Registrar los commits de implementación de cada repositorio. | 2 | Luis Miranda, Diego Andres | Done |
+| — | — | TA-31 | CH4.2.3.5 - Testing Suite Evidence for Sprint 3 | Registrar las pruebas agregadas y su ejecución. | 2 | Luis Miranda, Diego Andres | Done |
+| — | — | TA-32 | CH4.2.3.6 - Execution Evidence for Sprint 3 | Resumir lo alcanzado y las funcionalidades de cada aplicación. | 2 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-33 | CH4.2.3.7 - Services Documentation Evidence for Sprint 3 | Documentar los endpoints agregados en el Sprint. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-34 | CH4.2.3.8 - Software Deployment Evidence for Sprint 3 | Registrar las variables y los pasos del despliegue del Sprint. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-35 | CH4.2.3.9 - Team Collaboration Insights for Sprint 3 | Registrar e interpretar las analíticas de colaboración de los repositorios. | 1 | Azama Fukuda, Juan Pablo | Done |
+| US29 | Previsión de agotamiento de stock y pedidos de medicinas | TA-36 | US29 - Previsión de agotamiento de stock y pedidos de medicinas | Calcular los días completos de suministro y avisar antes de que se agote el stock. | 6 | Mechan Montenegro, Luciana Carolina | Done |
+| — | — | TA-37 | Validation interviews | Realizar las sesiones de validación de la versión final de las aplicaciones. | 6 | Azama Fukuda, Juan Pablo / Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-38 | App Validation Video | Grabar la versión final del video de validación de la aplicación. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-39 | Video About-the-Product and About-the-Team | Grabar las versiones finales de los videos del producto y del equipo. | 4 | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-40 | Student Outcome and Version Registry | Completar el Student Outcome del TB2 y registrar la versión del informe. | 2 | Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-41 | Conclusions and recommendations | Actualizar las conclusiones y recomendaciones con los resultados del Sprint 3. | 2 | Mechan Montenegro, Luciana Carolina | Done |
+
+#### 4.2.3.4. Development Evidence for Sprint Review
+
+En esta sección se registran los commits que implementan el alcance del Sprint 3 en cada repositorio. La mayor parte del trabajo se concentró en la aplicación en Flutter, que incorporó los Bounded Contexts que le faltaban, y en la integración de pagos con Stripe en los Web Services y en las dos aplicaciones. El Landing Page no tuvo cambios funcionales en este Sprint y se mantiene con la versión `v1.0.0` publicada en el Sprint 1.
+
+##### Web Services — Subscriptions & Stripe
+
+Implementación del catálogo de planes de suscripción y del pago con Stripe en modo de prueba (SP02). El backend crea un PaymentIntent para el pago inicial o la renovación y entrega a la aplicación su `clientSecret`; Stripe confirma el resultado mediante el webhook `payment_intent.succeeded` o `payment_intent.payment_failed`, que se valida con su firma y se registra una sola vez para no procesar dos veces el mismo evento. El proveedor de pagos se elige con la variable `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER`, de modo que el flujo simulado del Sprint 2 se mantiene para el desarrollo local y las pruebas. El catálogo se integró mediante el Pull Request [#33](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform/pull/33), y la integración con Stripe, el 29 de noviembre. La Tabla 4.101 presenta los commits.
+
+<a id="tabla-4-101"></a>**Tabla 4.101.** Commits de Web Services: Subscriptions & Stripe
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/stripe-integration` | `99c6715` | `feat(subscriptions): integrate Stripe payments and webhooks` | 2026-11-20 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/subscription-plans-api` | `fdae055` | `feat(subscriptions): expose plan catalog and seed subscription plans` | 2026-11-25 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `develop` | `96c6de2` | `feat(subscriptions): integrate Stripe payments and webhooks` | 2026-11-29 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `fix/subscription-lifecycle` | `a62a84d` | `fix(subscriptions): harden lifecycle and Stripe payment idempotency` | 2026-11-26 |
+
+##### Web Services — Emergency & Alerting
+
+Implementación del endpoint de consulta y filtrado de incidentes de TS01, que pagina los incidentes del más reciente al más antiguo y los filtra por persona bajo cuidado, tipo de evento, severidad y rango de fechas, y del aviso a los cuidadores cuando una caída se descarta desde la pulsera (US10), que completa el flujo iniciado en el Sprint 2. La Tabla 4.102 presenta los commits.
+
+<a id="tabla-4-102"></a>**Tabla 4.102.** Commits de Web Services: Emergency & Alerting
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/incidents-api` | `bbc5d99` | `feat(emergency-alerting): add filtered incident query endpoint` | 2026-11-20 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/incidents-api` | `53b589b` | `chore: normalize TA-18 file formatting` | 2026-11-20 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/emergency-alerting-dismissal-notice` | `a355beb` | `feat(emergency-alerting): notify caregivers when a fall is dismissed from the wristband` | 2026-11-22 |
+
+##### Web Services — Health Monitoring & IAM
+
+En Health Monitoring, la desvinculación de una pulsera genera un evento de dominio y los vínculos y desvínculos se publican en el broker MQTT, para que el IoT Simulator empiece o deje de simular cada pulsera sin reiniciarse. Se integró mediante el Pull Request [#36](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform/pull/36). En IAM, los correos de verificación y los códigos OTP pasaron a enviarse desde el dominio `healthify.abrdns.com`, autenticado en Brevo. La Tabla 4.103 presenta los commits.
+
+<a id="tabla-4-103"></a>**Tabla 4.103.** Commits de Web Services: Health Monitoring & IAM
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `2fdb73c` | `feat(health-monitoring): raise an event when a wearable is unlinked` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `f5aa678` | `feat(health-monitoring): publish wearable link changes to the broker` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `1dddb42` | `test(health-monitoring): cover the wearable link change messages` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `76e946b` | `docs: explain how link changes reach the IoT simulator` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `chore/iam-healthify-sender` | `38a4856` | `chore(iam): send e-mails from the healthify.abrdns.com sender` | 2026-11-29 |
+
+##### Mobile App — Subscriptions & Stripe
+
+La aplicación en Kotlin consulta el catálogo de planes de la plataforma y paga los planes y las renovaciones con la PaymentSheet de Stripe, que recibe el `clientSecret` del backend. La clave publicable de Stripe se configura en `local.properties`, para que las claves de prueba no se suban al repositorio. Se integró mediante el Pull Request [#37](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app/pull/37). También se ordenaron los periodos de exportación del reporte de salud del más corto al más largo. La Tabla 4.104 presenta los commits.
+
+<a id="tabla-4-104"></a>**Tabla 4.104.** Commits de Mobile App: Subscriptions & Stripe
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `feat/stripe-payments` | `6c476e2` | `build(subscriptions): add the Stripe Android SDK and the publishable key setting` | 2026-11-30 |
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `feat/stripe-payments` | `1e44587` | `feat(subscriptions): request plans and payments from the platform` | 2026-11-30 |
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `feat/stripe-payments` | `b606626` | `feat(subscriptions): pay plans and renewals with the Stripe PaymentSheet` | 2026-11-30 |
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `fix/export-period-order` | `457b730` | `fix(health-monitoring): list the export periods from shortest to longest` | 2026-11-29 |
+
+##### Mobile App (Flutter) — IAM & Profile
+
+La aplicación en Flutter se conectó a IAM: registro con verificación del correo, inicio de sesión en dos pasos con el código OTP, sesión persistente con el token Bearer, recuperación de contraseña e inicio de sesión y registro con Google. Se agregaron también el perfil, el onboarding de la persona bajo cuidado, las preferencias de idioma y accesibilidad y la consulta de la cuenta con sesión iniciada. Se integró mediante los Pull Requests [#7](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/7), [#9](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/9), [#12](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/12), [#13](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/13), [#14](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/14) y [#15](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/15). La Tabla 4.105 presenta los commits más representativos.
+
+<a id="tabla-4-105"></a>**Tabla 4.105.** Commits de Mobile App (Flutter): IAM & Profile
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `634d526` | `feat(auth): add IAM authentication data layer` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `6b4f3ab` | `feat(auth): wire persistent session and bearer authentication` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `816110a` | `feat(auth): connect login otp and session start flow` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `ebd1ff4` | `feat(auth): add user registration and email verification flow` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `5a04a02` | `feat(profile): add profile and settings screens` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `b04bd66` | `feat(profile): add personal data and care management flows` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `6eb652c` | `feat(profile): add language and accessibility preferences` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `dd7fac8` | `feat(profile): add account onboarding flow` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `1d2fba9` | `feat(profile): add localized profile and subscription status flows` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `e3c3707` | `feat(auth): add password reset and email availability endpoints to the IAM data layer` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `d425da3` | `feat(auth): add password reset and email availability use cases` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `d7d82c8` | `feat(auth): check email availability before creating the account` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `08d20f6` | `feat(auth): add forgot password and reset password screens` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `e4971ad` | `feat(auth): open password recovery from the login` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-google-sign-in` | `bfe6c14` | `feat(auth): exchange the Google ID token for a platform session` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-google-sign-in` | `2e11684` | `feat(auth): sign in with Google from the login` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-google-sign-in` | `28e0e2c` | `feat(auth): sign up with Google from the sign-up screen` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/onboarding-prefill-sign-up-name` | `0a0b652` | `feat(auth): keep the full name typed at sign-up` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/onboarding-prefill-sign-up-name` | `550c6e8` | `fix(profile): prefill the onboarding with the sign-up name` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-current-user-account` | `67f3843` | `feat(auth): get the signed-in account from the platform` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-current-user-account` | `63a79fe` | `feat(profile): resolve the signed-in account through the platform` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-current-user-account` | `5f05ff0` | `feat(profile): show the account email in personal data` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `develop` | `c1da34a` | `fix(auth): sign out when the account of the session no longer exists` | 2026-11-30 |
+
+##### Mobile App (Flutter) — Subscriptions & Stripe
+
+La aplicación en Flutter muestra el estado de la suscripción y paga los planes con la PaymentSheet de Stripe mediante el paquete `flutter_stripe`, con la clave publicable cargada desde un archivo local de definiciones. Se integró mediante los Pull Requests [#17](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/17) y [#18](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/18). La Tabla 4.106 presenta los commits.
+
+<a id="tabla-4-106"></a>**Tabla 4.106.** Commits de Mobile App (Flutter): Subscriptions & Stripe
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/stripe-payments` | `885795d` | `feat(subscriptions): integrate Stripe payments and subscription lifecycle` | 2026-11-26 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/stripe-payments` | `f3b6a49` | `chore(subscriptions): load the Stripe publishable key from a local define file` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/stripe-payments` | `07be435` | `fix(subscriptions): report a PaymentSheet that cannot load instead of waiting` | 2026-11-30 |
+
+##### Mobile App (Flutter) — Mobility & Geofencing
+
+Implementación de la ubicación de la persona bajo cuidado, su historial, las zonas seguras sobre un mapa de OpenStreetMap con su editor, el monitoreo perimetral (US28) y las llamadas con la pulsera con el registro de las no atendidas (US23). Se integró mediante los Pull Requests [#8](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/8) y [#11](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/11). La Tabla 4.107 presenta los commits más representativos.
+
+<a id="tabla-4-107"></a>**Tabla 4.107.** Commits de Mobile App (Flutter): Mobility & Geofencing
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `014c94a` | `feat(mobility-geofencing): implement MobilityGeofencingApi for location tracking and communication features` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `7e6a154` | `feat(mobility-geofencing): implement LocationTrackingRepository and CommunicationRepository for location and call management` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `a672663` | `feat(mobility-geofencing): add use cases for location tracking and safe zone management` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `a36cac3` | `feat(mobility-geofencing): add communication use cases for device capabilities, call management, and haptic alerts` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `939f9f3` | `feat(mobility-geofencing): implement SafeZonesPage for managing safe zones with map and list view` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `7ffacdc` | `feat(mobility-geofencing): add SafeZoneEditorPage for creating and editing safe zones` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `60184bc` | `feat(mobility-geofencing): add PerimeterMonitoringPage for real-time perimeter monitoring and alerts` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `9effaf7` | `feat(mobility-geofencing): add LocationHistoryPage for displaying location history of care recipients` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `3e494cc` | `feat(mobility-geofencing): add ZonesMap for displaying safe zones on OpenStreetMap` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `5e1fbdb` | `feat(mobility-geofencing): add CallPage for direct communication with call management features` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `93c730b` | `feat(mobility-geofencing): integrate video call and location monitoring features in home page` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `243fa74` | `feat(mobility-geofencing): integrate perimeter monitoring page into main navigation` | 2026-11-24 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `490e1de` | `feat(mobility): enhance status display with localized labels and improve JSON handling` | 2026-11-24 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `340e368` | `fix(mobility): improve error handling and logging in perimeter and safe zones view models` | 2026-11-24 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `2c7ca74` | `fix(mobility): improve logging for unanswered calls and refine safe zone creation tests` | 2026-11-24 |
+
+##### Mobile App (Flutter) — Emergency & Alerting
+
+El detalle de la alerta muestra los signos vitales y la ubicación de la persona en el momento del incidente, obtenidos de Health Monitoring y de Mobility & Geofencing, y las pantallas de Emergency & Alerting quedaron disponibles en español y en inglés. Se integró mediante el Pull Request [#10](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/10). La Tabla 4.108 presenta los commits.
+
+<a id="tabla-4-108"></a>**Tabla 4.108.** Commits de Mobile App (Flutter): Emergency & Alerting
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `dd3597e` | `feat(emergency-alerting): add alert context domain and use case` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `15893e8` | `feat(emergency-alerting): read alert context from health monitoring and mobility` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `f43ea61` | `feat(emergency-alerting): show vital signs and location in the alert detail` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `fb79b06` | `feat(emergency-alerting): add Spanish and English texts of emergency alerting` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `3a33855` | `feat(emergency-alerting): localize the emergency alerting screens` | 2026-11-21 |
+
+##### Mobile App (Flutter) — Care Routines & Wellness
+
+Se completaron las pantallas de rutinas con las políticas del dominio: el tiempo de reemisión de los recordatorios de medicación (US06), los días completos de suministro del stock (US29), la actividad ligera (US14), la hidratación (US26), la inactividad (US27) y las interrupciones de cada noche en el registro de sueño (US17). Todas las pantallas quedaron disponibles en español y en inglés. Se integró mediante el Pull Request [#16](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/16). La Tabla 4.109 presenta los commits.
+
+<a id="tabla-4-109"></a>**Tabla 4.109.** Commits de Mobile App (Flutter): Care Routines & Wellness
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `f38d373` | `feat(care-routines): add the routine policies and whole days of supply to the domain` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `6be5806` | `feat(l10n): add the Care Routines & Wellness texts in Spanish and English` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `422dbab` | `refactor(care-routines): localize the shared labels, dates and messages` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `89694c6` | `feat(care-routines): localize the routines overview` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `c593092` | `feat(care-routines): localize medication and take the reissue time from the policy` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `8a4c5f8` | `feat(care-routines): localize medical appointments` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `566f17d` | `feat(care-routines): localize light activity` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `0c92d04` | `feat(care-routines): localize hydration and document its default plan` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `81b7ef5` | `fix(care-routines): show the night's real interruptions on fragmented sleep` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `03d1680` | `feat(care-routines): localize inactivity` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `a72da69` | `feat(care-routines): localize medication stock` | 2026-11-28 |
+
+##### Mobile App (Flutter) — Health Monitoring
+
+Implementación de los reportes de salud: el historial de signos vitales filtrado por periodo con su tendencia (US07), su exportación en PDF para compartirlo desde el teléfono (US19) y el reporte semanal (US24). También se agregó la desvinculación de la pulsera desde su detalle. Se integró mediante el Pull Request [#19](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/19). La Tabla 4.110 presenta los commits.
+
+<a id="tabla-4-110"></a>**Tabla 4.110.** Commits de Mobile App (Flutter): Health Monitoring
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/health-reports` | `cab4f7a` | `feat(health-monitoring): add health reports and their platform client` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/health-reports` | `dfe90b0` | `feat(health-monitoring): export the vital sign record as a PDF` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/health-reports` | `b07ca5d` | `feat(health-monitoring): show the weekly report` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/unlink-wearable` | `ced8215` | `feat(health-monitoring): unlink the wearable from its details` | 2026-11-30 |
+
+##### IoT Simulator
+
+El IoT Simulator se suscribe a los vínculos y desvínculos de pulseras que publica el backend, y agrega o retira cada pulsera simulada sin volver a sincronizar toda la flota. La Tabla 4.111 presenta los commits.
+
+<a id="tabla-4-111"></a>**Tabla 4.111.** Commits del IoT Simulator
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `08d027c` | `feat(model): add and remove single devices without resyncing the fleet` | 2026-11-30 |
+| [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `3e19ff2` | `feat(interfaces): follow wearable links and unlinks published by the backend` | 2026-11-30 |
+| [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `ad3554b` | `docs: explain how the simulator follows wearable links live` | 2026-11-30 |
+
+#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+En el Sprint 3 las pruebas automatizadas acompañaron a cada Pull Request de los Web Services, de la aplicación en Kotlin y, sobre todo, de la aplicación en Flutter, que pasó de 73 a 206 pruebas. Como acuerdo de la retrospectiva, antes de pedir la revisión de un Pull Request su autor ejecutó la suite completa del repositorio y una prueba manual de las pantallas en el emulador.
+
+Las pruebas siguen el patrón **Arrange - Act - Assert (AAA)** de los Sprints anteriores, con las mismas herramientas: **JUnit Jupiter**, **Mockito** y **MockMvc** en los Web Services, **JUnit 4** en la aplicación en Kotlin y **flutter_test** en la aplicación en Flutter, con el cliente HTTP reemplazado por respuestas simuladas.
+
+##### Unit Tests - Web Services
+
+La Tabla 4.112 resume las clases de prueba agregadas en el Sprint 3 en los Web Services.
+
+<a id="tabla-4-112"></a>**Tabla 4.112.** Pruebas agregadas en los Web Services en el Sprint 3
+
+| Bounded Context | Test Class | Tests | Behavior Verified |
+|---|---|---|---|
+| Subscriptions | `PlanQueryServiceImplTest`, `PlanControllerTest` | 7 | Consulta de los planes activos del catálogo y su respuesta HTTP. |
+| Subscriptions | `StripeWebhookServiceTest`, `StripeWebhookControllerTest` | 18 | Confirmación y rechazo del pago según el evento de Stripe, rechazo de una firma inválida y registro único de cada evento recibido. |
+| Subscriptions | `PaymentConfirmedHandlerTest`, `SubscriptionEntitlementLifecycleOrchestrationTest`, `SubscriptionPlanChangeRenewalServiceTest`, `SimulatedPaymentProviderAdapterTest`, `SimulatedRenewalPaymentFlowServiceTest`, `BillingSchedulerConsumerTest` | 12 | Activación de beneficios al confirmarse el pago, renovación tras un cambio de plan, flujo de pago simulado y ejecución programada de las renovaciones. |
+| Emergency & Alerting | `IncidentsControllerTa18Test` | 2 | Aplicación de los filtros y la paginación, y página vacía cuando ningún incidente coincide. |
+| Health Monitoring | `WearableDeviceSyncMessageTest` | 2 | Mensajes que se publican en el broker al vincular y desvincular una pulsera. |
+
+##### Unit Tests - Mobile Application
+
+La Tabla 4.113 resume las pruebas agregadas en las aplicaciones móviles.
+
+<a id="tabla-4-113"></a>**Tabla 4.113.** Pruebas agregadas en las aplicaciones móviles en el Sprint 3
+
+| Aplicación | Bounded Context | Test Class / File | Tests | Behavior Verified |
+|---|---|---|---|---|
+| Kotlin | Subscriptions | `PlanActionTest` | 8 | Acción disponible para cada plan según la suscripción vigente: contratar, cambiar, renovar o cancelar. |
+| Flutter | IAM | `register_view_model_test.dart`, `password_reset_view_models_test.dart`, `otp_verification_page_test.dart`, `sign_in_with_google_test.dart`, `auth_components_test.dart` | 26 | Registro con verificación del correo, recuperación de contraseña, pantalla OTP e inicio de sesión con Google. |
+| Flutter | Profile | `current_user_account_test.dart`, `profile_navigation_test.dart`, `sign_up_name_prefill_test.dart` | 10 | Cuenta con sesión iniciada, navegación al perfil y nombre del registro en el onboarding. |
+| Flutter | Subscriptions | `my_plan_view_model_test.dart`, `my_plan_page_test.dart` | 21 | Estado del plan, pago con la PaymentSheet, renovación y cancelación programada. |
+| Flutter | Mobility & Geofencing | `use_cases_test.dart`, `perimeter_monitor_test.dart`, `mobility_mappers_test.dart`, `call_page_test.dart` | 25 | Zonas seguras, monitoreo perimetral, lectura de las respuestas de la API y pantalla de llamada. |
+| Flutter | Emergency & Alerting | `alert_context_infrastructure_test.dart`, `alert_view_models_test.dart`, `alert_detail_state_test.dart`, `alert_pages_test.dart`, `alert_rules_test.dart`, `alert_infrastructure_test.dart`, `emergency_alerting_l10n_test.dart` | 48 | Contexto del incidente con signos vitales y ubicación, ViewModels y pantallas de alertas y textos en inglés. |
+| Flutter | Care Routines & Wellness | `routines_infrastructure_test.dart`, `routines_state_test.dart`, `care_routines_l10n_test.dart` | 24 | Repositorios de rutinas, estados de las pantallas y textos en los dos idiomas. |
+| Flutter | Health Monitoring | `vital_history_reports_test.dart`, `health_report_infrastructure_test.dart`, `health_report_labels_test.dart` | 11 | Filtro del historial por periodo, reportes de salud y sus etiquetas. |
+
+##### Testing Execution Evidence
+
+Las pruebas de la aplicación en Flutter se ejecutaron sobre la rama `develop` (commit `ced8215`):
+
+~~~bash
+flutter test
+~~~
+
+~~~text
+00:45 +206: All tests passed!
+~~~
+
+Las pruebas de la aplicación en Kotlin se ejecutaron sobre la rama `develop` (commit `ac24ab6`):
+
+~~~bash
+./gradlew testDebugUnitTest
+~~~
+
+La ejecución comprende **93 pruebas** en 22 clases, sin fallos, frente a las 77 del Sprint 2. En los Web Services, la rama `develop` pasó de 379 a 407 métodos de prueba, que el workflow `CI` ejecuta sobre PostgreSQL 17 en cada Pull Request, junto con los 21 escenarios de aceptación en Gherkin de Health Monitoring.
+
+##### Integration Tests and Acceptance Tests
+
+En los Web Services, `PlanControllerTest`, `StripeWebhookControllerTest` e `IncidentsControllerTa18Test` levantan la capa web con MockMvc y verifican los códigos HTTP y el cuerpo de las respuestas. Los escenarios de aceptación en Gherkin de los Sprints anteriores se mantienen en la suite, por lo que verifican que los cambios del Sprint 3 no alteraron el comportamiento ya entregado. En la aplicación en Flutter, las pruebas de páginas como `otp_verification_page_test.dart`, `my_plan_page_test.dart`, `alert_pages_test.dart` y `call_page_test.dart` recorren las pantallas con la API simulada.
+
+##### Testing Repository
+
+Las pruebas se mantienen en los mismos repositorios y rutas del Sprint 2, presentados en la Tabla 4.83.
+
+##### Testing Commits
+
+Los commits de la Tabla 4.114 contienen las pruebas automatizadas incorporadas durante el Sprint 3.
+
+<a id="tabla-4-114"></a>**Tabla 4.114.** Commits de las pruebas del Sprint 3
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/stripe-integration` | `99c6715` | `feat(subscriptions): integrate Stripe payments and webhooks` | — | `2026-11-20` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/subscription-plans-api` | `fdae055` | `feat(subscriptions): expose plan catalog and seed subscription plans` | — | `2026-11-25` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `fix/subscription-lifecycle` | `a62a84d` | `fix(subscriptions): harden lifecycle and Stripe payment idempotency` | — | `2026-11-26` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/incidents-api` | `bbc5d99` | `feat(emergency-alerting): add filtered incident query endpoint` | — | `2026-11-20` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/wearable-device-sync` | `1dddb42` | `test(health-monitoring): cover the wearable link change messages` | — | `2026-11-30` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app` | `feat/stripe-payments` | `1e44587` | `feat(subscriptions): request plans and payments from the platform` | — | `2026-11-30` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/mobilitygeofencing` | `76d02a3` | `feat(mobility-geofencing): add comprehensive unit tests for mobility mappers functionality` | — | `2026-11-19` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/mobilitygeofencing` | `e54926f` | `feat(mobility-geofencing): add unit tests for PerimeterMonitor functionality` | — | `2026-11-19` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/mobilitygeofencing` | `4b17077` | `feat(mobility-geofencing): add unit tests for StartCallUseCase and safe zone functionalities` | — | `2026-11-19` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `fix/correct-commit-authorship` | `43aa9f9` | `refactor(mobility): update call handling and improve test coverage for location and communication resources` | — | `2026-11-24` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/emergency-alerting-push-and-context` | `d4c38dc` | `test(emergency-alerting): cover the alert context repository and place names` | — | `2026-11-21` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/emergency-alerting-push-and-context` | `be80425` | `test(emergency-alerting): cover the alert screens in English` | — | `2026-11-21` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-register-otp-password-reset` | `dcafff4` | `test(auth): cover email masking and validation` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-register-otp-password-reset` | `ce12313` | `test(auth): cover the sign-up and password recovery view models` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-register-otp-password-reset` | `141d693` | `test(auth): cover the OTP verification screen` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-google-sign-in` | `09e865e` | `test(auth): cover the Google sign-in` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-google-sign-in` | `e5af9ae` | `test(auth): cover the sign-up with Google` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `fix/onboarding-prefill-sign-up-name` | `2c3f16c` | `test(profile): cover the sign-up name prefill` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-current-user-account` | `eb6557e` | `test(profile): cover the signed-in account lookup` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/care-routines-wellness-l10n` | `de0f902` | `test(care-routines): cover repositories, screen states and both languages` | — | `2026-11-28` |
+#### 4.2.3.6. Execution Evidence for Sprint Review
+
+Al cierre del Sprint 3, las dos aplicaciones móviles cubren los siete Bounded Contexts de Guardian+ conectados a los Web Services. La aplicación en Flutter, que al cierre del Sprint 2 tenía 18 de las 47 pantallas de la versión en Kotlin, tiene ahora 42 de las 48 pantallas de la rama `develop` de Kotlin (commit `ac24ab6`), es decir, un 88 %. En esta versión el usuario se registra y verifica su correo, inicia sesión con el código OTP o con Google, recupera su contraseña, registra a la persona bajo cuidado, consulta sus signos vitales y sus reportes, administra las zonas seguras y las rutinas, recibe el contexto de cada alerta y llama a la pulsera. En las dos aplicaciones el plan de suscripción se paga con una tarjeta de prueba de Stripe.
+
+De los 18 elementos comprometidos se completaron los 18, con 69 Story Points, frente a una velocidad prevista de 45 Story Points. La diferencia se explica porque los Web Services y la versión en Kotlin de varias de estas User Stories se habían adelantado en el Sprint 2, como se indicó en la sección 4.2.3.1. La Tabla 4.115 resume las funcionalidades disponibles en cada aplicación al cierre del Sprint.
+
+<a id="tabla-4-115"></a>**Tabla 4.115.** Funcionalidades de las aplicaciones móviles al cierre del Sprint 3
+
+| Bounded Context | Aplicación en Kotlin | Aplicación en Flutter |
+|---|---|---|
+| IAM | Registro con verificación del correo, inicio de sesión con OTP o Google y recuperación de contraseña. | Registro con verificación del correo, inicio de sesión con OTP o Google y recuperación de contraseña. |
+| Profile | Perfil, persona bajo cuidado, Care Circle, idioma y accesibilidad. | Perfil, onboarding de la persona bajo cuidado, Care Circle, idioma y accesibilidad. |
+| Subscriptions | Catálogo de planes, pago y renovación con la PaymentSheet de Stripe y cancelación programada. | Estado del plan, pago con la PaymentSheet de Stripe, renovación y cancelación programada. |
+| Health Monitoring | Signos vitales en vivo, historial, reporte semanal y exportación del reporte. | Signos vitales en vivo, historial con tendencia, reporte semanal, exportación en PDF y desvinculación de la pulsera. |
+| Emergency & Alerting | Alertas push, detalle con contexto, contactos de emergencia, configuración y modo silencioso. | Alertas e historial, detalle con signos vitales y ubicación, contactos de emergencia y configuración. |
+| Mobility & Geofencing | Ubicación, zonas seguras y llamadas con la pulsera. | Ubicación, historial de ubicaciones, zonas seguras en el mapa, monitoreo perimetral y llamadas con la pulsera. |
+| Care Routines & Wellness | Medicación, citas, stock, actividad, hidratación, inactividad y sueño. | Medicación, citas, stock, actividad, hidratación, inactividad y sueño, en español y en inglés. |
+
+#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+Los Web Services se documentan con OpenAPI mediante springdoc-openapi, del mismo modo que en los Sprints anteriores. En esta sección se presentan los endpoints agregados en el Sprint 3, publicados en [Swagger UI](https://guardian-plus-api.chilecentral.cloudapp.azure.com/swagger-ui/index.html).
+
+##### Subscriptions
+
+La Tabla 4.116 presenta los endpoints agregados en Subscriptions. El pago se realiza en dos pasos: el backend crea el PaymentIntent y entrega su `clientSecret`, y la aplicación lo usa para mostrar la PaymentSheet de Stripe. El resultado llega al backend por el webhook, no por la aplicación.
+
+<a id="tabla-4-116"></a>**Tabla 4.116.** Endpoints agregados en Subscriptions
+
+| Verbo | Endpoint | Acción | Parámetros | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/v1/subscriptions/plans` | Lista los planes activos del catálogo | — | 200 lista de `PlanResource` (`id`, `name`, `price`, `currency`, `billingCycle`, `requiresPayment`, `entitlementCodes`) |
+| POST | `/api/v1/subscriptions/{subscriptionId}/payment` | Inicia el pago de una suscripción pendiente | Path: `subscriptionId` | 200 `PaymentInitiationResource` (`provider`, `externalReference`, `status`, `clientSecret`) / 400 |
+| POST | `/api/v1/subscriptions/{subscriptionId}/renewal/payment` | Inicia el pago de la renovación | Path: `subscriptionId` | 200 `PaymentInitiationResource` / 400 |
+| POST | `/api/v1/webhooks/stripe` | Recibe los eventos de pago de Stripe | Header: `Stripe-Signature`. Body: evento de Stripe | 200 / 400 si la firma no es válida |
+
+##### Emergency & Alerting
+
+La Tabla 4.117 presenta el endpoint de consulta de incidentes de la Technical Story TS01.
+
+<a id="tabla-4-117"></a>**Tabla 4.117.** Endpoint agregado en Emergency & Alerting
+
+| Verbo | Endpoint | Acción | Parámetros | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/v1/incidents` | Lista los incidentes del más reciente al más antiguo | Query: `patientId`, `eventType`, `severity`, `from`, `to`, `page`, `size` | 200 página de incidentes / 400 / 401 |
+
+Los procesos del Sprint 3 que el sistema ejecuta sin un endpoint propio se detallan en la Tabla 4.118.
+
+<a id="tabla-4-118"></a>**Tabla 4.118.** Procesos de integración incorporados en el Sprint 3
+
+| Proceso | Componente | Descripción |
+|---|---|---|
+| Confirmación del pago | `StripeWebhookService` | Valida la firma del evento, confirma o rechaza el pago con `payment_intent.succeeded` o `payment_intent.payment_failed` y registra cada evento procesado para ignorar los repetidos. |
+| Aviso de caída descartada | `AlertDismissedEventHandler` | Cuando la persona descarta una caída desde la pulsera, notifica por push a los cuidadores activos que no es necesario acudir (US10). |
+| Sincronización de pulseras | `WearableDeviceSyncMqttPublisher` | Publica en los tópicos `guardian/devices/linked` y `guardian/devices/unlinked` cada vínculo o desvínculo de una pulsera, para que el IoT Simulator la agregue o la retire. |
+
+#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+En el Sprint 3 se actualizaron los Web Services desplegados en Microsoft Azure con las integraciones en `develop`, se configuró la cuenta de Stripe en modo de prueba y se prepararon las dos aplicaciones para usar su clave publicable. El Landing Page se mantiene con el despliegue del Sprint 1 (sección 4.2.1.8), porque no tuvo cambios funcionales.
+
+##### Web Services
+
+La Tabla 4.119 resume el despliegue de los Web Services al cierre del Sprint 3.
+
+<a id="tabla-4-119"></a>**Tabla 4.119.** Despliegue de los Web Services en el Sprint 3
+
+| Aspecto | Detalle |
+|---|---|
+| **Plataforma** | Microsoft Azure (suscripción Azure for Students), región Chile Central |
+| **URL pública** | [guardian-plus-api.chilecentral.cloudapp.azure.com](https://guardian-plus-api.chilecentral.cloudapp.azure.com/swagger-ui/index.html) |
+| **Repositorio** | [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) |
+| **Rama desplegada** | `develop` |
+| **Infraestructura** | Máquina virtual `guardian-plus-vm` y Azure Database for PostgreSQL `guardian-plus-db-54c33b`, sin cambios respecto del Sprint 2 |
+| **Variables agregadas al `.env`** | `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER`, `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET` |
+| **Variables modificadas** | `IAM_EMAIL_SENDER`, con el remitente `no-reply@healthify.abrdns.com` |
+
+El despliegue se realizó en los pasos de la Tabla 4.120:
+
+<a id="tabla-4-120"></a>**Tabla 4.120.** Pasos del despliegue del Sprint 3
+
+| Step | Acción | Resultado |
+|---|---|---|
+| **1** | Creación de la cuenta de Stripe del equipo en modo de prueba y obtención de su clave secreta y su clave publicable. | Pagos con tarjetas de prueba sin cargos reales. |
+| **2** | Registro en el dashboard de Stripe del endpoint `/api/v1/webhooks/stripe` de la API publicada, con los eventos `payment_intent.succeeded` y `payment_intent.payment_failed`, y obtención de su secreto de firma. | Stripe notifica a la API el resultado de cada pago. |
+| **3** | Registro en el `.env` de la máquina virtual de `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER=stripe`, `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET`. | La API publicada usa Stripe en lugar del flujo de pago simulado. |
+| **4** | Autenticación del dominio `healthify.abrdns.com` en Brevo y actualización de `IAM_EMAIL_SENDER`. | Los correos de verificación y los códigos OTP se envían desde el dominio del equipo. |
+| **5** | Integración en `develop` del catálogo de planes, de Stripe y de la sincronización de pulseras, publicadas por el workflow `Deploy`. | Los endpoints de la Tabla 4.116 quedan disponibles en Swagger UI. |
+
+##### Mobile Application
+
+La clave publicable de Stripe se configura fuera del repositorio en las dos aplicaciones: en Kotlin, en `local.properties` mediante `stripe.publishable.key`, y en Flutter, en un archivo local de definiciones que se pasa al compilar. Así, cada integrante compila con la clave de prueba del equipo sin publicarla en GitHub. Las notificaciones push siguen usando el proyecto de Firebase `guardian-plus-1f1dd` configurado en el Sprint 2.
+
+#### 4.2.3.9. Team Collaboration Insights during Sprint
+
+Durante el Sprint 3 el equipo trabajó en los repositorios de los Web Services, de la aplicación en Kotlin, de la aplicación en Flutter y del IoT Simulator mediante ramas por funcionalidad integradas con Pull Requests. A continuación se muestran las analíticas de colaboración (Pulse) del último mes de cada repositorio, del 30 de octubre al 30 de noviembre de 2026, que incluyen también las últimas integraciones del Sprint 2.
+
+**Backend (Web Services):** 8 pull requests fusionados por 5 integrantes y 4 abiertos, con 47 commits de 5 autores en `develop` y 55 en todas las ramas. El volumen es menor que en el Sprint 2 porque el backend ya cubría todos los Bounded Contexts y el trabajo se centró en Stripe, TS01 y la sincronización de pulseras. La Figura 4.34 muestra los insights del repositorio de los Web Services.
+
+<a id="figura-4-34"></a>**Figura 4.34.** Insights del repositorio de los Web Services en el Sprint 3
+
+![backend-insights](../assets/images/chatper4/sprint3/insights/backend-insights.png)
+
+**Mobile App (Kotlin):** 14 pull requests fusionados por 4 integrantes, con 52 commits de 4 autores en `develop` y 53 en todas las ramas. La mayor parte corresponde al cierre del Sprint 2; en el Sprint 3 la aplicación en Kotlin recibió la integración con Stripe. La Figura 4.35 muestra los insights del repositorio de la aplicación móvil.
+
+<a id="figura-4-35"></a>**Figura 4.35.** Insights del repositorio de la aplicación móvil en el Sprint 3
+
+![mobile-app-insights](../assets/images/chatper4/sprint3/insights/mobile-app-insights.png)
+
+**Mobile App (Flutter):** 19 pull requests fusionados por los 5 integrantes, con 196 commits en `develop` y 198 en todas las ramas. Fue el repositorio con más actividad del Sprint, porque cada integrante implementó en Flutter el Bounded Context que lideraba. Pulse muestra 6 autores porque un grupo de commits de Mobility & Geofencing se subió con una cuenta distinta; el Pull Request [#11](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/11) volvió a registrarlos con la cuenta de su autor. La Figura 4.36 muestra los insights del repositorio de la aplicación en Flutter.
+
+<a id="figura-4-36"></a>**Figura 4.36.** Insights del repositorio de la aplicación en Flutter en el Sprint 3
+
+![flutter-app-insights](../assets/images/chatper4/sprint3/insights/flutter-app-insights.png)
+
 ## 4.3. Validation Interviews
 
 En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
@@ -2577,19 +3108,27 @@ Para la entrega del Sprint 2 se valida la aplicación móvil en Kotlin con las f
 6. **Valoración general:** ¿Qué opinas de la aplicación en general y crees que te sería útil en tu día a día? ¿Por qué?
 7. **Mejoras:** ¿Qué te gustaría que la aplicación incorpore o mejore más adelante?
 
+Además de las preguntas, la validación de la aplicación incluye tareas observables, que el participante realiza por su cuenta mientras el entrevistador observa sin intervenir, salvo que el participante pida ayuda:
+
+1. **Identificar una alerta:** encontrar la alerta activa de la persona bajo cuidado, abrir su detalle e indicar qué ocurrió y cuándo.
+2. **Registrar un recordatorio:** programar un recordatorio de medicación con su nombre, dosis y hora.
+3. **Localizar información de la persona bajo cuidado:** encontrar sus signos vitales actuales e indicar si alguno está fuera de rango, y luego ubicarla en el mapa.
+
+Para cada tarea se registra si el participante la completó sin ayuda, con ayuda o no la completó, el tiempo que tomó, la ayuda que necesitó y las dificultades que tuvo. Estas observaciones se registran junto con sus opiniones sobre la utilidad y el diseño de la aplicación. La validación se aplica a participantes de ambos segmentos, con al menos dos familiares y dos cuidadores.
+
 ### 4.3.2. Registro de Entrevistas
 
 A continuación se presenta el registro de las entrevistas de validación del Landing Page, incluyendo la ficha de cada entrevistado, la captura de pantalla correspondiente y el análisis de sus respuestas.
 
-El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.32 muestra una captura del video.
+El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.37 muestra una captura del video.
 
-<a id="figura-4-32"></a>**Figura 4.32.** Video de las entrevistas de validación del Landing Page
+<a id="figura-4-37"></a>**Figura 4.37.** Video de las entrevistas de validación del Landing Page
 
 ![Video de las entrevistas de validación](../assets/images/chatper4/validation-interviews/validation-interviews-video.png)
 
-La Tabla 4.97 presenta el enlace al video de las entrevistas de validación.
+La Tabla 4.121 presenta el enlace al video de las entrevistas de validación.
 
-<a id="tabla-4-97"></a>**Tabla 4.97.** Video de las entrevistas de validación
+<a id="tabla-4-121"></a>**Tabla 4.121.** Video de las entrevistas de validación
 
 | Recurso | Enlace |
 |---|---|
@@ -2601,9 +3140,9 @@ La Tabla 4.97 presenta el enlace al video de las entrevistas de validación.
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b843_upc_edu_pe/IQBKYPpWt5CVTKNKT1KQHr26Aaz4_Jr5SuOov7l5OLCPyUE?e=EdUJcA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.98 presenta los datos de la entrevistada.
+La Tabla 4.122 presenta los datos de la entrevistada.
 
-<a id="tabla-4-98"></a>**Tabla 4.98.** Datos de la entrevista de validación a Rocio Alvarado
+<a id="tabla-4-122"></a>**Tabla 4.122.** Datos de la entrevista de validación a Rocio Alvarado
 
 | Campo | Valor |
 |---|---|
@@ -2611,9 +3150,9 @@ La Tabla 4.98 presenta los datos de la entrevistada.
 | Edad | 22 |
 | Distrito | Jesus María |
 
-La Figura 4.33 muestra una captura de la entrevista de validación a Rocio Alvarado.
+La Figura 4.38 muestra una captura de la entrevista de validación a Rocio Alvarado.
 
-<a id="figura-4-33"></a>**Figura 4.33.** Captura de la entrevista de validación a Rocio Alvarado
+<a id="figura-4-38"></a>**Figura 4.38.** Captura de la entrevista de validación a Rocio Alvarado
 
 ![Captura Entrevista Validación Familiar 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_1.png)
 
@@ -2625,9 +3164,9 @@ Sobre el resto de secciones, indicó que la pantalla de Inicio de la app refleja
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQABOx69dgUqQJVteesEI7SjAdyRmsIZdNLA461ekIXLgtg?e=7FNzjH)
 
-La Tabla 4.99 presenta los datos del entrevistado.
+La Tabla 4.123 presenta los datos del entrevistado.
 
-<a id="tabla-4-99"></a>**Tabla 4.99.** Datos de la entrevista de validación a Junior Antenor
+<a id="tabla-4-123"></a>**Tabla 4.123.** Datos de la entrevista de validación a Junior Antenor
 
 | Campo | Valor |
 |---|---|
@@ -2635,9 +3174,9 @@ La Tabla 4.99 presenta los datos del entrevistado.
 | Edad | 33 |
 | Distrito | San Juan Bautista |
 
-La Figura 4.34 muestra una captura de la entrevista de validación a Junior Antenor.
+La Figura 4.39 muestra una captura de la entrevista de validación a Junior Antenor.
 
-<a id="figura-4-34"></a>**Figura 4.34.** Captura de la entrevista de validación a Junior Antenor
+<a id="figura-4-39"></a>**Figura 4.39.** Captura de la entrevista de validación a Junior Antenor
 
 ![Captura Entrevista Validación Familiar 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_2.png)
 
@@ -2650,9 +3189,9 @@ La Figura 4.34 muestra una captura de la entrevista de validación a Junior Ante
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQD8oJT2Z8TpSoJBUXSMSMGhAfeo7eDVGKMqM2Pu5ygx8Ys?e=Uh9lJl&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.100 presenta los datos de la entrevistada.
+La Tabla 4.124 presenta los datos de la entrevistada.
 
-<a id="tabla-4-100"></a>**Tabla 4.100.** Datos de la entrevista de validación a Roxana Paola Diana
+<a id="tabla-4-124"></a>**Tabla 4.124.** Datos de la entrevista de validación a Roxana Paola Diana
 
 | Campo | Valor |
 |---|---|
@@ -2660,9 +3199,9 @@ La Tabla 4.100 presenta los datos de la entrevistada.
 | Edad | 39 |
 | Distrito | Surco |
 
-La Figura 4.35 muestra una captura de la entrevista de validación a Roxana Paola Diana.
+La Figura 4.40 muestra una captura de la entrevista de validación a Roxana Paola Diana.
 
-<a id="figura-4-35"></a>**Figura 4.35.** Captura de la entrevista de validación a Roxana Paola Diana
+<a id="figura-4-40"></a>**Figura 4.40.** Captura de la entrevista de validación a Roxana Paola Diana
 
 ![Captura Entrevista Validación Cuidador 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_1.png)
 
@@ -2672,9 +3211,9 @@ La Figura 4.35 muestra una captura de la entrevista de validación a Roxana Paol
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319404_upc_edu_pe/IQDoaeLwjz7pRrzg8-g7O6AzAdLOTQcjJpGE6qaMDAqHBEg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=5m6P3a)
 
-La Tabla 4.101 presenta los datos del entrevistado.
+La Tabla 4.125 presenta los datos del entrevistado.
 
-<a id="tabla-4-101"></a>**Tabla 4.101.** Datos de la entrevista de validación a Piero Segurda Cardenas
+<a id="tabla-4-125"></a>**Tabla 4.125.** Datos de la entrevista de validación a Piero Segurda Cardenas
 
 | Campo | Valor |
 |---|---|
@@ -2682,9 +3221,9 @@ La Tabla 4.101 presenta los datos del entrevistado.
 | Edad | 20 |
 | Distrito | Callao |
 
-La Figura 4.36 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
+La Figura 4.41 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
 
-<a id="figura-4-36"></a>**Figura 4.36.** Captura de la entrevista de validación a Piero Segurda Cardenas
+<a id="figura-4-41"></a>**Figura 4.41.** Captura de la entrevista de validación a Piero Segurda Cardenas
 
 ![Captura Entrevista Validación Cuidador 2](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_2.png)
 
@@ -2694,9 +3233,9 @@ La Figura 4.36 muestra una captura de la entrevista de validación a Piero Segur
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQB7Nk6PrMXqS5-kBKUcezySARYOt3pUCZya8d1mWq2jZBE?e=0Sqbtb)
 
-La Tabla 4.102 presenta los datos de la entrevistada.
+La Tabla 4.126 presenta los datos de la entrevistada.
 
-<a id="tabla-4-102"></a>**Tabla 4.102.** Datos de la entrevista de validación a Gabriela Cuadros
+<a id="tabla-4-126"></a>**Tabla 4.126.** Datos de la entrevista de validación a Gabriela Cuadros
 
 | Campo | Valor |
 |---|---|
@@ -2704,9 +3243,9 @@ La Tabla 4.102 presenta los datos de la entrevistada.
 | Edad | 21 |
 | Distrito | Santa Anita |
 
-La Figura 4.37 muestra una captura de la entrevista de validación a Gabriela Cuadros.
+La Figura 4.42 muestra una captura de la entrevista de validación a Gabriela Cuadros.
 
-<a id="figura-4-37"></a>**Figura 4.37.** Captura de la entrevista de validación a Gabriela Cuadros
+<a id="figura-4-42"></a>**Figura 4.42.** Captura de la entrevista de validación a Gabriela Cuadros
 
 ![Captura Entrevista Validación Cuidador 3](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_3.png)
 
@@ -2714,15 +3253,15 @@ La Figura 4.37 muestra una captura de la entrevista de validación a Gabriela Cu
 
 #### Aplicación móvil — Sprint 2
 
-A continuación se presenta el registro de la entrevista de validación de la aplicación móvil.
+A continuación se presenta el registro de la entrevista de validación de la aplicación móvil. Esta sesión, con una participante del segmento Familiares, se realizó con el guion de preguntas, antes de incorporar las tareas observables de la sección 4.3.1. Las sesiones con tareas observables, que incluyen al segmento Cuidadores, se realizarán en el Sprint 3.
 
 **Entrevistado 1**
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en YouTube](https://youtu.be/X1aPOoKQ9yE)
 
-La Tabla 4.103 presenta los datos de la entrevistada.
+La Tabla 4.127 presenta los datos de la entrevistada.
 
-<a id="tabla-4-103"></a>**Tabla 4.103.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 | Campo | Valor |
 |---|---|
@@ -2731,9 +3270,9 @@ La Tabla 4.103 presenta los datos de la entrevistada.
 | Distrito | Santiago de Surco |
 | Segmento | Familiares |
 
-La Figura 4.38 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
+La Figura 4.43 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
 
-<a id="figura-4-38"></a>**Figura 4.38.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="figura-4-43"></a>**Figura 4.43.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 ![Captura Entrevista Validación Aplicación Móvil](../assets/images/chatper4/validation-interviews/entrevista_validacion_app_1.png)
 
@@ -2743,14 +3282,14 @@ Ante una alerta de caída, esperaría que el detalle muestre los signos vitales 
 
 ### 4.3.3. Evaluaciones según heurísticas
 
-La evaluación heurística se realizó sobre el prototipo de alta fidelidad de la aplicación móvil, considerando principios de usabilidad, diseño inclusivo y arquitectura de información. A continuación se presentan su alcance, las tareas evaluadas y los problemas encontrados con su severidad y recomendación.
+La evaluación heurística se realizó sobre el prototipo de alta fidelidad de la aplicación móvil, considerando principios de usabilidad, diseño inclusivo y arquitectura de información. A continuación se presentan su alcance, las tareas evaluadas y los problemas encontrados con su severidad y recomendación. Como la evaluación se hizo sobre el prototipo, para cada problema se indica también su estado en las aplicaciones implementadas, revisado durante el Sprint 3 en la rama `develop` de cada aplicación (el commit `d85dd7c` de Kotlin y el commit `8769be1` de Flutter), y se presenta como evidencia una captura de cada aplicación en ejecución en un emulador Android, junto a la pantalla correspondiente del prototipo.
 
 #### UX Heuristics & Principles Evaluation
 **Usability - Inclusive Design - Information Architecture**
 
-La Tabla 4.104 presenta los datos generales de la evaluación.
+La Tabla 4.128 presenta los datos generales de la evaluación.
 
-<a id="tabla-4-104"></a>**Tabla 4.104.** Datos generales de la evaluación heurística
+<a id="tabla-4-128"></a>**Tabla 4.128.** Datos generales de la evaluación heurística
 
 | | |
 |---|---|
@@ -2759,9 +3298,9 @@ La Tabla 4.104 presenta los datos generales de la evaluación.
 | **NRC** | 13980 |
 | **PROFESORES** | Mayta Guillermo, Jorge Luis |
 | **AUDITOR** | Healthify |
-| **CLIENTE(S)** | Azama Fukuda, Juan Pablo, Mechan Montenegro, Luciana Carolina,Luis Miranda, Diego Andres, López Monroy, Rodrigo Alfredo, Sanchez Cuadrado, Juan Antonio |
+| **CLIENTE(S)** | Azama Fukuda, Juan Pablo, Mechan Montenegro, Luciana Carolina, Luis Miranda, Diego Andres, López Monroy, Rodrigo Alfredo, Sanchez Cuadrado, Juan Antonio |
 
-**SITE o APP A EVALUAR:** Guardian+ (prototipo de alta fidelidad — módulos de Salud, Alertas, Rutinas y Ubicación)
+**SITE o APP A EVALUAR:** Guardian+ (prototipo de alta fidelidad — módulos de Salud, Alertas y Rutinas)
 
 **TAREAS A EVALUAR:**
 
@@ -2771,6 +3310,7 @@ El alcance de esta evaluación incluye la revisión de la usabilidad de las sigu
 2. Consultar el historial de signos vitales y aplicar filtros de búsqueda (Health Monitoring)
 3. Exportar el expediente de signos vitales seleccionando un periodo de tiempo (Health Monitoring)
 4. Agregar, editar y reordenar contactos de emergencia (Emergency & Alerting)
+5. Consultar el registro de sueño de la persona bajo cuidado (Care Routines & Wellness)
 
 No están incluidas en esta versión de la evaluación las siguientes tareas:
 
@@ -2781,9 +3321,9 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 **ESCALA DE SEVERIDAD:**
 
-La Tabla 4.105 define la escala de severidad utilizada.
+La Tabla 4.129 define la escala de severidad utilizada.
 
-<a id="tabla-4-105"></a>**Tabla 4.105.** Escala de severidad de la evaluación heurística
+<a id="tabla-4-129"></a>**Tabla 4.129.** Escala de severidad de la evaluación heurística
 
 | Nivel | Descripción |
 |---|---|
@@ -2795,17 +3335,17 @@ La Tabla 4.105 define la escala de severidad utilizada.
 
 **TABLA RESUMEN:**
 
-La Tabla 4.106 resume los problemas encontrados.
+La Tabla 4.130 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
 
-<a id="tabla-4-106"></a>**Tabla 4.106.** Resumen de problemas de la evaluación heurística
+<a id="tabla-4-130"></a>**Tabla 4.130.** Resumen de problemas de la evaluación heurística
 
-| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
-|---|---|---|---|
-| 1 | Los campos de fecha/hora en "Nueva toma", "Nueva cita" y "Nueva actividad" se muestran vacíos, sin placeholder ni formato de referencia (ej. HH:MM) | 2 | Usability: Prevención de errores |
-| 2 | El reordenamiento de contactos de emergencia solo puede hacerse mediante gesto de "mantener presionado y arrastrar", sin alternativa accesible (botones subir/bajar) | 3 | Inclusive Design: Proporciona experiencias comparables |
-| 3 | Las opciones del panel "Buscar y filtrar" se muestran como filas de texto plano, sin checkbox ni indicador visual de selección, pese a ser una selección múltiple con contador ("Aplicar · 0") | 2 | Usability: Reconocimiento antes que recuerdo |
-| 4 | En "Exportar expediente", las opciones de periodo se listan en orden "Últimos 30 días" → "Últimos 7 días", invirtiendo la progresión lógica de menor a mayor duración | 1 | Information Architecture: Organization Systems |
-| 5 | El gráfico de "Sueño" usa tonos de verde muy similares entre sí (Profundo/Ligero) junto con un tono naranja (Despierta) para diferenciar tres estados, sin patrón o textura adicional | 2 | Inclusive Design: Proporciona experiencias comparables |
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado en Kotlin | Estado en Flutter |
+|---|---|---|---|---|---|
+| 1 | Los campos de fecha/hora en "Nueva toma", "Nueva cita" y "Nueva actividad" se muestran vacíos, sin placeholder ni formato de referencia (ej. HH:MM) | 2 | Usability: Prevención de errores | Corregido | Corregido |
+| 2 | El reordenamiento de contactos de emergencia solo puede hacerse mediante gesto de "mantener presionado y arrastrar", sin alternativa accesible (botones subir/bajar) | 3 | Inclusive Design: Proporciona experiencias comparables | Corregido | Corregido |
+| 3 | Las opciones del panel "Buscar y filtrar" se muestran como filas de texto plano, sin checkbox ni indicador visual de selección, pese a ser una selección múltiple con contador ("Aplicar · 0") | 2 | Usability: Reconocimiento antes que recuerdo | Corregido | Corregido |
+| 4 | En "Exportar expediente", las opciones de periodo se listan en orden "Últimos 30 días" → "Últimos 7 días", invirtiendo la progresión lógica de menor a mayor duración | 1 | Information Architecture: Organization Systems | Corregido | Persiste |
+| 5 | El gráfico de "Sueño" usa tonos de verde muy similares entre sí (Profundo/Ligero) junto con un tono naranja (Despierta) para diferenciar tres estados, sin patrón o textura adicional | 2 | Inclusive Design: Proporciona experiencias comparables | No implementado | No implementado |
 
 
 **PROBLEMA #1: Campos de fecha/hora sin placeholder ni formato de referencia**
@@ -2816,22 +3356,33 @@ La Tabla 4.106 resume los problemas encontrados.
 **Problema:**
 En las pantallas "Nueva toma", "Nueva cita" y "Nueva actividad" del módulo de Rutinas, los campos "Hora de la toma", "Fecha"/"Hora" y "Hora del aviso" se muestran como recuadros completamente vacíos, sin placeholder (ej. "14:00" o "HH:MM") ni un ícono de reloj/calendario que indique que son selectores. Esto contrasta con el formulario "Nuevo contacto de emergencia" del módulo de Alertas, que sí incluye placeholders claros (ej. "Ej. Carlos Rojas", "999 999 999"), evidenciando además una inconsistencia de patrones entre bounded contexts.
 
-Las Figuras 4.39 a 4.41 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
+Las Figuras 4.44 a 4.46 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
 
-<a id="figura-4-39"></a>**Figura 4.39.** Pantalla Nueva toma del módulo de Rutinas
+<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Nueva toma del módulo de Rutinas
 
 ![Vista de nueva toma de medicamento](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-1.png)
 
-<a id="figura-4-40"></a>**Figura 4.40.** Pantalla Nueva cita del módulo de Rutinas
+<a id="figura-4-45"></a>**Figura 4.45.** Pantalla Nueva cita del módulo de Rutinas
 
 ![Vista de agendar nueva cita](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-2.png)
 
-<a id="figura-4-41"></a>**Figura 4.41.** Pantalla Nueva actividad del módulo de Rutinas
+<a id="figura-4-46"></a>**Figura 4.46.** Pantalla Nueva actividad del módulo de Rutinas
 
 ![Vista para registrar una nueva actividad](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-3.png)
 
 **Recomendación:**
 Agregar placeholders con el formato esperado y un ícono reconocible de reloj/calendario en todos los campos de fecha/hora, replicando el estándar de placeholders ya usado en el módulo de contactos de emergencia.
+
+**Estado en la versión entregada:** Corregido en ambas aplicaciones. Los campos de fecha y hora son selectores con un ícono de reloj o de calendario y siempre muestran un valor. En Kotlin, `RoutineTimeField` y `RoutineDateField` (`careroutineswellness/presentation/common/RoutineFormFields.kt`) abren un `TimePicker` y un `DatePickerDialog`; en Flutter, `routine_form_fields.dart` usa `showTimePicker` y `showDatePicker` con los íconos `Icons.schedule` e `Icons.calendar_today_outlined`.
+
+La Figura 4.47 muestra el formulario Nueva toma en ambas aplicaciones: el campo Hora de la toma presenta el ícono de reloj y un valor inicial. Los formularios Nueva cita y Nueva actividad utilizan los mismos campos.
+
+<a id="figura-4-47"></a>**Figura 4.47.** Formulario Nueva toma en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/kotlin-med-form.png" alt="Formulario Nueva toma en Kotlin" width="250"></td><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/flutter-med-form.png" alt="Formulario Nueva toma en Flutter" width="250"></td></tr>
+</table>
 
 ---
 **PROBLEMA #2: Reordenamiento de contactos de emergencia sin alternativa accesible al gesto de arrastre**
@@ -2840,14 +3391,25 @@ Agregar placeholders con el formato esperado y un ícono reconocible de reloj/ca
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.42 muestra la pantalla Contactos de emergencia.
+En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.48 muestra la pantalla Contactos de emergencia.
 
-<a id="figura-4-42"></a>**Figura 4.42.** Pantalla Contactos de emergencia
+<a id="figura-4-48"></a>**Figura 4.48.** Pantalla Contactos de emergencia
 
 ![Vista de contactos de emergencia](../assets/images/chatper4/heuristics-evaluations/emergency-contacts.png)
 
 **Recomendación:**
 Agregar una alternativa accesible al drag-and-drop, como botones de flecha arriba/abajo en el menú de tres puntos de cada contacto, o una opción "Cambiar prioridad" dentro de "Editar contacto".
+
+**Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada contacto tiene botones para subir y bajar su prioridad, y no se usa el gesto de arrastre. En Kotlin, `ContactCard.kt` (`emergencyalerting/presentation/emergencycontacts/component`) muestra los botones `ic_arrow_up` e `ic_arrow_down`; en Flutter, `contact_card.dart` muestra los botones "Subir" y "Bajar" con `Icons.keyboard_arrow_up` e `Icons.keyboard_arrow_down`.
+
+La Figura 4.49 muestra la pantalla Contactos de emergencia en ambas aplicaciones, con los botones para subir y bajar la prioridad de cada contacto.
+
+<a id="figura-4-49"></a>**Figura 4.49.** Pantalla Contactos de emergencia en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/kotlin-contacts.png" alt="Contactos de emergencia en Kotlin" width="250"></td><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/flutter-contacts.png" alt="Contactos de emergencia en Flutter" width="250"></td></tr>
+</table>
 
 ---
 
@@ -2857,14 +3419,25 @@ Agregar una alternativa accesible al drag-and-drop, como botones de flecha arrib
 **Heurística violada:** Usability - Reconocimiento antes que recuerdo
 
 **Problema:**
-En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.43 muestra el panel Buscar y filtrar del módulo de Salud.
+En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.50 muestra el panel Buscar y filtrar del módulo de Salud.
 
-<a id="figura-4-43"></a>**Figura 4.43.** Panel Buscar y filtrar del módulo de Salud
+<a id="figura-4-50"></a>**Figura 4.50.** Panel Buscar y filtrar del módulo de Salud
 
 ![Vista de buscar y filtrar del módulo de salud](../assets/images/chatper4/heuristics-evaluations/search-and-filter.png)
 
 **Recomendación:**
 Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila seleccionada, de forma que el usuario pueda reconocer su selección sin necesidad de recordarla.
+
+**Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada opción seleccionada cambia de fondo y de borde y muestra un ícono de check, y el botón indica cuántas opciones se eligieron. En Kotlin lo hace `FilterOptionRow` en `VitalFilterSheet.kt`; en Flutter, `vital_filter_sheet.dart`.
+
+La Figura 4.51 muestra el panel Buscar y filtrar en ambas aplicaciones con dos opciones seleccionadas: cada una aparece resaltada con un check y el botón indica "Aplicar · 2".
+
+<a id="figura-4-51"></a>**Figura 4.51.** Panel Buscar y filtrar en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/kotlin-filter.png" alt="Panel Buscar y filtrar en Kotlin" width="250"></td><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/flutter-filter.png" alt="Panel Buscar y filtrar en Flutter" width="250"></td></tr>
+</table>
 
 ---
 
@@ -2874,14 +3447,25 @@ Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila 
 **Heurística violada:** Information Architecture - Organization Systems
 
 **Problema:**
-En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.44 muestra la pantalla Exportar expediente.
+En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.52 muestra la pantalla Exportar expediente.
 
-<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Exportar expediente
+<a id="figura-4-52"></a>**Figura 4.52.** Pantalla Exportar expediente
 
 ![Vista de exportar expediente](../assets/images/chatper4/heuristics-evaluations/export-file.png)
 
 **Recomendación:**
 Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 días", "Personalizado".
+
+**Estado en la versión entregada:** Corregido en Kotlin durante el Sprint 3: `ExportRecordSheet.kt` (`healthmonitoring/presentation/vitalhistory/component`) presenta las opciones en el orden "Últimos 7 días", "Últimos 30 días" y "Personalizado", y deja seleccionada la primera ([Pull Request #36 de guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app/pull/36)). En Flutter, la exportación se implementó en el Sprint 3 (US19), pero `export_record_sheet.dart` (`health_monitoring/presentation/vital_history/components`) todavía lista "Últimos 30 días" antes de "Últimos 7 días", por lo que el problema persiste.
+
+La Figura 4.53 muestra la hoja Exportar expediente en Kotlin, con los periodos ordenados de menor a mayor duración.
+
+<a id="figura-4-53"></a>**Figura 4.53.** Exportar expediente en la versión implementada en Kotlin
+
+<table>
+<tr><th align="center">Kotlin</th></tr>
+<tr><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/kotlin-export.png" alt="Exportar expediente en Kotlin" width="250"></td></tr>
+</table>
 
 ---
 
@@ -2891,28 +3475,125 @@ Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 dí
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.45 muestra la pantalla Sueño del módulo de Rutinas.
+En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.54 muestra la pantalla Sueño del módulo de Rutinas.
 
-<a id="figura-4-45"></a>**Figura 4.45.** Pantalla Sueño del módulo de Rutinas
+<a id="figura-4-54"></a>**Figura 4.54.** Pantalla Sueño del módulo de Rutinas
 
 ![Vista de registro del sueño](../assets/images/chatper4/heuristics-evaluations/sleep-record.png)
 
 **Recomendación:**
 Usar colores con mayor contraste entre sí (ej. verde oscuro, celeste y naranja) o agregar un patrón/textura distinto a cada barra además del color, siguiendo WCAG 1.4.1 (no depender únicamente del color para transmitir información).
 
-## 4.4. Video About-the-Product
+**Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando la pantalla distinga las fases de sueño.
 
-El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.46 muestra una captura del video.
+La Figura 4.55 muestra la pantalla Sueño en ambas aplicaciones, que presenta el tiempo total, la continuidad y los despertares de cada noche sin distinguir fases.
 
-<a id="figura-4-46"></a>**Figura 4.46.** Video About-the-Product de Guardian+
+<a id="figura-4-55"></a>**Figura 4.55.** Pantalla Sueño en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/kotlin-sleep.png" alt="Pantalla Sueño en Kotlin" width="250"></td><td align="center"><img src="../assets/images/chatper4/heuristics-evaluations/delivered/flutter-sleep.png" alt="Pantalla Sueño en Flutter" width="250"></td></tr>
+</table>
+
+<div style="page-break-before: always; break-before: page;"></div>
+
+# Conclusiones
+
+En esta sección se presentan las conclusiones y recomendaciones del trabajo, junto con los videos About-the-Product y About-the-Team.
+
+## Conclusiones y recomendaciones
+
+A partir del trabajo realizado, el equipo logró confirmar la vigencia del Problem Statement planteado para Guardian+: tanto los familiares como los cuidadores de personas con necesidades especiales enfrentan dificultades reales para supervisar el bienestar de quienes están a su cargo cuando no pueden estar físicamente presentes, careciendo actualmente de herramientas tecnológicas especializadas que les brinden información oportuna ante emergencias o problemas de salud. Este hallazgo se sustenta directamente en el análisis de entrevistas realizado a ambos segmentos, donde el 100% de los participantes manifestó preocupación por la seguridad de su familiar o paciente durante periodos de ausencia, así como interés en recibir alertas y monitorear indicadores de salud a distancia.
+
+En cuanto a los Assumptions definidos durante el proceso de Lean UX, los User Assumptions y User Outcome Assumptions relacionados con la necesidad de tranquilidad, reducción de la carga de supervisión y acceso a información en tiempo real se vieron reforzados por los resultados del Needfinding, evidenciando que ambos segmentos comparten una motivación común centrada en la seguridad, aunque con matices distintos: los familiares priorizan la tranquilidad de saber a distancia que su familiar se encuentra bien y de ser avisados a tiempo ante una emergencia, mientras que los cuidadores priorizan centralizar el seguimiento de signos vitales, medicación y alertas para reducir la carga que genera la supervisión constante. En cambio, las hipótesis H1 a H4 todavía no se han comprobado: las entrevistas recogen percepciones y sus métricas se medirán en la prueba piloto descrita en la sección 1.2.2.3.
+
+El diseño estratégico con Domain-Driven Design permitió organizar la solución en siete Bounded Contexts, con Emergency & Alerting y Health Monitoring como Core Domain, y definir sus relaciones mediante eventos de integración que mantienen a cada contexto independiente. Este modelo guió tanto el diseño de la aplicación móvil, cuya navegación se organiza en las secciones Inicio, Salud, Alertas, Rutinas y Ubicación, como la estructura de los Web Services, que replican en su código los mismos contextos y capas.
+
+Al cierre del Sprint 1, Guardian+ contaba con el Landing Page desplegado en Cloudflare Pages, con las User Stories US30 a US33 completadas, y con una primera versión de la aplicación móvil. Al cierre del Sprint 2, la aplicación en Kotlin opera con cuentas reales gracias al Bounded Context IAM, que cubre el registro, la verificación del correo y el inicio de sesión con código OTP o con Google; muestra en vivo los cinco signos vitales de la pulsera (US01 a US05), integra al historial las lecturas tomadas sin conexión (US21) y envía las alertas críticas como notificaciones push a todo el Care Circle (US25). Del Sprint 2 se completaron 7 de las 9 User Stories comprometidas, con 26 de 31 Story Points, y US10 y US20 pasan al Sprint 3. Los Web Services, desplegados en Microsoft Azure mediante GitHub Actions, pasaron de 63 a 97 rutas y cuentan con 460 pruebas automatizadas. Además, el equipo inició una segunda implementación de la aplicación en Flutter, que cubre 18 de las 47 pantallas de la versión en Kotlin (38 %), con las secciones Salud y Rutinas, la configuración de alertas y los contactos de emergencia sobre los mismos Web Services.
+
+En el Sprint 3, último del proyecto, se completaron los 18 elementos comprometidos, con 69 Story Points frente a una velocidad prevista de 45. La aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %), con IAM, Profile, Subscriptions, Mobility & Geofencing y los reportes de salud; las dos aplicaciones pagan la suscripción con Stripe en modo de prueba; y los Web Services incorporaron el catálogo de planes, la consulta filtrada de incidentes (TS01) y la sincronización de las pulseras con el IoT Simulator.
+
+Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil del Sprint 2 reforzó ese resultado: la entrevistada describió la interfaz como intuitiva y atractiva, propuso distinguir los valores alterados por color y con una alerta, que es como la aplicación ya los presenta, y destacó el registro de la medicación y de las citas, así como la ubicación para acompañar a su familiar cuando se queda solo en casa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación está corregido en Kotlin y persiste en Flutter, y el gráfico de sueño todavía no distingue fases.
+
+A partir de estos resultados, el equipo plantea las siguientes recomendaciones para los siguientes pasos del roadmap de Guardian+:
+
+- Reemplazar el IoT Simulator por la pulsera basada en ESP32-S3 con su firmware, manteniendo los mismos tópicos MQTT para que el backend no cambie.
+- Pasar la integración con Stripe del modo de prueba al modo de producción, con los planes y precios definitivos.
+- Aplicar las recomendaciones pendientes de la evaluación heurística: el orden de los periodos de exportación en Flutter y el contraste del gráfico de sueño cuando distinga las fases.
+- Realizar la prueba piloto descrita en la sección 1.2.2.3 para medir las hipótesis H1 a H4 y ampliar las entrevistas de validación a más cuidadores.
+- Incorporar al Landing Page elementos más dinámicos, como sugirieron los usuarios entrevistados, para captar mejor la atención del visitante.
+
+## Video About-the-Product
+
+El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.56 muestra una captura del video.
+
+<a id="figura-4-56"></a>**Figura 4.56.** Video About-the-Product de Guardian+
 
 ![Video About-the-Product](../assets/images/chatper4/about-the-product/about-the-product-video.png)
 
-La Tabla 4.107 presenta el enlace al video.
+La Tabla 4.131 presenta el enlace al video.
 
-<a id="tabla-4-107"></a>**Tabla 4.107.** Video About-the-Product
+<a id="tabla-4-131"></a>**Tabla 4.131.** Video About-the-Product
 
 | Recurso | Enlace |
 |---|---|
 | Video About-the-Product | [Guardian+ — About the Product](https://youtu.be/zI62F7bp0og) |
-| Video About-the-team | [Guardian+ - About the team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQAi2cFotfazTLisDzPQ-uJcAd5WKLuhr4gcOV-PgepqZU0?e=si4X2r&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+
+## Video About-the-Team
+
+El video About-the-Team resume el proceso de trabajo del equipo Healthify en los Sprints 1 y 2 de Guardian+. Con narración en off y capturas de las sesiones de trabajo del equipo, muestra la investigación con Lean UX y Needfinding, el EventStorming con el que se definieron los Bounded Contexts, las reuniones de Sprint Planning, el diseño en Figma, el desarrollo de la aplicación móvil y la sesión de QA al cierre del Sprint 1. Al final, cuatro integrantes del equipo presentan su testimonio ante cámara. El video dura 6 minutos y 39 segundos y corresponde a su primera versión.
+
+La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
+
+<a id="tabla-4-132"></a>**Tabla 4.132.** Pauta de secuencias del video About-the-Team
+
+| Inicio | Sección |
+|---|---|
+| 00:00:00 | Presentación de Guardian+ |
+| 00:00:28 | Investigación y User Personas |
+| 00:00:39 | EventStorming y definición de los Bounded Contexts |
+| 00:01:02 | Sprint Planning del Sprint 1 |
+| 00:01:11 | Diseño de wireframes, mock-ups y prototipos en Figma |
+| 00:01:20 | Desarrollo de la aplicación móvil |
+| 00:01:30 | Sesión de QA al cierre del Sprint 1 |
+| 00:01:51 | Sprint Planning del Sprint 2 |
+| 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
+| 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
+
+La Figura 4.57 muestra un cuadro del video, durante la sesión de QA del equipo.
+
+<a id="figura-4-57"></a>**Figura 4.57.** Video About-the-Team de Guardian+
+
+![Video About-the-Team](../assets/images/chatper4/about-the-team/about-the-team-video.png)
+
+La Tabla 4.133 presenta el enlace al video publicado en Microsoft Stream.
+
+<a id="tabla-4-133"></a>**Tabla 4.133.** Video About-the-Team
+
+| Recurso | Enlace |
+|---|---|
+| Video About-the-Team (Microsoft Stream) | [Guardian+ - About the Team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQAi2cFotfazTLisDzPQ-uJcAd5WKLuhr4gcOV-PgepqZU0?e=si4X2r&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+
+<div style="page-break-before: always; break-before: page;"></div>
+
+# Bibliografía
+
+Barrera, M. (2022). Diseño de un sistema de supervisión y control de la salud en el hogar, para adultos mayores en la vereda "La Venta" del municipio de Belén-Boyacá, haciendo uso del internet de las cosas (IoT) [Tesis de licenciatura, Universidad Cooperativa de Colombia]. Repositorio Institucional. [Enlace](https://repository.ucc.edu.co/entities/publication/e41d1244-9d65-4fed-a5e1-177da2504ea8)
+
+Ceroni Gutierrez, D. (2021). Adultos mayores entre el abandono y la soledad en el caso de Lima [Tesis de licenciatura, Pontificia Universidad Católica del Perú]. Repositorio de Tesis PUCP. [Enlace](http://hdl.handle.net/20.500.12404/21233)
+
+Guerrero Tandazo, J. E., & Orellana Pardo, G. E. (2024). Apoyo familiar y su incidencia en los adultos mayores del proyecto Envejeciendo Juntos, Paltas. Revista Científica y Arbitrada de Ciencias Sociales y Trabajo Social: Tejedora, 7(15ep), 223-234. [Enlace](https://doi.org/10.56124/tj.v7i15ep.014)
+
+Instituto Nacional de Estadística e Informática. (2014). En el Perú 1 millón 575 mil personas presentan algún tipo de discapacidad [Nota de prensa]. INEI. [Enlace](https://m.inei.gob.pe/prensa/noticias/en-el-peru-1-millon-575-mil-personas-presentan-alg/)
+
+Instituto Nacional de Estadística e Informática. (2017a). 47 de cada 100 personas con discapacidad son adultos mayores [Nota de prensa]. INEI. [Enlace](https://m.inei.gob.pe/prensa/noticias/47-de-cada-100-personas-con-discapacidad-son-adultos-mayores-10226/)
+
+Instituto Nacional de Estadística e Informática. (2017b). Perfil sociodemográfico de la población con discapacidad, 2017: Capítulo III. Resultados generales sobre la población con discapacidad. INEI. [Enlace](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1675/cap03.pdf)
+
+Instituto Nacional de Estadística e Informática. (2025). Situación de la población adulta mayor: III trimestre 2025 (Informe Técnico N.° 04). INEI. [Enlace](https://www.inei.gob.pe/media/MenuRecursivo/boletines/situacion-de-la-poblacion-adulta-mayor-iii-trimestre-2025.pdf)
+
+Mestanza Barboza, A. del C., & Rojas Vásquez, A. Y. (2025). Factores de riesgo de accidentes en adultos mayores del caserío San Antonio de la Iraca – Chota 2024 [Tesis de licenciatura, Universidad Nacional Autónoma de Chota]. Repositorio Institucional UNACH. [Enlace](https://repositorio.unach.edu.pe/handle/20.500.14142/673)
+
+Ministerio de Salud. (2018, 13 de diciembre). Uno de cada tres adultos mayores de 65 años sufre una caída. Gob.pe. [Enlace](https://www.gob.pe/institucion/minsa/noticias/23629-uno-de-cada-tres-adultos-mayores-de-65-anos-sufre-una-caida)
+
+Silva Contreras, K., Cabrera Martínez, M., Peña López, M., Salazar Mendoza, J., Conzatti, M. E., López Posadas, J. R., & Almonte García, G. (2023). Impacto del abandono en la salud física y mental del adulto mayor. Ciencia Latina Revista Científica Multidisciplinar, 7(1), 10714-10733. [Enlace](https://doi.org/10.37811/cl_rcm.v7i1.5242)
