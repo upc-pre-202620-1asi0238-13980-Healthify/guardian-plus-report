@@ -264,7 +264,7 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 2.26. User Story US14: Recordatorios programados para actividad física ligera](#tabla-2-26)
 - [Tabla 2.27. User Story US15: Activación de auxilio mediante botón SOS en pulsera](#tabla-2-27)
 - [Tabla 2.28. User Story US16: Administración de agenda de contactos de auxilio](#tabla-2-28)
-- [Tabla 2.29. User Story US17: Estimación y registro de fases de sueño](#tabla-2-29)
+- [Tabla 2.29. User Story US17: Registro y evaluación de la calidad del sueño](#tabla-2-29)
 - [Tabla 2.30. User Story US18: Telemetría de geolocalización en tiempo real](#tabla-2-30)
 - [Tabla 2.31. User Story US19: Exportación de reporte cronológico de telemetría médica](#tabla-2-31)
 - [Tabla 2.32. User Story US20: Notificación de nivel crítico de batería en wearable](#tabla-2-32)
@@ -2114,7 +2114,7 @@ Las Tablas 2.13 a 2.49 presentan cada User Story, Technical Story y Spike con su
 
 <br>
 
-<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Estimación y registro de fases de sueño
+<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Registro y evaluación de la calidad del sueño
 
 <table>
   <tr>
@@ -2131,7 +2131,7 @@ Las Tablas 2.13 a 2.49 presentan cada User Story, Technical Story y Spike con su
   </tr>
   <tr>
     <th>Title</th>
-    <td colspan="3"><strong>Estimación y registro de fases de sueño</strong></td>
+    <td colspan="3"><strong>Registro y evaluación de la calidad del sueño</strong></td>
   </tr>
   <tr>
     <th colspan="4" style="text-align: center;">Description</th>
@@ -2904,7 +2904,7 @@ La estimación de esfuerzo se realizó con Story Points en escala de Fibonacci, 
 | 26 | US24 | Consolidación y despacho de reporte semanal de salud | 3 | Sprint 3 |
 | 27 | US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | 5 | Sprint 3 |
 | 28 | US14 | Recordatorios programados para actividad física ligera | 2 | Sprint 4 |
-| 29 | US17 | Estimación y registro de fases de sueño | 5 | Sprint 4 |
+| 29 | US17 | Registro y evaluación de la calidad del sueño | 5 | Sprint 4 |
 | 30 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Sprint 4 |
 | 31 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Sprint 4 |
 | 32 | US27 | Detección de inactividad física prolongada | 5 | Sprint 4 |
