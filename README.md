@@ -292,7 +292,7 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 2.26. User Story US14: Recordatorios programados para actividad física ligera](#tabla-2-26)
 - [Tabla 2.27. User Story US15: Activación de auxilio mediante botón SOS en pulsera](#tabla-2-27)
 - [Tabla 2.28. User Story US16: Administración de agenda de contactos de auxilio](#tabla-2-28)
-- [Tabla 2.29. User Story US17: Estimación y registro de fases de sueño](#tabla-2-29)
+- [Tabla 2.29. User Story US17: Registro y evaluación de la calidad del sueño](#tabla-2-29)
 - [Tabla 2.30. User Story US18: Telemetría de geolocalización en tiempo real](#tabla-2-30)
 - [Tabla 2.31. User Story US19: Exportación de reporte cronológico de telemetría médica](#tabla-2-31)
 - [Tabla 2.32. User Story US20: Notificación de nivel crítico de batería en wearable](#tabla-2-32)
@@ -2229,7 +2229,7 @@ Las Tablas 2.13 a 2.53 presentan cada User Story, Technical Story y Spike con su
 
 <br>
 
-<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Estimación y registro de fases de sueño
+<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Registro y evaluación de la calidad del sueño
 
 <table>
   <tr>
@@ -2246,7 +2246,7 @@ Las Tablas 2.13 a 2.53 presentan cada User Story, Technical Story y Spike con su
   </tr>
   <tr>
     <th>Title</th>
-    <td colspan="3"><strong>Estimación y registro de fases de sueño</strong></td>
+    <td colspan="3"><strong>Registro y evaluación de la calidad del sueño</strong></td>
   </tr>
   <tr>
     <th colspan="4" style="text-align: center;">Description</th>
@@ -3165,7 +3165,7 @@ La estimación de esfuerzo se realizó con Story Points en escala de Fibonacci, 
 | 32 | TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | 3 | Sprint 3 |
 | 33 | SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | 3 | Sprint 3 |
 | 34 | US14 | Recordatorios programados para actividad física ligera | 2 | Sprint 3 |
-| 35 | US17 | Estimación y registro de fases de sueño | 5 | Sprint 3 |
+| 35 | US17 | Registro y evaluación de la calidad del sueño | 5 | Sprint 3 |
 | 36 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Sprint 3 |
 | 37 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Sprint 3 |
 | 38 | US27 | Detección de inactividad física prolongada | 5 | Sprint 3 |
@@ -13202,7 +13202,7 @@ Los elementos que conforman el alcance comprometido del Sprint 3 se presentan en
 | 10 | TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | 3 | Emergency & Alerting |
 | 11 | SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | 3 | Subscriptions |
 | 12 | US14 | Recordatorios programados para actividad física ligera | 2 | Care Routines & Wellness |
-| 13 | US17 | Estimación y registro de fases de sueño | 5 | Care Routines & Wellness |
+| 13 | US17 | Registro y evaluación de la calidad del sueño | 5 | Care Routines & Wellness |
 | 14 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Emergency & Alerting |
 | 15 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Care Routines & Wellness |
 | 16 | US27 | Detección de inactividad física prolongada | 5 | Care Routines & Wellness |
@@ -13267,7 +13267,7 @@ La Tabla 4.100 detalla las tareas del Sprint 3. Las tareas TA-19 (TS02) y TA-20 
 | — | — | TA-23 | Stripe payments in the mobile apps | Pagar los planes y las renovaciones con la PaymentSheet de Stripe en las aplicaciones en Kotlin y Flutter. | 10 | Azama Fukuda, Juan Pablo / Sanchez Cuadrado, Juan Antonio | Done |
 | — | — | TA-24 | Landing Page deployed (final version) | Verificar la versión final del Landing Page publicada en Cloudflare Pages y sus enlaces a los videos. | 2 | Mechan Montenegro, Luciana Carolina | Done |
 | US14 | Recordatorios programados para actividad física ligera | TA-25 | US14 - Recordatorios programados para actividad física ligera | Mostrar y configurar los recordatorios de actividad ligera en la aplicación en Flutter. | 4 | Mechan Montenegro, Luciana Carolina | Done |
-| US17 | Estimación y registro de fases de sueño | TA-26 | US17 - Estimación y registro de fases de sueño | Registrar las noches de sueño de la persona bajo cuidado con sus interrupciones. | 6 | Mechan Montenegro, Luciana Carolina | Done |
+| US17 | Registro y evaluación de la calidad del sueño | TA-26 | US17 - Registro y evaluación de la calidad del sueño | Registrar las noches de sueño de la persona bajo cuidado con sus interrupciones. | 6 | Mechan Montenegro, Luciana Carolina | Done |
 | US26 | Recordatorios periódicos de hidratación y pausas activas | TA-27 | US26 - Recordatorios periódicos de hidratación y pausas activas | Configurar el plan de hidratación y su intervalo, respetando las horas de sueño. | 4 | Mechan Montenegro, Luciana Carolina | Done |
 | US27 | Detección de inactividad física prolongada | TA-28 | US27 - Detección de inactividad física prolongada | Configurar el umbral de inactividad y mostrar la actividad reciente. | 6 | Mechan Montenegro, Luciana Carolina | Done |
 | — | — | TA-29 | CH4.2.3.1-3 - Sprint 3 Planning, Aspect Leaders & Sprint Backlog | Redactar la planificación, la matriz de líderes y el Sprint Backlog del Sprint 3. | 3 | Azama Fukuda, Juan Pablo | Done |

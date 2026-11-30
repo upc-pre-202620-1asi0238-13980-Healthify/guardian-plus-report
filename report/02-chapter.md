@@ -1135,7 +1135,7 @@ Las Tablas 2.13 a 2.53 presentan cada User Story, Technical Story y Spike con su
 
 <br>
 
-<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Estimación y registro de fases de sueño
+<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Registro y evaluación de la calidad del sueño
 
 <table>
   <tr>
@@ -1152,7 +1152,7 @@ Las Tablas 2.13 a 2.53 presentan cada User Story, Technical Story y Spike con su
   </tr>
   <tr>
     <th>Title</th>
-    <td colspan="3"><strong>Estimación y registro de fases de sueño</strong></td>
+    <td colspan="3"><strong>Registro y evaluación de la calidad del sueño</strong></td>
   </tr>
   <tr>
     <th colspan="4" style="text-align: center;">Description</th>
@@ -2071,7 +2071,7 @@ La estimación de esfuerzo se realizó con Story Points en escala de Fibonacci, 
 | 32 | TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | 3 | Sprint 3 |
 | 33 | SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | 3 | Sprint 3 |
 | 34 | US14 | Recordatorios programados para actividad física ligera | 2 | Sprint 3 |
-| 35 | US17 | Estimación y registro de fases de sueño | 5 | Sprint 3 |
+| 35 | US17 | Registro y evaluación de la calidad del sueño | 5 | Sprint 3 |
 | 36 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Sprint 3 |
 | 37 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Sprint 3 |
 | 38 | US27 | Detección de inactividad física prolongada | 5 | Sprint 3 |
