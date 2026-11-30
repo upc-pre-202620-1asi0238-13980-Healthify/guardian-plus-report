@@ -1924,7 +1924,7 @@ La estimación de esfuerzo se realizó con Story Points en escala de Fibonacci, 
 | 26 | US24 | Consolidación y despacho de reporte semanal de salud | 3 | Sprint 3 |
 | 27 | US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | 5 | Sprint 3 |
 | 28 | US14 | Recordatorios programados para actividad física ligera | 2 | Sprint 4 |
-| 29 | US17 | Estimación y registro de fases de sueño | 5 | Sprint 4 |
+| 29 | US17 | Registro y evaluación de la calidad del sueño | 5 | Sprint 4 |
 | 30 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Sprint 4 |
 | 31 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Sprint 4 |
 | 32 | US27 | Detección de inactividad física prolongada | 5 | Sprint 4 |
