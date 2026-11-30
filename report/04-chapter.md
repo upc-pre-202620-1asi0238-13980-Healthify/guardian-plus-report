@@ -2533,6 +2533,137 @@ Durante el Sprint 2 el equipo trabajó en los repositorios de los Web Services, 
 
 ![flutter-app-insights](../assets/images/chatper4/sprint2/insights/flutter-app-insights.png)
 
+### 4.2.3. Sprint 3
+
+En esta sección se documenta el Sprint 3 de Guardian+, último Sprint del proyecto y base de la entrega TB2: su planificación, la distribución de responsabilidades, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación de servicios y despliegue presentadas en el Sprint Review, y los insights de colaboración del equipo.
+
+#### 4.2.3.1. Sprint Planning 3
+
+El Sprint 3 se ejecuta entre el 16 y el 30 de noviembre de 2026 y concluye con la entrega TB2 de la semana 15. Su planificación se realizó en una reunión virtual del equipo el primer día del Sprint, en la que se revisaron los resultados y la retroalimentación de la entrega AV2, se registraron en Miro las opiniones de cada integrante sobre el Sprint 2 y se seleccionaron del Product Backlog de la sección 2.4.3 los elementos del Sprint 3. La Figura 4.32 muestra la reunión.
+
+<a id="figura-4-32"></a>**Figura 4.32.** Reunión de Sprint Planning 3 en Google Meet y Miro
+
+![sprint-3-planning-meeting](../assets/images/chatper4/sprint3/sprint-3-planning-meeting.png)
+
+Al ser el último Sprint, el alcance comprometido busca que el producto quede completo. Comprende las User Stories que el Product Backlog asigna al Sprint 3, las User Stories US10 y US20 que no se completaron en el Sprint 2, las User Stories de rutinas de bienestar y de silenciamiento de alertas que estaban previstas para un Sprint 4, cuyos Web Services y versión en Kotlin ya se habían adelantado, la Technical Story TS01 y el Spike SP02. También incluye el cierre de la Technical Story TS06, porque la aplicación en Flutter debía alcanzar a la versión en Kotlin, y la integración real de pagos con Stripe en modo de prueba, que reemplaza el flujo de pago simulado de TS05. La Tabla 4.97 resume la planificación del Sprint 3.
+
+<a id="tabla-4-97"></a>**Tabla 4.97.** Sprint Planning del Sprint 3
+
+| Sprint # | Sprint 3 |
+|---|---|
+| **Sprint Planning Background** | |
+| Date | 2026-11-16 |
+| Time | 03:00 PM |
+| Location | Reunión virtual mediante Google Meet, con el tablero de Miro del equipo para registrar la retrospectiva. |
+| Prepared By | Equipo Healthify — Guardian+ |
+| Attendees (to planning meeting) | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio |
+| Sprint 2 Review Summary | El Sprint 2 cerró con 42 de los 55 Story Points comprometidos: 7 de las 9 User Stories (26 Story Points) y las Technical Stories TS03, TS04 y TS05 (16 Story Points). La aplicación en Kotlin pasó a operar con cuentas reales gracias a IAM, mostró en vivo los cinco signos vitales y recibió las alertas críticas como notificaciones push en todo el Care Circle. Los Web Services quedaron publicados en Microsoft Azure con 97 rutas documentadas. La aplicación en Flutter llegó a 18 de las 47 pantallas de la versión en Kotlin, sin conexión a IAM. En la revisión de la entrega AV2 se pidió diferenciar la arquitectura objetivo de la implementada, registrar en el Product Backlog el trabajo técnico del Sprint, diferenciar la velocidad prevista de los puntos completados y mejorar la legibilidad de los diagramas. |
+| Sprint 2 Retrospective Summary | Juan Pablo señaló que hubo demasiadas ausencias en el equipo y que debimos organizarnos mejor para cumplir con todos los cursos sin descuidar este. Juan Antonio pidió más atención a la revisión de los Pull Requests. Diego indicó que faltó hacer QA antes de integrar. Luciana comentó que las pantallas se probaron tarde contra los Web Services y que varias diferencias en los contratos de los endpoints aparecieron recién al integrar. Rodrigo indicó que las coordinaciones empezaron muy tarde, aunque el avance fue considerable. Los acuerdos para el Sprint 3 fueron dos reuniones cortas de seguimiento por semana, revisar cada Pull Request por un integrante distinto de su autor, ejecutar las pruebas y una prueba manual en el emulador antes de pedir la revisión, y revisar el contrato del endpoint con el responsable del backend antes de empezar cada pantalla. |
+| **Sprint Goal & User Stories** | |
+| Sprint 3 Goal | *Our focus is on delivering the final release of Guardian+, in which a family can use either mobile app —Kotlin or Flutter— to create its account, pay its subscription with a card and look after the person under its care through health reports, alerts, safe zones, calls and care routines.*<br><br>*We believe it delivers to family members and caregivers a complete care tool that works the same whichever app they install, and the confidence that the plan they pay for is active.*<br><br>*This will be confirmed when a caregiver completes in the Flutter app the same flows as in the Kotlin app —sign-up with OTP or Google, care recipient profile, plan payment, health reports, safe zones and calls— and when a payment with a Stripe test card activates the subscription.*<br><br>**Métrica de cumplimiento:** la aplicación en Flutter implementa los siete Bounded Contexts de la aplicación en Kotlin conectados a los Web Services; un pago con una tarjeta de prueba de Stripe confirma la suscripción mediante el webhook `payment_intent.succeeded`; el historial de signos vitales se filtra por periodo, se exporta en PDF y se resume en el reporte semanal (US07, US19 y US24); y los 18 elementos del alcance quedan verificados contra sus criterios de aceptación (69 Story Points completados). |
+| Sprint 3 Velocity | 45 Story Points (velocidad prevista). El equipo tomó como referencia los 42 Story Points completados en el Sprint 2 con la misma dedicación de cinco integrantes. |
+| Sum of Story Points | 69 Story Points: 55 de User Stories, 3 de la Technical Story TS01, 3 del Spike SP02 y 8 del cierre de la Technical Story TS06. |
+
+Los elementos que conforman el alcance comprometido del Sprint 3 se presentan en la Tabla 4.98, en su orden de prioridad:
+
+<a id="tabla-4-98"></a>**Tabla 4.98.** User Stories, Technical Stories y Spikes comprometidos en el Sprint 3
+
+| # Orden | User Story Id | Título | Story Points | Bounded Context / Producto |
+|---|---|---|---|---|
+| 1 | US10 | Confirmación manual de estado de bienestar tras incidente | 3 | Emergency & Alerting |
+| 2 | US20 | Notificación de nivel crítico de batería en wearable | 2 | Emergency & Alerting |
+| 3 | US06 | Emisión y confirmación de recordatorios de medicación | 5 | Care Routines & Wellness |
+| 4 | US07 | Análisis comparativo y tendencias históricas de signos vitales | 5 | Health Monitoring |
+| 5 | US12 | Configuración y parametrización de niveles de alerta | 3 | Emergency & Alerting |
+| 6 | US19 | Exportación de reporte cronológico de telemetría médica | 3 | Health Monitoring |
+| 7 | US23 | Establecimiento de canal de comunicación directa | 5 | Mobility & Geofencing |
+| 8 | US24 | Consolidación y despacho de reporte semanal de salud | 3 | Health Monitoring |
+| 9 | US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | 5 | Mobility & Geofencing |
+| 10 | TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | 3 | Emergency & Alerting |
+| 11 | SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | 3 | Subscriptions |
+| 12 | US14 | Recordatorios programados para actividad física ligera | 2 | Care Routines & Wellness |
+| 13 | US17 | Estimación y registro de fases de sueño | 5 | Care Routines & Wellness |
+| 14 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Emergency & Alerting |
+| 15 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Care Routines & Wellness |
+| 16 | US27 | Detección de inactividad física prolongada | 5 | Care Routines & Wellness |
+| 17 | US29 | Previsión de agotamiento de stock y pedidos de medicinas | 5 | Care Routines & Wellness |
+| 18 | TS06 | Implementación de la aplicación móvil en Flutter (cierre) | 8 | Mobile App (Flutter) |
+| | | **Total** | **69** | |
+
+US13 no se incluye porque se completó durante el Sprint 2 (sección 4.2.2.3). El alcance comprometido supera en 24 Story Points la velocidad prevista. El equipo lo aceptó porque los Web Services y la versión en Kotlin de US06, US07, US23, US28 y de las User Stories de rutinas de bienestar se habían adelantado en el Sprint 2, de modo que la mayor parte del trabajo restante era su implementación en Flutter. La sección 4.2.3.6 compara la velocidad prevista con los puntos completados al cierre del Sprint.
+
+#### 4.2.3.2. Aspect Leaders and Collaborators
+
+Para el Sprint 3 el equipo mantuvo los aspectos funcionales del Sprint 2 y agregó tres: **Payments (Stripe)**, que comprende la integración de pagos con tarjeta en los Web Services y en las dos aplicaciones; **IoT Simulator**, que comprende la sincronización en vivo de las pulseras simuladas con los vínculos registrados en la plataforma; y **Validation & Videos**, que comprende las entrevistas de validación y los videos finales de la entrega. Como acuerdo de la retrospectiva, el aspecto **Testing & QA** pasó a ser liderado por Diego, que propuso reforzar la revisión antes de integrar. El aspecto UX/UI Design no se considera en este Sprint, porque las pantallas de Flutter replican los prototipos ya validados para la versión en Kotlin.
+
+La Leadership-and-Collaboration Matrix (LACX) de la Tabla 4.99 indica el líder (L) y los colaboradores (C) de cada aspecto.
+
+<a id="tabla-4-99"></a>**Tabla 4.99.** Leadership-and-Collaboration Matrix del Sprint 3
+
+| Team Member (Last Name, First Name) | GitHub Username | Health Monitoring | Emergency & Alerting | Mobility & Geofencing | Care Routines & Wellness | IAM | Profile & Subscriptions | Payments (Stripe) | Mobile App (Flutter) | IoT Simulator | Testing & QA | Validation & Videos |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Azama Fukuda, Juan Pablo | Llummo | L | C | C | C | L | C | C | L | L | C | C |
+| Mechan Montenegro, Luciana Carolina | luuu6 | C | C | C | L | C | C | C | C | C | C | C |
+| Luis Miranda, Diego Andres | Andrewdmr | C | C | L | C | C | C | C | C | C | L | C |
+| López Monroy, Rodrigo Alfredo | rodrigolopezu | C | L | C | C | C | C | C | C | C | C | L |
+| Sanchez Cuadrado, Juan Antonio | JuanASC05 | C | C | C | C | C | L | L | C | C | C | C |
+
+#### 4.2.3.3. Sprint Backlog 3
+
+El objetivo del Sprint 3 es entregar la versión final de Guardian+, con las dos aplicaciones móviles completas y el pago de la suscripción con tarjeta. Para lograrlo, el equipo organizó el trabajo en la lista *Sprint-Backlog-tb2* de ClickUp, con una tarea por cada User Story, Technical Story y Spike comprometido, una tarea por cada Bounded Context que faltaba en Flutter y las tareas de documentación, validación y videos de la entrega. La Figura 4.33 muestra el tablero durante el Sprint.
+
+<a id="figura-4-33"></a>**Figura 4.33.** Tablero del Sprint 3 en ClickUp
+
+![sprint-3-board](../assets/images/chatper4/sprint3/sprint-3-board.png)
+
+La Tabla 4.100 detalla las tareas del Sprint 3. Las tareas TA-19 (TS02) y TA-20 (SP01) se cancelaron durante el Sprint, porque la ingesta por lotes de la telemetría ya se había implementado con US21 y el protocolo MQTT se adoptó desde el Sprint 1, por lo que no se incluyen en la tabla.
+
+<a id="tabla-4-100"></a>**Tabla 4.100.** Sprint Backlog 3
+
+| Sprint # | Sprint 3 | | | | | | |
+|---|---|---|---|---|---|---|---|
+| **User Story Id** | **User Story Title** | **Work-Item / Task Id** | **Work-Item / Task Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| — | — | TA-00 | Sprint Planning 3 meeting | Revisar los resultados y la retroalimentación del Sprint 2, registrar la retrospectiva y seleccionar los elementos del Sprint 3. | 2 | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo / Luis Miranda, Diego Andres / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | Done |
+| US07 | Análisis comparativo y tendencias históricas de signos vitales | TA-01 | US07 - Análisis comparativo y tendencias históricas de signos vitales | Filtrar el historial por periodo y signo vital y mostrar su tendencia en la aplicación en Flutter. | 8 | Azama Fukuda, Juan Pablo | Done |
+| US19 | Exportación de reporte cronológico de telemetría médica | TA-02 | US19 - Exportación de reporte cronológico de telemetría médica | Exportar el historial de signos vitales del periodo elegido en un PDF y compartirlo desde el teléfono. | 6 | Azama Fukuda, Juan Pablo | Done |
+| US24 | Consolidación y despacho de reporte semanal de salud | TA-03 | US24 - Consolidación y despacho de reporte semanal de salud | Mostrar el reporte semanal con el resumen de cada signo vital y sus alertas. | 6 | Azama Fukuda, Juan Pablo | Done |
+| US10 | Confirmación manual de estado de bienestar tras incidente | TA-04 | US10 - Confirmación manual de estado de bienestar tras incidente | Avisar a los cuidadores cuando la caída se descarta desde la pulsera. | 6 | López Monroy, Rodrigo Alfredo | Done |
+| US12 | Configuración y parametrización de niveles de alerta | TA-05 | US12 - Configuración y parametrización de niveles de alerta | Configurar los canales y el nivel de las alertas de la persona bajo cuidado desde las dos aplicaciones. | 6 | López Monroy, Rodrigo Alfredo | Done |
+| US20 | Notificación de nivel crítico de batería en wearable | TA-06 | US20 - Notificación de nivel crítico de batería en wearable | Avisar al cuidador cuando la batería de la pulsera baje del 20 % y del 5 %. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| US22 | Silenciamiento de alertas no críticas en el Care Circle | TA-07 | US22 - Silenciamiento de alertas no críticas en el Care Circle | Activar y desactivar el modo silencioso, que mantiene solo las alertas críticas. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| US06 | Emisión y confirmación de recordatorios de medicación | TA-08 | US06 - Emisión y confirmación de recordatorios de medicación | Programar, confirmar y marcar como omitidos los recordatorios de medicación, con el tiempo de reemisión de la política de rutinas. | 8 | Mechan Montenegro, Luciana Carolina | Done |
+| — | — | TA-09 | Sincronización en vivo de las pulseras con el IoT Simulator | Publicar en el broker los vínculos y desvínculos de pulseras para que el IoT Simulator los siga sin reiniciarse. | 8 | Azama Fukuda, Juan Pablo | Done |
+| US23 | Establecimiento de canal de comunicación directa | TA-10 | US23 - Establecimiento de canal de comunicación directa | Iniciar llamadas con la pulsera y registrar las no atendidas desde la aplicación en Flutter. | 8 | Luis Miranda, Diego Andres | Done |
+| US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | TA-11 | US28 - Delimitación y monitoreo perimetral mediante geocercas múltiples | Administrar las zonas seguras en el mapa y monitorear el perímetro desde la aplicación en Flutter. | 10 | Luis Miranda, Diego Andres | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-12 | Flutter - IAM bounded context | Conectar el registro, la verificación del correo, el inicio de sesión con OTP o Google y la recuperación de contraseña a IAM. | 16 | Sanchez Cuadrado, Juan Antonio / Azama Fukuda, Juan Pablo | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-13 | Flutter - Mobility & Geofencing bounded context | Implementar la ubicación, las zonas seguras, el monitoreo perimetral y las llamadas con la pulsera. | 16 | Luis Miranda, Diego Andres | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-14 | Flutter - Profile & Subscriptions bounded contexts | Implementar el perfil, las preferencias de idioma y accesibilidad, el onboarding y el estado de la suscripción. | 12 | Sanchez Cuadrado, Juan Antonio | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-15 | Flutter - Emergency incidents & SOS screens | Mostrar en el detalle de la alerta los signos vitales y la ubicación del incidente, en español e inglés. | 10 | López Monroy, Rodrigo Alfredo | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-16 | Flutter - Care Routines & Wellness | Completar las pantallas de rutinas con sus políticas y traducirlas al español y al inglés. | 12 | Mechan Montenegro, Luciana Carolina | Done |
+| TS06 | Implementación de la aplicación móvil en Flutter | TA-17 | Flutter - Health Monitoring reports | Implementar los reportes de salud y desvincular la pulsera desde su detalle. | 10 | Azama Fukuda, Juan Pablo | Done |
+| TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | TA-18 | TS01 - Endpoint RESTful para consulta y filtrado de incidentes | Paginar y filtrar los incidentes por persona, tipo de evento, severidad y rango de fechas. | 6 | Sanchez Cuadrado, Juan Antonio | Done |
+| SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | TA-21 | SP02 - Investigación de pasarela de pagos y cobro recurrente | Comparar los flujos de Stripe y probar en modo de prueba el pago con PaymentIntent y su webhook. | 8 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-22 | Stripe payments in Web Services | Exponer el catálogo de planes, iniciar el pago y la renovación con Stripe y procesar sus webhooks sin duplicar eventos. | 12 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-23 | Stripe payments in the mobile apps | Pagar los planes y las renovaciones con la PaymentSheet de Stripe en las aplicaciones en Kotlin y Flutter. | 10 | Azama Fukuda, Juan Pablo / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-24 | Landing Page deployed (final version) | Verificar la versión final del Landing Page publicada en Cloudflare Pages y sus enlaces a los videos. | 2 | Mechan Montenegro, Luciana Carolina | Done |
+| US14 | Recordatorios programados para actividad física ligera | TA-25 | US14 - Recordatorios programados para actividad física ligera | Mostrar y configurar los recordatorios de actividad ligera en la aplicación en Flutter. | 4 | Mechan Montenegro, Luciana Carolina | Done |
+| US17 | Estimación y registro de fases de sueño | TA-26 | US17 - Estimación y registro de fases de sueño | Registrar las noches de sueño de la persona bajo cuidado con sus interrupciones. | 6 | Mechan Montenegro, Luciana Carolina | Done |
+| US26 | Recordatorios periódicos de hidratación y pausas activas | TA-27 | US26 - Recordatorios periódicos de hidratación y pausas activas | Configurar el plan de hidratación y su intervalo, respetando las horas de sueño. | 4 | Mechan Montenegro, Luciana Carolina | Done |
+| US27 | Detección de inactividad física prolongada | TA-28 | US27 - Detección de inactividad física prolongada | Configurar el umbral de inactividad y mostrar la actividad reciente. | 6 | Mechan Montenegro, Luciana Carolina | Done |
+| — | — | TA-29 | CH4.2.3.1-3 - Sprint 3 Planning, Aspect Leaders & Sprint Backlog | Redactar la planificación, la matriz de líderes y el Sprint Backlog del Sprint 3. | 3 | Azama Fukuda, Juan Pablo | Done |
+| — | — | TA-30 | CH4.2.3.4 - Development Evidence for Sprint 3 | Registrar los commits de implementación de cada repositorio. | 2 | Luis Miranda, Diego Andres | Done |
+| — | — | TA-31 | CH4.2.3.5 - Testing Suite Evidence for Sprint 3 | Registrar las pruebas agregadas y su ejecución. | 2 | Luis Miranda, Diego Andres | Done |
+| — | — | TA-32 | CH4.2.3.6 - Execution Evidence for Sprint 3 | Resumir lo alcanzado y las funcionalidades de cada aplicación. | 2 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-33 | CH4.2.3.7 - Services Documentation Evidence for Sprint 3 | Documentar los endpoints agregados en el Sprint. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-34 | CH4.2.3.8 - Software Deployment Evidence for Sprint 3 | Registrar las variables y los pasos del despliegue del Sprint. | 2 | Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-35 | CH4.2.3.9 - Team Collaboration Insights for Sprint 3 | Registrar e interpretar las analíticas de colaboración de los repositorios. | 1 | Azama Fukuda, Juan Pablo | Done |
+| US29 | Previsión de agotamiento de stock y pedidos de medicinas | TA-36 | US29 - Previsión de agotamiento de stock y pedidos de medicinas | Calcular los días completos de suministro y avisar antes de que se agote el stock. | 6 | Mechan Montenegro, Luciana Carolina | Done |
+| — | — | TA-37 | Validation interviews | Realizar las sesiones de validación de la versión final de las aplicaciones. | 6 | Azama Fukuda, Juan Pablo / Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo / Mechan Montenegro, Luciana Carolina / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-38 | App Validation Video | Grabar la versión final del video de validación de la aplicación. | 4 | López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-39 | Video About-the-Product and About-the-Team | Grabar las versiones finales de los videos del producto y del equipo. | 4 | Azama Fukuda, Juan Pablo / López Monroy, Rodrigo Alfredo | Done |
+| — | — | TA-40 | Student Outcome and Version Registry | Completar el Student Outcome del TB2 y registrar la versión del informe. | 2 | Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo / Sanchez Cuadrado, Juan Antonio | Done |
+| — | — | TA-41 | Conclusions and recommendations | Actualizar las conclusiones y recomendaciones con los resultados del Sprint 3. | 2 | Mechan Montenegro, Luciana Carolina | Done |
+
 ## 4.3. Validation Interviews
 
 En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
@@ -2591,15 +2722,15 @@ Para cada tarea se registra si el participante la completó sin ayuda, con ayuda
 
 A continuación se presenta el registro de las entrevistas de validación del Landing Page, incluyendo la ficha de cada entrevistado, la captura de pantalla correspondiente y el análisis de sus respuestas.
 
-El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.32 muestra una captura del video.
+El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.34 muestra una captura del video.
 
-<a id="figura-4-32"></a>**Figura 4.32.** Video de las entrevistas de validación del Landing Page
+<a id="figura-4-34"></a>**Figura 4.34.** Video de las entrevistas de validación del Landing Page
 
 ![Video de las entrevistas de validación](../assets/images/chatper4/validation-interviews/validation-interviews-video.png)
 
-La Tabla 4.97 presenta el enlace al video de las entrevistas de validación.
+La Tabla 4.101 presenta el enlace al video de las entrevistas de validación.
 
-<a id="tabla-4-97"></a>**Tabla 4.97.** Video de las entrevistas de validación
+<a id="tabla-4-101"></a>**Tabla 4.101.** Video de las entrevistas de validación
 
 | Recurso | Enlace |
 |---|---|
@@ -2611,9 +2742,9 @@ La Tabla 4.97 presenta el enlace al video de las entrevistas de validación.
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b843_upc_edu_pe/IQBKYPpWt5CVTKNKT1KQHr26Aaz4_Jr5SuOov7l5OLCPyUE?e=EdUJcA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.98 presenta los datos de la entrevistada.
+La Tabla 4.102 presenta los datos de la entrevistada.
 
-<a id="tabla-4-98"></a>**Tabla 4.98.** Datos de la entrevista de validación a Rocio Alvarado
+<a id="tabla-4-102"></a>**Tabla 4.102.** Datos de la entrevista de validación a Rocio Alvarado
 
 | Campo | Valor |
 |---|---|
@@ -2621,9 +2752,9 @@ La Tabla 4.98 presenta los datos de la entrevistada.
 | Edad | 22 |
 | Distrito | Jesus María |
 
-La Figura 4.33 muestra una captura de la entrevista de validación a Rocio Alvarado.
+La Figura 4.35 muestra una captura de la entrevista de validación a Rocio Alvarado.
 
-<a id="figura-4-33"></a>**Figura 4.33.** Captura de la entrevista de validación a Rocio Alvarado
+<a id="figura-4-35"></a>**Figura 4.35.** Captura de la entrevista de validación a Rocio Alvarado
 
 ![Captura Entrevista Validación Familiar 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_1.png)
 
@@ -2635,9 +2766,9 @@ Sobre el resto de secciones, indicó que la pantalla de Inicio de la app refleja
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQABOx69dgUqQJVteesEI7SjAdyRmsIZdNLA461ekIXLgtg?e=7FNzjH)
 
-La Tabla 4.99 presenta los datos del entrevistado.
+La Tabla 4.103 presenta los datos del entrevistado.
 
-<a id="tabla-4-99"></a>**Tabla 4.99.** Datos de la entrevista de validación a Junior Antenor
+<a id="tabla-4-103"></a>**Tabla 4.103.** Datos de la entrevista de validación a Junior Antenor
 
 | Campo | Valor |
 |---|---|
@@ -2645,9 +2776,9 @@ La Tabla 4.99 presenta los datos del entrevistado.
 | Edad | 33 |
 | Distrito | San Juan Bautista |
 
-La Figura 4.34 muestra una captura de la entrevista de validación a Junior Antenor.
+La Figura 4.36 muestra una captura de la entrevista de validación a Junior Antenor.
 
-<a id="figura-4-34"></a>**Figura 4.34.** Captura de la entrevista de validación a Junior Antenor
+<a id="figura-4-36"></a>**Figura 4.36.** Captura de la entrevista de validación a Junior Antenor
 
 ![Captura Entrevista Validación Familiar 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_2.png)
 
@@ -2660,9 +2791,9 @@ La Figura 4.34 muestra una captura de la entrevista de validación a Junior Ante
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQD8oJT2Z8TpSoJBUXSMSMGhAfeo7eDVGKMqM2Pu5ygx8Ys?e=Uh9lJl&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.100 presenta los datos de la entrevistada.
+La Tabla 4.104 presenta los datos de la entrevistada.
 
-<a id="tabla-4-100"></a>**Tabla 4.100.** Datos de la entrevista de validación a Roxana Paola Diana
+<a id="tabla-4-104"></a>**Tabla 4.104.** Datos de la entrevista de validación a Roxana Paola Diana
 
 | Campo | Valor |
 |---|---|
@@ -2670,9 +2801,9 @@ La Tabla 4.100 presenta los datos de la entrevistada.
 | Edad | 39 |
 | Distrito | Surco |
 
-La Figura 4.35 muestra una captura de la entrevista de validación a Roxana Paola Diana.
+La Figura 4.37 muestra una captura de la entrevista de validación a Roxana Paola Diana.
 
-<a id="figura-4-35"></a>**Figura 4.35.** Captura de la entrevista de validación a Roxana Paola Diana
+<a id="figura-4-37"></a>**Figura 4.37.** Captura de la entrevista de validación a Roxana Paola Diana
 
 ![Captura Entrevista Validación Cuidador 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_1.png)
 
@@ -2682,9 +2813,9 @@ La Figura 4.35 muestra una captura de la entrevista de validación a Roxana Paol
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319404_upc_edu_pe/IQDoaeLwjz7pRrzg8-g7O6AzAdLOTQcjJpGE6qaMDAqHBEg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=5m6P3a)
 
-La Tabla 4.101 presenta los datos del entrevistado.
+La Tabla 4.105 presenta los datos del entrevistado.
 
-<a id="tabla-4-101"></a>**Tabla 4.101.** Datos de la entrevista de validación a Piero Segurda Cardenas
+<a id="tabla-4-105"></a>**Tabla 4.105.** Datos de la entrevista de validación a Piero Segurda Cardenas
 
 | Campo | Valor |
 |---|---|
@@ -2692,9 +2823,9 @@ La Tabla 4.101 presenta los datos del entrevistado.
 | Edad | 20 |
 | Distrito | Callao |
 
-La Figura 4.36 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
+La Figura 4.38 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
 
-<a id="figura-4-36"></a>**Figura 4.36.** Captura de la entrevista de validación a Piero Segurda Cardenas
+<a id="figura-4-38"></a>**Figura 4.38.** Captura de la entrevista de validación a Piero Segurda Cardenas
 
 ![Captura Entrevista Validación Cuidador 2](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_2.png)
 
@@ -2704,9 +2835,9 @@ La Figura 4.36 muestra una captura de la entrevista de validación a Piero Segur
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQB7Nk6PrMXqS5-kBKUcezySARYOt3pUCZya8d1mWq2jZBE?e=0Sqbtb)
 
-La Tabla 4.102 presenta los datos de la entrevistada.
+La Tabla 4.106 presenta los datos de la entrevistada.
 
-<a id="tabla-4-102"></a>**Tabla 4.102.** Datos de la entrevista de validación a Gabriela Cuadros
+<a id="tabla-4-106"></a>**Tabla 4.106.** Datos de la entrevista de validación a Gabriela Cuadros
 
 | Campo | Valor |
 |---|---|
@@ -2714,9 +2845,9 @@ La Tabla 4.102 presenta los datos de la entrevistada.
 | Edad | 21 |
 | Distrito | Santa Anita |
 
-La Figura 4.37 muestra una captura de la entrevista de validación a Gabriela Cuadros.
+La Figura 4.39 muestra una captura de la entrevista de validación a Gabriela Cuadros.
 
-<a id="figura-4-37"></a>**Figura 4.37.** Captura de la entrevista de validación a Gabriela Cuadros
+<a id="figura-4-39"></a>**Figura 4.39.** Captura de la entrevista de validación a Gabriela Cuadros
 
 ![Captura Entrevista Validación Cuidador 3](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_3.png)
 
@@ -2730,9 +2861,9 @@ A continuación se presenta el registro de la entrevista de validación de la ap
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en YouTube](https://youtu.be/X1aPOoKQ9yE)
 
-La Tabla 4.103 presenta los datos de la entrevistada.
+La Tabla 4.107 presenta los datos de la entrevistada.
 
-<a id="tabla-4-103"></a>**Tabla 4.103.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="tabla-4-107"></a>**Tabla 4.107.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 | Campo | Valor |
 |---|---|
@@ -2741,9 +2872,9 @@ La Tabla 4.103 presenta los datos de la entrevistada.
 | Distrito | Santiago de Surco |
 | Segmento | Familiares |
 
-La Figura 4.38 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
+La Figura 4.40 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
 
-<a id="figura-4-38"></a>**Figura 4.38.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="figura-4-40"></a>**Figura 4.40.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 ![Captura Entrevista Validación Aplicación Móvil](../assets/images/chatper4/validation-interviews/entrevista_validacion_app_1.png)
 
@@ -2758,9 +2889,9 @@ La evaluación heurística se realizó sobre el prototipo de alta fidelidad de l
 #### UX Heuristics & Principles Evaluation
 **Usability - Inclusive Design - Information Architecture**
 
-La Tabla 4.104 presenta los datos generales de la evaluación.
+La Tabla 4.108 presenta los datos generales de la evaluación.
 
-<a id="tabla-4-104"></a>**Tabla 4.104.** Datos generales de la evaluación heurística
+<a id="tabla-4-108"></a>**Tabla 4.108.** Datos generales de la evaluación heurística
 
 | | |
 |---|---|
@@ -2792,9 +2923,9 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 **ESCALA DE SEVERIDAD:**
 
-La Tabla 4.105 define la escala de severidad utilizada.
+La Tabla 4.109 define la escala de severidad utilizada.
 
-<a id="tabla-4-105"></a>**Tabla 4.105.** Escala de severidad de la evaluación heurística
+<a id="tabla-4-109"></a>**Tabla 4.109.** Escala de severidad de la evaluación heurística
 
 | Nivel | Descripción |
 |---|---|
@@ -2806,9 +2937,9 @@ La Tabla 4.105 define la escala de severidad utilizada.
 
 **TABLA RESUMEN:**
 
-La Tabla 4.106 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
+La Tabla 4.110 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
 
-<a id="tabla-4-106"></a>**Tabla 4.106.** Resumen de problemas de la evaluación heurística
+<a id="tabla-4-110"></a>**Tabla 4.110.** Resumen de problemas de la evaluación heurística
 
 | # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado en Kotlin | Estado en Flutter |
 |---|---|---|---|---|---|
@@ -2827,17 +2958,17 @@ La Tabla 4.106 resume los problemas encontrados y su estado en la versión entre
 **Problema:**
 En las pantallas "Nueva toma", "Nueva cita" y "Nueva actividad" del módulo de Rutinas, los campos "Hora de la toma", "Fecha"/"Hora" y "Hora del aviso" se muestran como recuadros completamente vacíos, sin placeholder (ej. "14:00" o "HH:MM") ni un ícono de reloj/calendario que indique que son selectores. Esto contrasta con el formulario "Nuevo contacto de emergencia" del módulo de Alertas, que sí incluye placeholders claros (ej. "Ej. Carlos Rojas", "999 999 999"), evidenciando además una inconsistencia de patrones entre bounded contexts.
 
-Las Figuras 4.39 a 4.41 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
+Las Figuras 4.41 a 4.43 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
 
-<a id="figura-4-39"></a>**Figura 4.39.** Pantalla Nueva toma del módulo de Rutinas
+<a id="figura-4-41"></a>**Figura 4.41.** Pantalla Nueva toma del módulo de Rutinas
 
 ![Vista de nueva toma de medicamento](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-1.png)
 
-<a id="figura-4-40"></a>**Figura 4.40.** Pantalla Nueva cita del módulo de Rutinas
+<a id="figura-4-42"></a>**Figura 4.42.** Pantalla Nueva cita del módulo de Rutinas
 
 ![Vista de agendar nueva cita](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-2.png)
 
-<a id="figura-4-41"></a>**Figura 4.41.** Pantalla Nueva actividad del módulo de Rutinas
+<a id="figura-4-43"></a>**Figura 4.43.** Pantalla Nueva actividad del módulo de Rutinas
 
 ![Vista para registrar una nueva actividad](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-3.png)
 
@@ -2853,9 +2984,9 @@ Agregar placeholders con el formato esperado y un ícono reconocible de reloj/ca
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.42 muestra la pantalla Contactos de emergencia.
+En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.44 muestra la pantalla Contactos de emergencia.
 
-<a id="figura-4-42"></a>**Figura 4.42.** Pantalla Contactos de emergencia
+<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Contactos de emergencia
 
 ![Vista de contactos de emergencia](../assets/images/chatper4/heuristics-evaluations/emergency-contacts.png)
 
@@ -2872,9 +3003,9 @@ Agregar una alternativa accesible al drag-and-drop, como botones de flecha arrib
 **Heurística violada:** Usability - Reconocimiento antes que recuerdo
 
 **Problema:**
-En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.43 muestra el panel Buscar y filtrar del módulo de Salud.
+En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.45 muestra el panel Buscar y filtrar del módulo de Salud.
 
-<a id="figura-4-43"></a>**Figura 4.43.** Panel Buscar y filtrar del módulo de Salud
+<a id="figura-4-45"></a>**Figura 4.45.** Panel Buscar y filtrar del módulo de Salud
 
 ![Vista de buscar y filtrar del módulo de salud](../assets/images/chatper4/heuristics-evaluations/search-and-filter.png)
 
@@ -2891,9 +3022,9 @@ Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila 
 **Heurística violada:** Information Architecture - Organization Systems
 
 **Problema:**
-En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.44 muestra la pantalla Exportar expediente.
+En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.46 muestra la pantalla Exportar expediente.
 
-<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Exportar expediente
+<a id="figura-4-46"></a>**Figura 4.46.** Pantalla Exportar expediente
 
 ![Vista de exportar expediente](../assets/images/chatper4/heuristics-evaluations/export-file.png)
 
@@ -2910,9 +3041,9 @@ Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 dí
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.45 muestra la pantalla Sueño del módulo de Rutinas.
+En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.47 muestra la pantalla Sueño del módulo de Rutinas.
 
-<a id="figura-4-45"></a>**Figura 4.45.** Pantalla Sueño del módulo de Rutinas
+<a id="figura-4-47"></a>**Figura 4.47.** Pantalla Sueño del módulo de Rutinas
 
 ![Vista de registro del sueño](../assets/images/chatper4/heuristics-evaluations/sleep-record.png)
 
@@ -2949,15 +3080,15 @@ A partir de estos resultados, el equipo plantea las siguientes recomendaciones p
 
 ## Video About-the-Product
 
-El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.46 muestra una captura del video.
+El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.48 muestra una captura del video.
 
-<a id="figura-4-46"></a>**Figura 4.46.** Video About-the-Product de Guardian+
+<a id="figura-4-48"></a>**Figura 4.48.** Video About-the-Product de Guardian+
 
 ![Video About-the-Product](../assets/images/chatper4/about-the-product/about-the-product-video.png)
 
-La Tabla 4.107 presenta el enlace al video.
+La Tabla 4.111 presenta el enlace al video.
 
-<a id="tabla-4-107"></a>**Tabla 4.107.** Video About-the-Product
+<a id="tabla-4-111"></a>**Tabla 4.111.** Video About-the-Product
 
 | Recurso | Enlace |
 |---|---|
@@ -2967,9 +3098,9 @@ La Tabla 4.107 presenta el enlace al video.
 
 El video About-the-Team resume el proceso de trabajo del equipo Healthify en los Sprints 1 y 2 de Guardian+. Con narración en off y capturas de las sesiones de trabajo del equipo, muestra la investigación con Lean UX y Needfinding, el EventStorming con el que se definieron los Bounded Contexts, las reuniones de Sprint Planning, el diseño en Figma, el desarrollo de la aplicación móvil y la sesión de QA al cierre del Sprint 1. Al final, cuatro integrantes del equipo presentan su testimonio ante cámara. El video dura 6 minutos y 39 segundos y corresponde a su primera versión.
 
-La Tabla 4.108 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
+La Tabla 4.112 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
 
-<a id="tabla-4-108"></a>**Tabla 4.108.** Pauta de secuencias del video About-the-Team
+<a id="tabla-4-112"></a>**Tabla 4.112.** Pauta de secuencias del video About-the-Team
 
 | Inicio | Sección |
 |---|---|
@@ -2984,15 +3115,15 @@ La Tabla 4.108 presenta la pauta de secuencias del video, con el tiempo de inici
 | 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
 | 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
 
-La Figura 4.47 muestra un cuadro del video, durante la sesión de QA del equipo.
+La Figura 4.49 muestra un cuadro del video, durante la sesión de QA del equipo.
 
-<a id="figura-4-47"></a>**Figura 4.47.** Video About-the-Team de Guardian+
+<a id="figura-4-49"></a>**Figura 4.49.** Video About-the-Team de Guardian+
 
 ![Video About-the-Team](../assets/images/chatper4/about-the-team/about-the-team-video.png)
 
-La Tabla 4.109 presenta el enlace al video publicado en Microsoft Stream.
+La Tabla 4.113 presenta el enlace al video publicado en Microsoft Stream.
 
-<a id="tabla-4-109"></a>**Tabla 4.109.** Video About-the-Team
+<a id="tabla-4-113"></a>**Tabla 4.113.** Video About-the-Team
 
 | Recurso | Enlace |
 |---|---|
