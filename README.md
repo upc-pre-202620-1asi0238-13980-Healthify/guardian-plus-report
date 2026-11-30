@@ -3053,7 +3053,7 @@ Asimismo, el artefacto permite mantener trazabilidad con las User Stories del Pr
 
 El Product Backlog se construyó a partir de las 33 User Stories definidas en la sección 2.4.1, ordenadas según el valor que cada una aporta al negocio. Bajo ese criterio, las historias con mayor valor de negocio son las de detección y respuesta ante emergencias (EP03) y localización (EP04), pues constituyen la propuesta de valor central de Guardian+ ("lazo de cuidado" bidireccional ante situaciones críticas); les siguen el monitoreo de salud en tiempo real (EP01) y, después, recordatorios, reportes y comunicación (EP02). Las historias del sitio web estático o Landing Page (EP05) se incorporan desde el primer sprint, en un frente de trabajo paralelo al del aplicativo móvil, ya que son necesarias tempranamente para la difusión de la propuesta de valor y la adquisición de usuarios.
 
-La estimación de esfuerzo se realizó con Story Points en escala de Fibonacci, en función de la complejidad técnica y del número de escenarios de aceptación de cada historia, utilizando ClickUp como herramienta de gestión del Product Backlog. Al cierre del Sprint 2 se agregaron al Product Backlog las Technical Stories TS03 a TS06 (Tablas 2.48 a 2.51), que registran el trabajo técnico que el Sprint 2 incluyó fuera de las User Stories: los Bounded Contexts IAM, Profile y Subscriptions y la implementación de la aplicación en Flutter. Su estimación usa la misma escala que las User Stories. La Tabla 2.54 presenta el Product Backlog priorizado.
+La estimación de esfuerzo se realizó con Story Points en escala de Fibonacci, en función de la complejidad técnica y del número de escenarios de aceptación de cada historia, utilizando ClickUp como herramienta de gestión del Product Backlog. Al cierre del Sprint 2 se agregaron al Product Backlog las Technical Stories TS03 a TS06 (Tablas 2.48 a 2.51), que registran el trabajo técnico que el Sprint 2 incluyó fuera de las User Stories: los Bounded Contexts IAM, Profile y Subscriptions y la implementación de la aplicación en Flutter. Su estimación usa la misma escala que las User Stories. Al planificar el Sprint 3, último Sprint del proyecto, se incorporaron a ese Sprint la Technical Story TS01 y el Spike SP02, y las User Stories que estaban asignadas a un Sprint 4, ya que sus Web Services y su versión en Kotlin se habían adelantado en el Sprint 2. La Technical Story TS02 y el Spike SP01 no se registran como elementos aparte, porque la ingesta por lotes se implementó junto con US21 y el protocolo MQTT se adoptó desde el Sprint 1. La Tabla 2.54 presenta el Product Backlog priorizado.
 
 
 <a id="tabla-2-54"></a>**Tabla 2.54.** Product Backlog de Guardian+
@@ -3091,12 +3091,14 @@ La estimación de esfuerzo se realizó con Story Points en escala de Fibonacci, 
 | 29 | US23 | Establecimiento de canal de comunicación directa | 5 | Sprint 3 |
 | 30 | US24 | Consolidación y despacho de reporte semanal de salud | 3 | Sprint 3 |
 | 31 | US28 | Delimitación y monitoreo perimetral mediante geocercas múltiples | 5 | Sprint 3 |
-| 32 | US14 | Recordatorios programados para actividad física ligera | 2 | Sprint 4 |
-| 33 | US17 | Estimación y registro de fases de sueño | 5 | Sprint 4 |
-| 34 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Sprint 4 |
-| 35 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Sprint 4 |
-| 36 | US27 | Detección de inactividad física prolongada | 5 | Sprint 4 |
-| 37 | US29 | Previsión de agotamiento de stock y pedidos de medicinas | 5 | Sprint 4 |
+| 32 | TS01 | Endpoint RESTful para consulta y filtrado de incidentes y alertas | 3 | Sprint 3 |
+| 33 | SP02 | Investigación de pasarela de pagos y cobro recurrente de suscripciones con Stripe | 3 | Sprint 3 |
+| 34 | US14 | Recordatorios programados para actividad física ligera | 2 | Sprint 3 |
+| 35 | US17 | Estimación y registro de fases de sueño | 5 | Sprint 3 |
+| 36 | US22 | Silenciamiento de alertas no críticas en el Care Circle | 2 | Sprint 3 |
+| 37 | US26 | Recordatorios periódicos de hidratación y pausas activas | 2 | Sprint 3 |
+| 38 | US27 | Detección de inactividad física prolongada | 5 | Sprint 3 |
+| 39 | US29 | Previsión de agotamiento de stock y pedidos de medicinas | 5 | Sprint 3 |
 
 ## 2.5. Strategic-Level Domain-Driven Design
 
@@ -13858,7 +13860,7 @@ En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo,
 **Recomendación:**
 Usar colores con mayor contraste entre sí (ej. verde oscuro, celeste y naranja) o agregar un patrón/textura distinto a cada barra además del color, siguiendo WCAG 1.4.1 (no depender únicamente del color para transmitir información).
 
-**Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando se implementen las fases de sueño (US17, Sprint 4).
+**Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando se implementen las fases de sueño (US17).
 
 <div style="page-break-before: always; break-before: page;"></div>
 
