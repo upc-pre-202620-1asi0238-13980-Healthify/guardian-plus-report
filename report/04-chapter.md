@@ -2847,6 +2847,190 @@ El IoT Simulator se suscribe a los vínculos y desvínculos de pulseras que publ
 | [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `3e19ff2` | `feat(interfaces): follow wearable links and unlinks published by the backend` | 2026-11-30 |
 | [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `ad3554b` | `docs: explain how the simulator follows wearable links live` | 2026-11-30 |
 
+#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+En el Sprint 3 las pruebas automatizadas acompañaron a cada Pull Request de los Web Services, de la aplicación en Kotlin y, sobre todo, de la aplicación en Flutter, que pasó de 73 a 206 pruebas. Como acuerdo de la retrospectiva, antes de pedir la revisión de un Pull Request su autor ejecutó la suite completa del repositorio y una prueba manual de las pantallas en el emulador.
+
+Las pruebas siguen el patrón **Arrange - Act - Assert (AAA)** de los Sprints anteriores, con las mismas herramientas: **JUnit Jupiter**, **Mockito** y **MockMvc** en los Web Services, **JUnit 4** en la aplicación en Kotlin y **flutter_test** en la aplicación en Flutter, con el cliente HTTP reemplazado por respuestas simuladas.
+
+##### Unit Tests - Web Services
+
+La Tabla 4.112 resume las clases de prueba agregadas en el Sprint 3 en los Web Services.
+
+<a id="tabla-4-112"></a>**Tabla 4.112.** Pruebas agregadas en los Web Services en el Sprint 3
+
+| Bounded Context | Test Class | Tests | Behavior Verified |
+|---|---|---|---|
+| Subscriptions | `PlanQueryServiceImplTest`, `PlanControllerTest` | 7 | Consulta de los planes activos del catálogo y su respuesta HTTP. |
+| Subscriptions | `StripeWebhookServiceTest`, `StripeWebhookControllerTest` | 18 | Confirmación y rechazo del pago según el evento de Stripe, rechazo de una firma inválida y registro único de cada evento recibido. |
+| Subscriptions | `PaymentConfirmedHandlerTest`, `SubscriptionEntitlementLifecycleOrchestrationTest`, `SubscriptionPlanChangeRenewalServiceTest`, `SimulatedPaymentProviderAdapterTest`, `SimulatedRenewalPaymentFlowServiceTest`, `BillingSchedulerConsumerTest` | 12 | Activación de beneficios al confirmarse el pago, renovación tras un cambio de plan, flujo de pago simulado y ejecución programada de las renovaciones. |
+| Emergency & Alerting | `IncidentsControllerTa18Test` | 2 | Aplicación de los filtros y la paginación, y página vacía cuando ningún incidente coincide. |
+| Health Monitoring | `WearableDeviceSyncMessageTest` | 2 | Mensajes que se publican en el broker al vincular y desvincular una pulsera. |
+
+##### Unit Tests - Mobile Application
+
+La Tabla 4.113 resume las pruebas agregadas en las aplicaciones móviles.
+
+<a id="tabla-4-113"></a>**Tabla 4.113.** Pruebas agregadas en las aplicaciones móviles en el Sprint 3
+
+| Aplicación | Bounded Context | Test Class / File | Tests | Behavior Verified |
+|---|---|---|---|---|
+| Kotlin | Subscriptions | `PlanActionTest` | 8 | Acción disponible para cada plan según la suscripción vigente: contratar, cambiar, renovar o cancelar. |
+| Flutter | IAM | `register_view_model_test.dart`, `password_reset_view_models_test.dart`, `otp_verification_page_test.dart`, `sign_in_with_google_test.dart`, `auth_components_test.dart` | 26 | Registro con verificación del correo, recuperación de contraseña, pantalla OTP e inicio de sesión con Google. |
+| Flutter | Profile | `current_user_account_test.dart`, `profile_navigation_test.dart`, `sign_up_name_prefill_test.dart` | 10 | Cuenta con sesión iniciada, navegación al perfil y nombre del registro en el onboarding. |
+| Flutter | Subscriptions | `my_plan_view_model_test.dart`, `my_plan_page_test.dart` | 21 | Estado del plan, pago con la PaymentSheet, renovación y cancelación programada. |
+| Flutter | Mobility & Geofencing | `use_cases_test.dart`, `perimeter_monitor_test.dart`, `mobility_mappers_test.dart`, `call_page_test.dart` | 25 | Zonas seguras, monitoreo perimetral, lectura de las respuestas de la API y pantalla de llamada. |
+| Flutter | Emergency & Alerting | `alert_context_infrastructure_test.dart`, `alert_view_models_test.dart`, `alert_detail_state_test.dart`, `alert_pages_test.dart`, `alert_rules_test.dart`, `alert_infrastructure_test.dart`, `emergency_alerting_l10n_test.dart` | 48 | Contexto del incidente con signos vitales y ubicación, ViewModels y pantallas de alertas y textos en inglés. |
+| Flutter | Care Routines & Wellness | `routines_infrastructure_test.dart`, `routines_state_test.dart`, `care_routines_l10n_test.dart` | 24 | Repositorios de rutinas, estados de las pantallas y textos en los dos idiomas. |
+| Flutter | Health Monitoring | `vital_history_reports_test.dart`, `health_report_infrastructure_test.dart`, `health_report_labels_test.dart` | 11 | Filtro del historial por periodo, reportes de salud y sus etiquetas. |
+
+##### Testing Execution Evidence
+
+Las pruebas de la aplicación en Flutter se ejecutaron sobre la rama `develop` (commit `ced8215`):
+
+~~~bash
+flutter test
+~~~
+
+~~~text
+00:45 +206: All tests passed!
+~~~
+
+Las pruebas de la aplicación en Kotlin se ejecutaron sobre la rama `develop` (commit `ac24ab6`):
+
+~~~bash
+./gradlew testDebugUnitTest
+~~~
+
+La ejecución comprende **93 pruebas** en 22 clases, sin fallos, frente a las 77 del Sprint 2. En los Web Services, la rama `develop` pasó de 379 a 407 métodos de prueba, que el workflow `CI` ejecuta sobre PostgreSQL 17 en cada Pull Request, junto con los 21 escenarios de aceptación en Gherkin de Health Monitoring.
+
+##### Integration Tests and Acceptance Tests
+
+En los Web Services, `PlanControllerTest`, `StripeWebhookControllerTest` e `IncidentsControllerTa18Test` levantan la capa web con MockMvc y verifican los códigos HTTP y el cuerpo de las respuestas. Los escenarios de aceptación en Gherkin de los Sprints anteriores se mantienen en la suite, por lo que verifican que los cambios del Sprint 3 no alteraron el comportamiento ya entregado. En la aplicación en Flutter, las pruebas de páginas como `otp_verification_page_test.dart`, `my_plan_page_test.dart`, `alert_pages_test.dart` y `call_page_test.dart` recorren las pantallas con la API simulada.
+
+##### Testing Repository
+
+Las pruebas se mantienen en los mismos repositorios y rutas del Sprint 2, presentados en la Tabla 4.83.
+
+##### Testing Commits
+
+Los commits de la Tabla 4.114 contienen las pruebas automatizadas incorporadas durante el Sprint 3.
+
+<a id="tabla-4-114"></a>**Tabla 4.114.** Commits de las pruebas del Sprint 3
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/stripe-integration` | `99c6715` | `feat(subscriptions): integrate Stripe payments and webhooks` | — | `2026-11-20` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/subscription-plans-api` | `fdae055` | `feat(subscriptions): expose plan catalog and seed subscription plans` | — | `2026-11-25` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `fix/subscription-lifecycle` | `a62a84d` | `fix(subscriptions): harden lifecycle and Stripe payment idempotency` | — | `2026-11-26` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/incidents-api` | `bbc5d99` | `feat(emergency-alerting): add filtered incident query endpoint` | — | `2026-11-20` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform` | `feat/wearable-device-sync` | `1dddb42` | `test(health-monitoring): cover the wearable link change messages` | — | `2026-11-30` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app` | `feat/stripe-payments` | `1e44587` | `feat(subscriptions): request plans and payments from the platform` | — | `2026-11-30` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/mobilitygeofencing` | `76d02a3` | `feat(mobility-geofencing): add comprehensive unit tests for mobility mappers functionality` | — | `2026-11-19` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/mobilitygeofencing` | `e54926f` | `feat(mobility-geofencing): add unit tests for PerimeterMonitor functionality` | — | `2026-11-19` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/mobilitygeofencing` | `4b17077` | `feat(mobility-geofencing): add unit tests for StartCallUseCase and safe zone functionalities` | — | `2026-11-19` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `fix/correct-commit-authorship` | `43aa9f9` | `refactor(mobility): update call handling and improve test coverage for location and communication resources` | — | `2026-11-24` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/emergency-alerting-push-and-context` | `d4c38dc` | `test(emergency-alerting): cover the alert context repository and place names` | — | `2026-11-21` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/emergency-alerting-push-and-context` | `be80425` | `test(emergency-alerting): cover the alert screens in English` | — | `2026-11-21` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-register-otp-password-reset` | `dcafff4` | `test(auth): cover email masking and validation` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-register-otp-password-reset` | `ce12313` | `test(auth): cover the sign-up and password recovery view models` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-register-otp-password-reset` | `141d693` | `test(auth): cover the OTP verification screen` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-google-sign-in` | `09e865e` | `test(auth): cover the Google sign-in` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-google-sign-in` | `e5af9ae` | `test(auth): cover the sign-up with Google` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `fix/onboarding-prefill-sign-up-name` | `2c3f16c` | `test(profile): cover the sign-up name prefill` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/auth-current-user-account` | `eb6557e` | `test(profile): cover the signed-in account lookup` | — | `2026-11-28` |
+| `upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter` | `feat/care-routines-wellness-l10n` | `de0f902` | `test(care-routines): cover repositories, screen states and both languages` | — | `2026-11-28` |
+#### 4.2.3.6. Execution Evidence for Sprint Review
+
+Al cierre del Sprint 3, las dos aplicaciones móviles cubren los siete Bounded Contexts de Guardian+ conectados a los Web Services. La aplicación en Flutter, que al cierre del Sprint 2 tenía 18 de las 47 pantallas de la versión en Kotlin, tiene ahora 42 de las 48 pantallas de la rama `develop` de Kotlin (commit `ac24ab6`), es decir, un 88 %. En esta versión el usuario se registra y verifica su correo, inicia sesión con el código OTP o con Google, recupera su contraseña, registra a la persona bajo cuidado, consulta sus signos vitales y sus reportes, administra las zonas seguras y las rutinas, recibe el contexto de cada alerta y llama a la pulsera. En las dos aplicaciones el plan de suscripción se paga con una tarjeta de prueba de Stripe.
+
+De los 18 elementos comprometidos se completaron los 18, con 69 Story Points, frente a una velocidad prevista de 45 Story Points. La diferencia se explica porque los Web Services y la versión en Kotlin de varias de estas User Stories se habían adelantado en el Sprint 2, como se indicó en la sección 4.2.3.1. La Tabla 4.115 resume las funcionalidades disponibles en cada aplicación al cierre del Sprint.
+
+<a id="tabla-4-115"></a>**Tabla 4.115.** Funcionalidades de las aplicaciones móviles al cierre del Sprint 3
+
+| Bounded Context | Aplicación en Kotlin | Aplicación en Flutter |
+|---|---|---|
+| IAM | Registro con verificación del correo, inicio de sesión con OTP o Google y recuperación de contraseña. | Registro con verificación del correo, inicio de sesión con OTP o Google y recuperación de contraseña. |
+| Profile | Perfil, persona bajo cuidado, Care Circle, idioma y accesibilidad. | Perfil, onboarding de la persona bajo cuidado, Care Circle, idioma y accesibilidad. |
+| Subscriptions | Catálogo de planes, pago y renovación con la PaymentSheet de Stripe y cancelación programada. | Estado del plan, pago con la PaymentSheet de Stripe, renovación y cancelación programada. |
+| Health Monitoring | Signos vitales en vivo, historial, reporte semanal y exportación del reporte. | Signos vitales en vivo, historial con tendencia, reporte semanal, exportación en PDF y desvinculación de la pulsera. |
+| Emergency & Alerting | Alertas push, detalle con contexto, contactos de emergencia, configuración y modo silencioso. | Alertas e historial, detalle con signos vitales y ubicación, contactos de emergencia y configuración. |
+| Mobility & Geofencing | Ubicación, zonas seguras y llamadas con la pulsera. | Ubicación, historial de ubicaciones, zonas seguras en el mapa, monitoreo perimetral y llamadas con la pulsera. |
+| Care Routines & Wellness | Medicación, citas, stock, actividad, hidratación, inactividad y sueño. | Medicación, citas, stock, actividad, hidratación, inactividad y sueño, en español y en inglés. |
+
+#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+Los Web Services se documentan con OpenAPI mediante springdoc-openapi, del mismo modo que en los Sprints anteriores. En esta sección se presentan los endpoints agregados en el Sprint 3, publicados en [Swagger UI](https://guardian-plus-api.chilecentral.cloudapp.azure.com/swagger-ui/index.html).
+
+##### Subscriptions
+
+La Tabla 4.116 presenta los endpoints agregados en Subscriptions. El pago se realiza en dos pasos: el backend crea el PaymentIntent y entrega su `clientSecret`, y la aplicación lo usa para mostrar la PaymentSheet de Stripe. El resultado llega al backend por el webhook, no por la aplicación.
+
+<a id="tabla-4-116"></a>**Tabla 4.116.** Endpoints agregados en Subscriptions
+
+| Verbo | Endpoint | Acción | Parámetros | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/v1/subscriptions/plans` | Lista los planes activos del catálogo | — | 200 lista de `PlanResource` (`id`, `name`, `price`, `currency`, `billingCycle`, `requiresPayment`, `entitlementCodes`) |
+| POST | `/api/v1/subscriptions/{subscriptionId}/payment` | Inicia el pago de una suscripción pendiente | Path: `subscriptionId` | 200 `PaymentInitiationResource` (`provider`, `externalReference`, `status`, `clientSecret`) / 400 |
+| POST | `/api/v1/subscriptions/{subscriptionId}/renewal/payment` | Inicia el pago de la renovación | Path: `subscriptionId` | 200 `PaymentInitiationResource` / 400 |
+| POST | `/api/v1/webhooks/stripe` | Recibe los eventos de pago de Stripe | Header: `Stripe-Signature`. Body: evento de Stripe | 200 / 400 si la firma no es válida |
+
+##### Emergency & Alerting
+
+La Tabla 4.117 presenta el endpoint de consulta de incidentes de la Technical Story TS01.
+
+<a id="tabla-4-117"></a>**Tabla 4.117.** Endpoint agregado en Emergency & Alerting
+
+| Verbo | Endpoint | Acción | Parámetros | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/v1/incidents` | Lista los incidentes del más reciente al más antiguo | Query: `patientId`, `eventType`, `severity`, `from`, `to`, `page`, `size` | 200 página de incidentes / 400 / 401 |
+
+Los procesos del Sprint 3 que el sistema ejecuta sin un endpoint propio se detallan en la Tabla 4.118.
+
+<a id="tabla-4-118"></a>**Tabla 4.118.** Procesos de integración incorporados en el Sprint 3
+
+| Proceso | Componente | Descripción |
+|---|---|---|
+| Confirmación del pago | `StripeWebhookService` | Valida la firma del evento, confirma o rechaza el pago con `payment_intent.succeeded` o `payment_intent.payment_failed` y registra cada evento procesado para ignorar los repetidos. |
+| Aviso de caída descartada | `AlertDismissedEventHandler` | Cuando la persona descarta una caída desde la pulsera, notifica por push a los cuidadores activos que no es necesario acudir (US10). |
+| Sincronización de pulseras | `WearableDeviceSyncMqttPublisher` | Publica en los tópicos `guardian/devices/linked` y `guardian/devices/unlinked` cada vínculo o desvínculo de una pulsera, para que el IoT Simulator la agregue o la retire. |
+
+#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+En el Sprint 3 se actualizaron los Web Services desplegados en Microsoft Azure con las integraciones en `develop`, se configuró la cuenta de Stripe en modo de prueba y se prepararon las dos aplicaciones para usar su clave publicable. El Landing Page se mantiene con el despliegue del Sprint 1 (sección 4.2.1.8), porque no tuvo cambios funcionales.
+
+##### Web Services
+
+La Tabla 4.119 resume el despliegue de los Web Services al cierre del Sprint 3.
+
+<a id="tabla-4-119"></a>**Tabla 4.119.** Despliegue de los Web Services en el Sprint 3
+
+| Aspecto | Detalle |
+|---|---|
+| **Plataforma** | Microsoft Azure (suscripción Azure for Students), región Chile Central |
+| **URL pública** | [guardian-plus-api.chilecentral.cloudapp.azure.com](https://guardian-plus-api.chilecentral.cloudapp.azure.com/swagger-ui/index.html) |
+| **Repositorio** | [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) |
+| **Rama desplegada** | `develop` |
+| **Infraestructura** | Máquina virtual `guardian-plus-vm` y Azure Database for PostgreSQL `guardian-plus-db-54c33b`, sin cambios respecto del Sprint 2 |
+| **Variables agregadas al `.env`** | `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER`, `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET` |
+| **Variables modificadas** | `IAM_EMAIL_SENDER`, con el remitente `no-reply@healthify.abrdns.com` |
+
+El despliegue se realizó en los pasos de la Tabla 4.120:
+
+<a id="tabla-4-120"></a>**Tabla 4.120.** Pasos del despliegue del Sprint 3
+
+| Step | Acción | Resultado |
+|---|---|---|
+| **1** | Creación de la cuenta de Stripe del equipo en modo de prueba y obtención de su clave secreta y su clave publicable. | Pagos con tarjetas de prueba sin cargos reales. |
+| **2** | Registro en el dashboard de Stripe del endpoint `/api/v1/webhooks/stripe` de la API publicada, con los eventos `payment_intent.succeeded` y `payment_intent.payment_failed`, y obtención de su secreto de firma. | Stripe notifica a la API el resultado de cada pago. |
+| **3** | Registro en el `.env` de la máquina virtual de `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER=stripe`, `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET`. | La API publicada usa Stripe en lugar del flujo de pago simulado. |
+| **4** | Autenticación del dominio `healthify.abrdns.com` en Brevo y actualización de `IAM_EMAIL_SENDER`. | Los correos de verificación y los códigos OTP se envían desde el dominio del equipo. |
+| **5** | Integración en `develop` del catálogo de planes, de Stripe y de la sincronización de pulseras, publicadas por el workflow `Deploy`. | Los endpoints de la Tabla 4.116 quedan disponibles en Swagger UI. |
+
+##### Mobile Application
+
+La clave publicable de Stripe se configura fuera del repositorio en las dos aplicaciones: en Kotlin, en `local.properties` mediante `stripe.publishable.key`, y en Flutter, en un archivo local de definiciones que se pasa al compilar. Así, cada integrante compila con la clave de prueba del equipo sin publicarla en GitHub. Las notificaciones push siguen usando el proyecto de Firebase `guardian-plus-1f1dd` configurado en el Sprint 2.
+
 ## 4.3. Validation Interviews
 
 En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
@@ -2911,9 +3095,9 @@ El video de las entrevistas de validación del Landing Page se encuentra publica
 
 ![Video de las entrevistas de validación](../assets/images/chatper4/validation-interviews/validation-interviews-video.png)
 
-La Tabla 4.112 presenta el enlace al video de las entrevistas de validación.
+La Tabla 4.121 presenta el enlace al video de las entrevistas de validación.
 
-<a id="tabla-4-112"></a>**Tabla 4.112.** Video de las entrevistas de validación
+<a id="tabla-4-121"></a>**Tabla 4.121.** Video de las entrevistas de validación
 
 | Recurso | Enlace |
 |---|---|
@@ -2925,9 +3109,9 @@ La Tabla 4.112 presenta el enlace al video de las entrevistas de validación.
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b843_upc_edu_pe/IQBKYPpWt5CVTKNKT1KQHr26Aaz4_Jr5SuOov7l5OLCPyUE?e=EdUJcA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.113 presenta los datos de la entrevistada.
+La Tabla 4.122 presenta los datos de la entrevistada.
 
-<a id="tabla-4-113"></a>**Tabla 4.113.** Datos de la entrevista de validación a Rocio Alvarado
+<a id="tabla-4-122"></a>**Tabla 4.122.** Datos de la entrevista de validación a Rocio Alvarado
 
 | Campo | Valor |
 |---|---|
@@ -2949,9 +3133,9 @@ Sobre el resto de secciones, indicó que la pantalla de Inicio de la app refleja
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQABOx69dgUqQJVteesEI7SjAdyRmsIZdNLA461ekIXLgtg?e=7FNzjH)
 
-La Tabla 4.114 presenta los datos del entrevistado.
+La Tabla 4.123 presenta los datos del entrevistado.
 
-<a id="tabla-4-114"></a>**Tabla 4.114.** Datos de la entrevista de validación a Junior Antenor
+<a id="tabla-4-123"></a>**Tabla 4.123.** Datos de la entrevista de validación a Junior Antenor
 
 | Campo | Valor |
 |---|---|
@@ -2974,9 +3158,9 @@ La Figura 4.36 muestra una captura de la entrevista de validación a Junior Ante
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQD8oJT2Z8TpSoJBUXSMSMGhAfeo7eDVGKMqM2Pu5ygx8Ys?e=Uh9lJl&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.115 presenta los datos de la entrevistada.
+La Tabla 4.124 presenta los datos de la entrevistada.
 
-<a id="tabla-4-115"></a>**Tabla 4.115.** Datos de la entrevista de validación a Roxana Paola Diana
+<a id="tabla-4-124"></a>**Tabla 4.124.** Datos de la entrevista de validación a Roxana Paola Diana
 
 | Campo | Valor |
 |---|---|
@@ -2996,9 +3180,9 @@ La Figura 4.37 muestra una captura de la entrevista de validación a Roxana Paol
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319404_upc_edu_pe/IQDoaeLwjz7pRrzg8-g7O6AzAdLOTQcjJpGE6qaMDAqHBEg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=5m6P3a)
 
-La Tabla 4.116 presenta los datos del entrevistado.
+La Tabla 4.125 presenta los datos del entrevistado.
 
-<a id="tabla-4-116"></a>**Tabla 4.116.** Datos de la entrevista de validación a Piero Segurda Cardenas
+<a id="tabla-4-125"></a>**Tabla 4.125.** Datos de la entrevista de validación a Piero Segurda Cardenas
 
 | Campo | Valor |
 |---|---|
@@ -3018,9 +3202,9 @@ La Figura 4.38 muestra una captura de la entrevista de validación a Piero Segur
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQB7Nk6PrMXqS5-kBKUcezySARYOt3pUCZya8d1mWq2jZBE?e=0Sqbtb)
 
-La Tabla 4.117 presenta los datos de la entrevistada.
+La Tabla 4.126 presenta los datos de la entrevistada.
 
-<a id="tabla-4-117"></a>**Tabla 4.117.** Datos de la entrevista de validación a Gabriela Cuadros
+<a id="tabla-4-126"></a>**Tabla 4.126.** Datos de la entrevista de validación a Gabriela Cuadros
 
 | Campo | Valor |
 |---|---|
@@ -3044,9 +3228,9 @@ A continuación se presenta el registro de la entrevista de validación de la ap
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en YouTube](https://youtu.be/X1aPOoKQ9yE)
 
-La Tabla 4.118 presenta los datos de la entrevistada.
+La Tabla 4.127 presenta los datos de la entrevistada.
 
-<a id="tabla-4-118"></a>**Tabla 4.118.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 | Campo | Valor |
 |---|---|
@@ -3072,9 +3256,9 @@ La evaluación heurística se realizó sobre el prototipo de alta fidelidad de l
 #### UX Heuristics & Principles Evaluation
 **Usability - Inclusive Design - Information Architecture**
 
-La Tabla 4.119 presenta los datos generales de la evaluación.
+La Tabla 4.128 presenta los datos generales de la evaluación.
 
-<a id="tabla-4-119"></a>**Tabla 4.119.** Datos generales de la evaluación heurística
+<a id="tabla-4-128"></a>**Tabla 4.128.** Datos generales de la evaluación heurística
 
 | | |
 |---|---|
@@ -3106,9 +3290,9 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 **ESCALA DE SEVERIDAD:**
 
-La Tabla 4.120 define la escala de severidad utilizada.
+La Tabla 4.129 define la escala de severidad utilizada.
 
-<a id="tabla-4-120"></a>**Tabla 4.120.** Escala de severidad de la evaluación heurística
+<a id="tabla-4-129"></a>**Tabla 4.129.** Escala de severidad de la evaluación heurística
 
 | Nivel | Descripción |
 |---|---|
@@ -3120,9 +3304,9 @@ La Tabla 4.120 define la escala de severidad utilizada.
 
 **TABLA RESUMEN:**
 
-La Tabla 4.121 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
+La Tabla 4.130 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
 
-<a id="tabla-4-121"></a>**Tabla 4.121.** Resumen de problemas de la evaluación heurística
+<a id="tabla-4-130"></a>**Tabla 4.130.** Resumen de problemas de la evaluación heurística
 
 | # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado en Kotlin | Estado en Flutter |
 |---|---|---|---|---|---|
@@ -3269,9 +3453,9 @@ El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte d
 
 ![Video About-the-Product](../assets/images/chatper4/about-the-product/about-the-product-video.png)
 
-La Tabla 4.122 presenta el enlace al video.
+La Tabla 4.131 presenta el enlace al video.
 
-<a id="tabla-4-122"></a>**Tabla 4.122.** Video About-the-Product
+<a id="tabla-4-131"></a>**Tabla 4.131.** Video About-the-Product
 
 | Recurso | Enlace |
 |---|---|
@@ -3281,9 +3465,9 @@ La Tabla 4.122 presenta el enlace al video.
 
 El video About-the-Team resume el proceso de trabajo del equipo Healthify en los Sprints 1 y 2 de Guardian+. Con narración en off y capturas de las sesiones de trabajo del equipo, muestra la investigación con Lean UX y Needfinding, el EventStorming con el que se definieron los Bounded Contexts, las reuniones de Sprint Planning, el diseño en Figma, el desarrollo de la aplicación móvil y la sesión de QA al cierre del Sprint 1. Al final, cuatro integrantes del equipo presentan su testimonio ante cámara. El video dura 6 minutos y 39 segundos y corresponde a su primera versión.
 
-La Tabla 4.123 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
+La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
 
-<a id="tabla-4-123"></a>**Tabla 4.123.** Pauta de secuencias del video About-the-Team
+<a id="tabla-4-132"></a>**Tabla 4.132.** Pauta de secuencias del video About-the-Team
 
 | Inicio | Sección |
 |---|---|
@@ -3304,9 +3488,9 @@ La Figura 4.49 muestra un cuadro del video, durante la sesión de QA del equipo.
 
 ![Video About-the-Team](../assets/images/chatper4/about-the-team/about-the-team-video.png)
 
-La Tabla 4.124 presenta el enlace al video publicado en Microsoft Stream.
+La Tabla 4.133 presenta el enlace al video publicado en Microsoft Stream.
 
-<a id="tabla-4-124"></a>**Tabla 4.124.** Video About-the-Team
+<a id="tabla-4-133"></a>**Tabla 4.133.** Video About-the-Team
 
 | Recurso | Enlace |
 |---|---|
