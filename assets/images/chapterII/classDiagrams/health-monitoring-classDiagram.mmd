@@ -1,0 +1,179 @@
+---
+config:
+  theme: neutral
+  layout: elk
+  elk:
+    mergeEdges: true
+    nodePlacementStrategy: BRANDES_KOEPF
+  themeVariables:
+    fontFamily: Helvetica
+---
+classDiagram
+    direction TB
+
+    class VitalSign {
+        <<Aggregate Root>>
+        -VitalSignId id
+        -WearableDeviceId wearableDeviceId
+        -CareRecipientProfileId careRecipientProfileId
+        -VitalSignType vitalSignType
+        -VitalSignValue value
+        -Instant measuredAt
+        -Instant receivedAt
+        -Instant emittedAt
+        +VitalSign(DetectVitalSignsCommand)
+        +emit(Instant) void
+        +evaluateThresholds(Instant) boolean
+        +isEmitted() boolean
+    }
+
+    class WearableDevice {
+        <<Aggregate Root>>
+        -WearableDeviceId id
+        -CareRecipientProfileId careRecipientProfileId
+        -SerialNumber serialNumber
+        -DeviceType deviceType
+        -Instant linkedAt
+        -Instant createdAt
+        -Instant updatedAt
+        +WearableDevice(LinkWearableDeviceCommand)
+        +canReportFor(CareRecipientProfileId) boolean
+    }
+
+    class HealthReport {
+        <<Aggregate Root>>
+        -HealthReportId id
+        -CareRecipientProfileId careRecipientProfileId
+        -UserId generatedByUserId
+        -HealthReportType reportType
+        -DateRange period
+        -List~VitalSignSummary~ summaries
+        -Integer recurrentAnomaliesCount
+        -Instant generatedAt
+        +HealthReport(GenerateHealthReportCommand, List~VitalSign~)
+        +isClinicallyStable() boolean
+    }
+
+    class VitalSignSummary {
+        <<Entity>>
+        -Long id
+        -String metricType
+        -Double averageValue
+        -Double minValue
+        -Double maxValue
+        -Integer readingsCount
+        -Integer outOfRangeCount
+        -String stabilityIndex
+        +of(Long, VitalSignType, List~VitalSign~)$ VitalSignSummary
+        +isStable() boolean
+        +isRecurrent() boolean
+    }
+
+    class VitalSignType {
+        <<Enumeration>>
+        HR
+        BP_SYS
+        BP_DIA
+        SPO2
+        TEMP
+        RESP_RATE
+        -String displayName
+        -String unit
+        -VitalSignRange normalRange
+        -VitalSignRange physicalLimits
+        +fromCode(String)$ VitalSignType
+        +classify(VitalSignValue) ReadingClassification
+        +isPhysicallyPossible(VitalSignValue) boolean
+    }
+
+    class VitalSignRange {
+        <<Value Object>>
+        -BigDecimal minimum
+        -BigDecimal maximum
+        +classify(VitalSignValue) ReadingClassification
+        +contains(VitalSignValue) boolean
+        +encloses(VitalSignRange) boolean
+    }
+
+    class ReadingClassification {
+        <<Enumeration>>
+        BELOW_RANGE
+        WITHIN_RANGE
+        ABOVE_RANGE
+        +isOutOfRange() boolean
+    }
+
+    class VitalSignValue {
+        <<Value Object>>
+        -BigDecimal value
+    }
+
+    class SerialNumber {
+        <<Value Object>>
+        -String value
+    }
+
+    class DeviceType {
+        <<Enumeration>>
+        SMARTWATCH
+        WRISTBAND
+        PATCH
+    }
+
+    class HealthReportType {
+        <<Enumeration>>
+        ON_DEMAND
+        WEEKLY_AUTOMATIC
+    }
+
+    class DateRange {
+        <<Value Object>>
+        -LocalDate startDate
+        -LocalDate endDate
+        +contains(LocalDate) boolean
+    }
+
+    class VitalSignRepository {
+        <<Interface>>
+        +save(VitalSign) VitalSign
+        +saveAll(List~VitalSign~) List~VitalSign~
+        +findById(VitalSignId) Optional~VitalSign~
+        +findLatestByCareRecipientProfileIdAndVitalSignType(CareRecipientProfileId, VitalSignType) Optional~VitalSign~
+        +findRecentByCareRecipientProfileIdAndVitalSignType(CareRecipientProfileId, VitalSignType, int) List~VitalSign~
+        +findByCareRecipientProfileIdAndPeriod(CareRecipientProfileId, DateRange) List~VitalSign~
+        +existsByWearableDeviceIdAndVitalSignTypeAndMeasuredAt(WearableDeviceId, VitalSignType, Instant) boolean
+    }
+
+    class WearableDeviceRepository {
+        <<Interface>>
+        +save(WearableDevice) WearableDevice
+        +findById(WearableDeviceId) Optional~WearableDevice~
+        +findByCareRecipientProfileId(CareRecipientProfileId) List~WearableDevice~
+        +findBySerialNumber(SerialNumber) Optional~WearableDevice~
+        +findAll() List~WearableDevice~
+        +delete(WearableDeviceId) void
+    }
+
+    class HealthReportRepository {
+        <<Interface>>
+        +save(HealthReport) HealthReport
+        +findById(HealthReportId) Optional~HealthReport~
+        +findByCareRecipientProfileId(CareRecipientProfileId) List~HealthReport~
+    }
+
+    VitalSign --> VitalSignType : vitalSignType
+    VitalSign *-- VitalSignValue : value
+    VitalSign ..> WearableDevice : wearableDeviceId
+    WearableDevice *-- SerialNumber : serialNumber
+    WearableDevice --> DeviceType : deviceType
+    HealthReport "1" *-- "1..*" VitalSignSummary : summaries
+    HealthReport --> HealthReportType : reportType
+    HealthReport *-- DateRange : period
+    HealthReport ..> VitalSign : summarizes
+    VitalSignSummary ..> VitalSignType : metricType
+    VitalSignType *-- "2" VitalSignRange : normalRange, physicalLimits
+    VitalSignType ..> ReadingClassification : classify
+    VitalSignRange ..> VitalSignValue : classify
+    VitalSignRepository ..> VitalSign : manages
+    WearableDeviceRepository ..> WearableDevice : manages
+    HealthReportRepository ..> HealthReport : manages

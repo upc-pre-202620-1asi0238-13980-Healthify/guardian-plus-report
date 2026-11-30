@@ -2,37 +2,46 @@ workspace "Guardian+" "C4 model of the Guardian+ platform." {
 
     model {
         familyMember = person "Family Member" "A family member of an elderly, disabled, or dependent person who supervises their wellbeing without being permanently present."
-        personUnderCare = person "Person Under Care" "Elderly person, person with disability, or person in a dependency situation who wears the Guardian+ bracelet."
+        personUnderCare = person "Person Under Care" "Elderly person, person with disability, or person in a dependency situation who wears the Guardian+ wristband."
         caregiver = person "Caregiver" "A person in charge of the frequent or permanent care of an elderly, disabled, or dependent person, either privately or as part of a specialized institution."
 
-        stripe = softwareSystem "Stripe" "External payment gateway that processes subscription payments." "External"
+        stripe = softwareSystem "Stripe" "External payment gateway, integrated in test mode in Sprint 3." "External"
         notificationService = softwareSystem "Push/SMS Notification Service" "External service that dispatches push notifications and SMS messages for alerts and reminders." "External"
-        videoCallService = softwareSystem "Video Call Service" "External real-time communication service used for direct video calls between family/caregiver and the person under care." "External"
-        googleMaps = softwareSystem "Google Maps" "External mapping and geolocation service used for location visualization, geocoding, and geofence calculations." "External"
+        videoCallService = softwareSystem "Video Call Service" "External real-time communication service used for video calls between the family/caregiver and the person under care." "External"
+        googleMaps = softwareSystem "Google Maps" "External mapping and geolocation service used for maps, geocoding, and geofence calculations." "External"
 
-        guardianPlus = softwareSystem "Guardian+" "Container view of the Guardian+ platform." {
-            landingPage = container "Guardian+ Landing Page" "Public landing page where visitors learn about the value proposition, subscription plans, and can contact the team." "React, HTML, CSS, JavaScript" "Web"
-            mobileApp = container "Guardian+ Mobile Application" "Provides the experience for family members and caregivers: health monitoring, routine management, alerts, and location tracking." "Native Android, Kotlin" "Mobile"
-            wearableFirmware = container "Guardian+ Wearable Firmware" "Embedded firmware running on the IoT bracelet that captures vital signs, detects falls, obtains GPS location, and allows the SOS button to be triggered." "Embedded, C/C++ on ESP32-S3" "Embedded"
-            restApi = container "Guardian+ REST API" "Provides the backend REST APIs for health monitoring, alerting, routines, location, identity, and subscriptions." "Java and Spring Boot" "API"
-            database = container "Guardian+ Database" "Stores all domain data: identity, profiles, vital signs, routines, alerts, location, and subscriptions." "PostgreSQL Server" "Database"
+        guardianPlus = softwareSystem "Guardian+" "Platform that connects elderly, disabled, or dependent people with their family members and caregivers through an IoT wristband and a mobile application." {
+            landingPage = container "Guardian+ Landing Page" "Public page where visitors read about the value proposition and subscription plans." "React, HTML, CSS, JavaScript" "Web"
+            kotlinApp = container "Guardian+ Mobile App (Kotlin)" "Main mobile client: monitoring, routines, alerts, location, and subscription." "Native Android, Kotlin" "Mobile"
+            flutterApp = container "Guardian+ Mobile App (Flutter)" "Second mobile client that consumes the same API. Does not cover the full Kotlin scope yet." "Flutter, Dart" "Mobile"
+            wearableFirmware = container "Guardian+ Wearable Firmware" "Firmware of the wristband that captures vital signs, detects falls, reads GPS, and handles the SOS button." "C/C++ on ESP32-S3" "Embedded,Planned"
+            iotSimulator = container "Guardian+ IoT Simulator" "Replaces the wristband in Sprint 2. Generates vital signs, location, activity, sleep, fall, and SOS events." "Python, Google Compute Engine" "Simulator"
+            mqttBroker = container "MQTT Broker" "Receives the telemetry published by the device and delivers it to the backend." "Eclipse Mosquitto" "Broker"
+            restApi = container "Guardian+ REST API" "Backend with the business logic of the seven bounded contexts." "Java, Spring Boot" "API"
+            database = container "Guardian+ Database" "Stores the data of all bounded contexts." "PostgreSQL" "Database"
         }
 
         familyMember -> landingPage "Visits" "HTTPS"
-        familyMember -> mobileApp "Uses" "HTTPS"
+        familyMember -> kotlinApp "Uses" "HTTPS"
+        familyMember -> flutterApp "Uses" "HTTPS"
         caregiver -> landingPage "Visits" "HTTPS"
-        caregiver -> mobileApp "Uses" "HTTPS"
-        personUnderCare -> wearableFirmware "Wears and uses (SOS button, sensors)"
+        caregiver -> kotlinApp "Uses" "HTTPS"
+        caregiver -> flutterApp "Uses" "HTTPS"
+        personUnderCare -> wearableFirmware "Wears the wristband" "" "Planned"
 
-        wearableFirmware -> restApi "Sends vital-sign telemetry, location, and events" "MQTT/HTTPS"
-        mobileApp -> restApi "Consumes" "RESTful API/JSON-HTTPS"
+        kotlinApp -> restApi "Consumes the REST API" "JSON/HTTPS"
+        flutterApp -> restApi "Consumes the REST API" "JSON/HTTPS"
+        iotSimulator -> restApi "Registers simulated devices" "JSON/HTTPS"
+        iotSimulator -> mqttBroker "Publishes vitals, location, activity, sleep, fall, and SOS" "MQTT over TCP, port 1883"
+        wearableFirmware -> mqttBroker "Publishes telemetry and events" "MQTT" "Planned"
+        restApi -> mqttBroker "Subscribes to vitals, location, activity, and sleep" "MQTT over WebSocket, port 9001"
         restApi -> database "Reads and writes" "JDBC"
-        restApi -> stripe "Processes payments and subscriptions" "HTTPS"
+        restApi -> stripe "Processes payments" "HTTPS"
         restApi -> notificationService "Sends push notifications and SMS" "HTTPS"
-        restApi -> videoCallService "Orchestrates video call sessions" "HTTPS"
-        restApi -> googleMaps "Queries geocoding and address resolution" "HTTPS"
-        mobileApp -> videoCallService "Establishes the video call directly" "HTTPS/WebRTC"
-        mobileApp -> googleMaps "Renders maps and real-time location" "HTTPS"
+        restApi -> videoCallService "Starts video call sessions" "HTTPS"
+        restApi -> googleMaps "Geocoding and geofence calculations" "HTTPS"
+        kotlinApp -> videoCallService "Joins the video call" "HTTPS/WebRTC"
+        kotlinApp -> googleMaps "Renders maps" "HTTPS"
 
         production = deploymentEnvironment "Production" {
             deploymentNode "Cloudflare Pages" "Hosting platform for static and frontend web applications." "Cloudflare Pages" {
@@ -42,11 +51,21 @@ workspace "Guardian+" "C4 model of the Guardian+ platform." {
             }
 
             deploymentNode "User Smartphone" "Smartphone of the family member or caregiver." "Android 7.0+ (API 24+)" {
-                mobileAppInstance = containerInstance mobileApp
+                kotlinAppInstance = containerInstance kotlinApp
+                flutterAppInstance = containerInstance flutterApp
             }
 
-            deploymentNode "Guardian+ Bracelet" "IoT bracelet worn by the person under care. Replaced by the IoT simulator during development." "ESP32-S3" {
+            deploymentNode "Guardian+ Wristband" "Planned IoT wristband worn by the person under care. Replaced by the IoT Simulator in the current version." "ESP32-S3" "Planned" {
                 wearableFirmwareInstance = containerInstance wearableFirmware
+            }
+
+            deploymentNode "Google Compute Engine VM" "Virtual machine provisioned with Terraform that runs the IoT Simulator and the MQTT broker as systemd services." "Debian 12, e2-small (us-central1-a)" {
+                deploymentNode "Simulator Service" "" "Python 3, systemd" {
+                    iotSimulatorInstance = containerInstance iotSimulator
+                }
+                deploymentNode "Broker Service" "" "Eclipse Mosquitto, systemd" {
+                    mqttBrokerInstance = containerInstance mqttBroker
+                }
             }
 
             deploymentNode "Azure Virtual Machine" "Virtual machine that runs the REST API behind the Caddy reverse proxy, which serves it over HTTPS." "Ubuntu 24.04 (Azure, Chile Central)" {
@@ -80,12 +99,17 @@ workspace "Guardian+" "C4 model of the Guardian+ platform." {
                 softwareSystemInstance videoCallService
             }
 
-            appDistribution -> mobileAppInstance "Delivers release builds to" "HTTPS"
+            appDistribution -> kotlinAppInstance "Delivers release builds to" "HTTPS"
         }
     }
 
     views {
-        container guardianPlus "Containers" "Container view of the Guardian+ platform." {
+        systemContext guardianPlus "SystemContext" "General context view with actors and external systems." {
+            include *
+            autoLayout lr 300 150
+        }
+
+        container guardianPlus "Containers" "Containers of Guardian+ at the end of Sprint 2." {
             include *
             autoLayout lr 300 150
         }
@@ -107,9 +131,28 @@ workspace "Guardian+" "C4 model of the Guardian+ platform." {
             element "Database" {
                 shape Cylinder
             }
+            element "Broker" {
+                shape Pipe
+                background #d4a017
+                color #000000
+            }
+            element "Simulator" {
+                background #2e7d32
+                color #ffffff
+            }
             element "External" {
                 background #999999
                 color #ffffff
+            }
+            element "Planned" {
+                background #ffffff
+                color #555555
+                border dashed
+                opacity 70
+            }
+            relationship "Planned" {
+                style dashed
+                color #888888
             }
         }
     }
