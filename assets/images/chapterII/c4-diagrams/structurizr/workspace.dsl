@@ -5,7 +5,7 @@ workspace "Guardian+" "C4 model of the Guardian+ platform." {
         personUnderCare = person "Person Under Care" "Elderly person, person with disability, or person in a dependency situation who wears the Guardian+ wristband."
         caregiver = person "Caregiver" "A person in charge of the frequent or permanent care of an elderly, disabled, or dependent person, either privately or as part of a specialized institution."
 
-        stripe = softwareSystem "Stripe" "External payment gateway. Planned: in Sprint 2 payments are simulated inside Subscriptions." "External,Planned"
+        stripe = softwareSystem "Stripe" "External payment gateway, integrated in test mode in Sprint 3." "External"
         notificationService = softwareSystem "Push/SMS Notification Service" "External service that dispatches push notifications and SMS messages for alerts and reminders." "External"
         videoCallService = softwareSystem "Video Call Service" "External real-time communication service used for video calls between the family/caregiver and the person under care." "External"
         googleMaps = softwareSystem "Google Maps" "External mapping and geolocation service used for maps, geocoding, and geofence calculations." "External"
@@ -36,7 +36,7 @@ workspace "Guardian+" "C4 model of the Guardian+ platform." {
         wearableFirmware -> mqttBroker "Publishes telemetry and events" "MQTT" "Planned"
         restApi -> mqttBroker "Subscribes to vitals, location, activity, and sleep" "MQTT over WebSocket, port 9001"
         restApi -> database "Reads and writes" "JDBC"
-        restApi -> stripe "Processes payments" "HTTPS" "Planned"
+        restApi -> stripe "Processes payments" "HTTPS"
         restApi -> notificationService "Sends push notifications and SMS" "HTTPS"
         restApi -> videoCallService "Starts video call sessions" "HTTPS"
         restApi -> googleMaps "Geocoding and geofence calculations" "HTTPS"
@@ -87,7 +87,7 @@ workspace "Guardian+" "C4 model of the Guardian+ platform." {
                 softwareSystemInstance notificationService
             }
 
-            deploymentNode "Stripe Cloud" "" "Stripe (test mode)" "Planned" {
+            deploymentNode "Stripe Cloud" "" "Stripe (test mode)" {
                 softwareSystemInstance stripe
             }
 
