@@ -694,15 +694,20 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.44. Pantalla Nueva toma del módulo de Rutinas](#figura-4-44)
 - [Figura 4.45. Pantalla Nueva cita del módulo de Rutinas](#figura-4-45)
 - [Figura 4.46. Pantalla Nueva actividad del módulo de Rutinas](#figura-4-46)
-- [Figura 4.47. Pantalla Contactos de emergencia](#figura-4-47)
-- [Figura 4.48. Panel Buscar y filtrar del módulo de Salud](#figura-4-48)
-- [Figura 4.49. Pantalla Exportar expediente](#figura-4-49)
-- [Figura 4.50. Pantalla Sueño del módulo de Rutinas](#figura-4-50)
+- [Figura 4.47. Formulario Nueva toma en la versión implementada](#figura-4-47)
+- [Figura 4.48. Pantalla Contactos de emergencia](#figura-4-48)
+- [Figura 4.49. Pantalla Contactos de emergencia en la versión implementada](#figura-4-49)
+- [Figura 4.50. Panel Buscar y filtrar del módulo de Salud](#figura-4-50)
+- [Figura 4.51. Panel Buscar y filtrar en la versión implementada](#figura-4-51)
+- [Figura 4.52. Pantalla Exportar expediente](#figura-4-52)
+- [Figura 4.53. Exportar expediente en la versión implementada en Kotlin](#figura-4-53)
+- [Figura 4.54. Pantalla Sueño del módulo de Rutinas](#figura-4-54)
+- [Figura 4.55. Pantalla Sueño en la versión implementada](#figura-4-55)
 
 **Conclusiones**
 
-- [Figura 4.51. Video About-the-Product de Guardian+](#figura-4-51)
-- [Figura 4.52. Video About-the-Team de Guardian+](#figura-4-52)
+- [Figura 4.56. Video About-the-Product de Guardian+](#figura-4-56)
+- [Figura 4.57. Video About-the-Team de Guardian+](#figura-4-57)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -4492,11 +4497,11 @@ La vista de contexto representa la arquitectura objetivo de la solución. Las vi
 
 #### 2.5.3.1. Software Architecture Context Level Diagrams
 
-En esta sección se presenta la vista de contexto de Guardian+ aplicando el C4 Model, elaborada con Structurizr. Este diagrama posiciona a Guardian+ como un único sistema de software en el centro, y muestra alrededor a los actores que lo utilizan y a los sistemas externos con los que se integra, sin entrar todavía en detalles internos de implementación.
+En esta sección se presenta la vista de contexto de Guardian+ aplicando el C4 Model, elaborada con Structurizr. La vista corresponde a la arquitectura objetivo de la solución. Este diagrama posiciona a Guardian+ como un único sistema de software en el centro, y muestra alrededor a los actores que lo utilizan y a los sistemas externos con los que se integra, sin entrar todavía en detalles internos de implementación.
 
-Guardian+ es utilizado por tres tipos de actores: el Familiar, quien supervisa remotamente el bienestar de la persona bajo cuidado sin estar presente de forma permanente; el Cuidador, encargado del cuidado frecuente o permanente de dicha persona, ya sea de forma particular o institucional; y la Persona bajo cuidado (adulto mayor, persona con discapacidad o en situación de dependencia), quien interactúa con el sistema físicamente a través de la pulsera IoT.
+Guardian+ es utilizado por tres tipos de actores: el Familiar, quien supervisa remotamente el bienestar de la persona bajo cuidado sin estar presente de forma permanente; el Cuidador, encargado del cuidado frecuente o permanente de dicha persona, ya sea de forma particular o institucional; y la Persona bajo cuidado (adulto mayor, persona con discapacidad o en situación de dependencia), quien interactúa con el sistema físicamente a través de la pulsera IoT. En la versión actual, la pulsera es reemplazada por el IoT Simulator.
 
-El sistema se integra con cuatro servicios externos, cada uno resolviendo una necesidad específica que Guardian+ no implementa por sí mismo: Stripe, para el procesamiento de pagos y suscripciones; un servicio de notificaciones push/SMS, para el despacho de alertas y recordatorios; un servicio de videollamada, que habilita la comunicación directa en tiempo real entre familiar/cuidador y la persona bajo cuidado; y Google Maps, utilizado tanto para la geocodificación y el cálculo de geocercas en el backend como para la visualización del mapa y la ubicación en tiempo real dentro de la aplicación móvil. La Figura 2.40 presenta el diagrama de contexto.
+En la arquitectura objetivo, el sistema se integra con cuatro servicios externos, cada uno resolviendo una necesidad específica que Guardian+ no implementa por sí mismo: Stripe, para el procesamiento de pagos y suscripciones; un servicio de notificaciones push/SMS, para el despacho de alertas y recordatorios; un servicio de videollamada, que habilita la comunicación directa en tiempo real entre familiar/cuidador y la persona bajo cuidado; y Google Maps, utilizado tanto para la geocodificación y el cálculo de geocercas en el backend como para la visualización del mapa y la ubicación en tiempo real dentro de la aplicación móvil. En la versión actual, de estos servicios están integrados Stripe, en modo de prueba desde el Sprint 3, y las notificaciones push, mediante Firebase Cloud Messaging; el envío de SMS se simula dentro del backend, la comunicación directa usa la marcación telefónica nativa del smartphone y los mapas se muestran con OpenStreetMap, sin consultar Google Maps. A su vez, la versión actual utiliza dos servicios que no forman parte del diagrama: Brevo, para los correos de IAM, y Google, para el inicio de sesión con una cuenta de Google. La sección 2.5.3 detalla estas diferencias. La Figura 2.40 presenta el diagrama de contexto.
 
 <a id="figura-2-40"></a>**Figura 2.40.** Diagrama de contexto de Guardian+
 
@@ -6477,7 +6482,7 @@ Los beneficios disponibles son administrados mediante el catálogo de `Entitleme
 
 El Bounded Context **Profile** pertenece al Generic Domain de Guardian+. Su responsabilidad consiste en gestionar la información descriptiva de los usuarios, los perfiles de las personas bajo cuidado, las relaciones de cuidado entre familiares o cuidadores y la persona a su cargo, y las preferencias de idioma, accesibilidad y notificaciones de la aplicación.
 
-Este contexto separa la información personal de la identidad y la autenticación: utiliza `UserId` únicamente como referencia externa al Bounded Context IAM y no almacena contraseñas, tokens ni credenciales. Al establecer o finalizar una relación de cuidado publica los eventos `CareRelationshipEstablished` y `CareRelationshipEnded`, que Emergency & Alerting utiliza para mantener actualizados los contactos de emergencia. La integración directa con IAM queda pendiente hasta que dicho contexto se implemente en el backend.
+Este contexto separa la información personal de la identidad y la autenticación: utiliza `UserId` únicamente como referencia externa al Bounded Context IAM y no almacena contraseñas, tokens ni credenciales. Al establecer o finalizar una relación de cuidado publica los eventos `CareRelationshipEstablished` y `CareRelationshipEnded`, que son el contrato previsto para que Emergency & Alerting mantenga sincronizados los contactos de emergencia; por ahora, Emergency & Alerting consulta a Profile mediante `ProfileContextFacade` para verificar las relaciones de cuidado activas y obtener el nombre de la persona bajo cuidado. El Bounded Context IAM está implementado en los Web Services desde el Sprint 2 y expone `IamContextFacade`; desde Profile quedan pendientes la validación de `UserId` mediante esa interfaz y el consumo de `UserAccountRegisteredIntegrationEvent` (sección 2.6.4.4).
 
 La arquitectura táctica se implementa sobre Java y Spring Boot con una estructura de paquetes dividida en cuatro capas: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.profile` del repositorio `guardian-plus-platform`, con la siguiente estructura:
 
@@ -7409,19 +7414,19 @@ Actualmente, la aplicación móvil utiliza el identificador de la cuenta de IAM 
 
 #### 2.6.4.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.56 presenta la arquitectura a nivel de componentes propuesta para el Bounded Context **Profile**. La vista representa la organización general necesaria para administrar perfiles de usuario, perfiles de personas bajo cuidado, relaciones de cuidado y preferencias de aplicación.
+La Figura 2.56 presenta la arquitectura a nivel de componentes del Bounded Context **Profile**, responsable de administrar los perfiles de usuario, los perfiles de las personas bajo cuidado, las relaciones de cuidado y las preferencias de la aplicación. Los componentes con borde continuo están implementados al cierre del Sprint 2, mientras que los que se muestran con borde punteado y sin color, junto con sus relaciones, corresponden a integraciones previstas.
 
 <a id="figura-2-56"></a>**Figura 2.56.** Diagrama de componentes del Bounded Context Profile
 
 ![Profile Component Level Diagram](assets/images/chapterII/Profile/ProofileComponents.png)
 
-La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia los clientes de Guardian+. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`.
+La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia las aplicaciones móviles en Kotlin y Flutter. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`. Esta capa incluye también `ProfileContextFacade`, la interfaz pública que Emergency & Alerting consulta para conocer los cuidadores con una relación de cuidado activa y el nombre de la persona bajo cuidado, sin acceder al modelo interno de Profile.
 
 Las solicitudes recibidas son delegadas hacia la Application Layer, implementada mediante Command Services y Query Services específicos para cada Aggregate Root. Esta capa coordina los casos de uso sin incorporar directamente las reglas propias del dominio.
 
 La lógica principal del dominio se concentra en cuatro Aggregate Roots: `UserProfile`, `CareRecipientProfile`, `CareRelationship` y `UserPreferences`. Adicionalmente, `CareRelationshipPolicy` encapsula la regla que evita establecer relaciones activas duplicadas entre un mismo usuario y una misma persona bajo cuidado.
 
-El diagrama incluye además el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa.
+El diagrama incluye además, con borde punteado, el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa. Del mismo modo, la relación entre el publicador de eventos y los demás Bounded Contexts se muestra punteada, porque ningún contexto consume todavía los Domain Events de Profile.
 
 La **Infrastructure Layer** implementada actualmente incluye los Repository Adapters, entidades JPA, Persistence Repositories, Persistence Assemblers, converters requeridos y la configuración técnica del contexto. La persistencia se realiza sobre las tablas propias de Profile y los Domain Events registrados por los Aggregate Roots son publicados utilizando la infraestructura de eventos proporcionada por Spring.
 
@@ -7765,14 +7770,19 @@ Las columnas `person_under_care_id` y `wearable_device_id` referencian, respecti
 
 ### 2.6.6. Bounded Context: Mobility & Geofencing
 
-El Bounded Context **Mobility & Geofencing** pertenece al Supporting Domain de Guardian+. Su responsabilidad consiste en gestionar el seguimiento de ubicación de un Fragile Citizen, administrar las Safe Zones configuradas y evaluar las ubicaciones recibidas para determinar si la persona permanece dentro de una zona segura o si se ha producido una Safe Zone Violation.
+El Bounded Context **Mobility & Geofencing** (`com.healthify.guardian.platform.mobilitygeofencing`) gestiona el seguimiento de ubicación de un `Fragile Citizen`, la administración de `Safe Zones`, la detección de `SafeZoneViolation` y el canal de comunicación directa. Publica eventos de integración en memoria mediante Spring Application Events hacia Emergency & Alerting y recibe telemetría de ubicación mediante MQTT sobre WebSocket (broker Mosquitto, tópico `location`) y endpoints REST.
 
-Este contexto recibe la ubicación del Wearable Device, valida las coordenadas, mantiene el estado de ubicación y publica el evento de integración `SafeZoneViolation` cuando detecta una salida de la zona segura, que Emergency & Alerting consume para gestionar la respuesta y el escalamiento. A diferencia de Health Monitoring, no interpreta signos vitales, y su responsabilidad termina en la detección y el registro de los eventos de ubicación.
+Está implementado en Java y Spring Boot bajo Tactical DDD y Clean Architecture en cuatro capas:
 
-La arquitectura táctica se implementa sobre Java y Spring Boot con una estructura de paquetes dividida en cuatro capas: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.mobilitygeofencing` del repositorio `guardian-plus-platform`, con la siguiente estructura:
-
-```
+```text
 com.healthify.guardian.platform.mobilitygeofencing/
+├── application/
+│   ├── internal/
+│   │   ├── commandservices/
+│   │   ├── eventhandlers/
+│   │   └── queryservices/
+│   └── ports/
+│       └── inbound/
 ├── domain/
 │   ├── model/
 │   │   ├── aggregates/
@@ -7780,526 +7790,121 @@ com.healthify.guardian.platform.mobilitygeofencing/
 │   │   ├── entities/
 │   │   ├── events/
 │   │   ├── queries/
+│   │   ├── repositories/
 │   │   └── valueobjects/
 │   ├── repositories/
 │   └── services/
-├── interfaces/
-│   ├── events/
-│   ├── rest/
-│   │   ├── controllers/
-│   │   ├── resources/
-│   │   └── transform/
-│   └── transform/
-├── application/
-│   ├── internal/
-│   │   ├── commandservices/
-│   │   └── queryservices/
-│   └── ports/
-│       └── inbound/
-└── infrastructure/
-    ├── persistence/
-    │   └── jpa/
-    │       ├── adapters/
-    │       ├── assemblers/
-    │       ├── entities/
-    │       └── repositories/
-    └── publisher/
+├── infrastructure/
+│   ├── messaging/
+│   │   └── mqtt/
+│   ├── persistence/
+│   │   └── jpa/
+│   │       ├── adapters/
+│   │       ├── assemblers/
+│   │       ├── entities/
+│   │       └── repositories/
+│   └── publisher/
+└── interfaces/
+    ├── events/
+    ├── rest/
+    │   ├── controllers/
+    │   ├── resources/
+    │   └── transform/
+    └── transform/
 ```
 
 #### 2.6.6.1. Domain Layer
 
-Encapsula la lógica pura del dominio de movilidad y geocercas, las reglas de configuración de zonas seguras y la evaluación de las ubicaciones recibidas desde el dispositivo wearable. El dominio determina si una ubicación se encuentra dentro o fuera de una SafeZone y registra una violación cuando corresponde, sin asumir responsabilidades propias de Emergency & Alerting, como la generación de alertas, escalamiento o gestión de incidentes.
+Contiene los agregados, entidades, value objects, servicios, comandos, consultas, eventos y contratos de repositorio del dominio de movilidad, geocercas y comunicación directa.
 
 ##### Aggregates
 
-*   **SafeZone**
-    *   Agregado raíz que representa una zona geográfica segura configurada para un Fragile Citizen.
-    *   Mantiene las reglas y límites necesarios para determinar si una ubicación pertenece a la zona.
-    *   Es responsable de preservar la consistencia de la configuración de la zona, incluyendo su estado activo.
-    *   *Atributos:*
-        *   id: SafeZoneId
-        *   fragileCitizenId: FragileCitizenId
-        *   name: String
-        *   boundary: SafeZoneBoundary
-        *   status: SafeZoneStatus
-        *   createdAt: Instant
-        *   updatedAt: Instant
-    *   *Métodos:*
-        *   SafeZone(CreateSafeZoneCommand command)
-        *   updateBoundary(SafeZoneBoundary boundary): void
-        *   activate(): void
-        *   deactivate(): void
-        *   contains(Location location): boolean
-        *   isActive(): boolean
-
-*   **LocationTracking**
-    *   Agregado raíz que representa el registro de seguimiento de ubicación de un Fragile Citizen.
-    *   Cada ubicación recibida se procesa y conserva como parte del historial de seguimiento, evitando que el agregado SafeZone tenga que mantener una colección potencialmente ilimitada de ubicaciones.
-    *   *Atributos:*
-        *   id: LocationTrackingId
-        *   fragileCitizenId: FragileCitizenId
-        *   currentLocation: Location
-        *   currentStatus: LocationStatus
-        *   lastUpdatedAt: Instant
-    *   *Métodos:*
-        *   LocationTracking(FragileCitizenId fragileCitizenId)
-        *   recordLocation(Location location, LocationStatus status): void
-        *   getCurrentLocation(): Location
-        *   getCurrentStatus(): LocationStatus
+-   **SafeZone:** Zona geográfica segura asociada a un `Fragile Citizen` con límites y estado activo/inactivo.
+    -   *Atributos:* `id: SafeZoneId`, `fragileCitizenId: FragileCitizenId`, `name: String`, `boundary: SafeZoneBoundary`, `status: SafeZoneStatus`, `createdAt: Instant`, `updatedAt: Instant`.
+    -   *Métodos:* `SafeZone(CreateSafeZoneCommand)`, `updateBoundary(SafeZoneBoundary)`, `activate()`, `deactivate()`, `contains(Location): boolean`, `isActive(): boolean`.
+-   **LocationTracking:** Seguimiento vigente e historial de ubicaciones de un `Fragile Citizen`.
+    -   *Atributos:* `id: LocationTrackingId`, `fragileCitizenId: FragileCitizenId`, `currentLocation: Location`, `currentStatus: LocationStatus`, `lastUpdatedAt: Instant`.
+    -   *Métodos:* `LocationTracking(FragileCitizenId)`, `recordLocation(Location, LocationStatus)`, `getCurrentLocation(): Location`, `getCurrentStatus(): LocationStatus`.
+-   **CallSession:** Sesión de comunicación directa asociada a un `Fragile Citizen`.
 
 ##### Entities
 
-*   **ZoneViolation**
-    *   Entidad que representa el registro de una ubicación que fue determinada como externa a una SafeZone activa.
-    *   Su propósito es conservar la ocurrencia de la violación dentro del contexto de movilidad. La generación y gestión de la alerta correspondiente pertenece a Emergency & Alerting.
-    *   *Atributos:*
-        *   id: ZoneViolationId
-        *   safeZoneId: SafeZoneId
-        *   fragileCitizenId: FragileCitizenId
-        *   location: Location
-        *   detectedAt: Instant
-    *   *Métodos:*
-        *   ZoneViolation(SafeZoneId safeZoneId, FragileCitizenId fragileCitizenId, Location location)
-        *   getLocation(): Location
-        *   getDetectedAt(): Instant
+-   **ZoneViolation:** Registro de una ubicación evaluada fuera de una `SafeZone` activa.
+    -   *Atributos:* `id: ZoneViolationId`, `safeZoneId: SafeZoneId`, `fragileCitizenId: FragileCitizenId`, `location: Location`, `detectedAt: Instant`.
+    -   *Métodos:* `ZoneViolation(SafeZoneId, FragileCitizenId, Location)`, `getLocation(): Location`, `getDetectedAt(): Instant`.
+-   **CallLogEntry:** Registro de historial de llamadas realizadas o no atendidas.
 
 ##### Value Objects
 
-*   **Coordinates:** Encapsula las coordenadas geográficas de una ubicación (latitude: Double, longitude: Double). Invariante: latitud entre $-90.0$ y $90.0$, longitud entre $-180.0$ y $180.0$. Método: isValid().
-*   **Location:** Representa una ubicación capturada por el wearable (coordinates: Coordinates, recordedAt: Instant, accuracyInMeters: Double). Es inmutable y representa el valor recibido para un instante determinado.
-*   **SafeZoneBoundary:** Encapsula los límites geográficos de una SafeZone mediante un centro y un radio (center: Coordinates, radiusInMeters: Double). Invariante: radio mayor que 0. Método: contains(Coordinates coordinates).
-*   **LocationStatus:** Representa el resultado de la evaluación de una ubicación respecto a una zona segura. Valores: WITHIN_SAFE_ZONE, OUTSIDE_SAFE_ZONE.
-*   **SafeZoneStatus:** Representa el estado de una zona segura. Valores: ACTIVE, INACTIVE.
-*   **SafeZoneId:** Identificador inmutable de una zona segura, basado en UUID.
-*   **LocationTrackingId:** Identificador inmutable del agregado de seguimiento, basado en UUID.
-*   **ZoneViolationId:** Identificador inmutable de una violación de zona, basado en UUID.
-*   **FragileCitizenId:** Identificador de referencia inmutable del Fragile Citizen monitoreado.
+-   `Coordinates(latitude: Double, longitude: Double)`: Latitud en $[-90.0, 90.0]$ y longitud en $[-180.0, 180.0]$; `isValid()`.
+-   `Location(coordinates: Coordinates, recordedAt: Instant, accuracyInMeters: Double)`: Ubicación inmutable capturada.
+-   `SafeZoneBoundary(center: Coordinates, radiusInMeters: Double)`: Centro y radio mayor que `0`; `contains(Coordinates)`.
+-   `LocationStatus`: `WITHIN_SAFE_ZONE`, `OUTSIDE_SAFE_ZONE`.
+-   `SafeZoneStatus`: `ACTIVE`, `INACTIVE`.
+-   `SafeZoneId`, `LocationTrackingId`, `ZoneViolationId`, `FragileCitizenId`: Identificadores inmutables (`UUID`).
+-   `CallStatus`, `CallType`, `WristbandCapabilityProfile`: Estados, tipos de llamada y capacidades del dispositivo.
 
 ##### Domain Services
 
-*   **GeofenceEvaluationService**
-    *   Servicio de dominio encargado de evaluar una ubicación contra los límites de una SafeZone.
-    *   Se utiliza porque la evaluación geográfica no representa una responsabilidad exclusiva de una única entidad y requiere aplicar una regla espacial del dominio.
-    *   *Métodos:*
-        *   evaluate(Location location, SafeZoneBoundary boundary): LocationStatus
-        *   isInside(Location location, SafeZoneBoundary boundary): boolean
+-   **GeofenceEvaluationService:** Evalúa una `Location` contra un `SafeZoneBoundary` (`evaluate(Location, SafeZoneBoundary): LocationStatus`, `isInside(Location, SafeZoneBoundary): boolean`).
 
-##### Commands & Queries (Domain Model)
+##### Commands & Queries
 
-*   CreateSafeZoneCommand(UUID fragileCitizenId, String name, Coordinates center, Double radiusInMeters)
-*   UpdateSafeZoneCommand(UUID safeZoneId, String name, Coordinates center, Double radiusInMeters)
-*   ActivateSafeZoneCommand(UUID safeZoneId)
-*   DeactivateSafeZoneCommand(UUID safeZoneId)
-*   ReceiveLocationCommand(UUID fragileCitizenId, Coordinates coordinates, Double accuracyInMeters, Instant recordedAt)
-*   EvaluateLocationCommand(UUID fragileCitizenId, UUID locationTrackingId)
-*   GetCurrentLocationQuery(FragileCitizenId fragileCitizenId)
-*   GetLocationHistoryQuery(FragileCitizenId fragileCitizenId, Instant periodStart, Instant periodEnd)
-*   GetActiveSafeZoneQuery(FragileCitizenId fragileCitizenId)
-*   GetLocationStatusQuery(FragileCitizenId fragileCitizenId)
+-   *Commands:* `CreateSafeZoneCommand`, `UpdateSafeZoneCommand`, `ActivateSafeZoneCommand`, `DeactivateSafeZoneCommand`, `DeleteSafeZoneCommand`, `ReceiveLocationCommand`.
+-   *Queries:* `GetLocationHistoryQuery` (y consultas de ubicación actual, estado y zona activa).
 
 ##### Domain Events
 
-*   SafeZoneCreatedEvent: Emitido después de crear correctamente una nueva SafeZone.
-*   LocationReceivedEvent: Emitido después de validar y registrar una ubicación proveniente del wearable.
-*   LocationStatusUpdatedEvent: Emitido después de evaluar una ubicación y determinar su estado respecto a la SafeZone.
-*   SafeZoneViolationDetectedEvent: Emitido cuando una ubicación válida es evaluada como OUTSIDE_SAFE_ZONE. Este evento puede ser publicado hacia Emergency & Alerting, que se encarga de iniciar el flujo correspondiente de alertamiento.
+-   `SafeZoneCreatedEvent`, `SafeZoneUpdatedEvent`, `SafeZoneActivatedEvent`, `SafeZoneDeactivatedEvent`, `SafeZoneDeletedEvent`.
+-   `LocationReceivedEvent`, `LocationStatusUpdatedEvent`, `SafeZoneViolationDetectedEvent`.
 
 ##### Repositories (Domain Interfaces)
 
-*   **SafeZoneRepository:**
-    *   save(SafeZone safeZone): SafeZone
-    *   findById(SafeZoneId id): Optional<SafeZone>
-    *   findActiveByFragileCitizenId(FragileCitizenId citizenId): Optional<SafeZone>
-    *   findAllByFragileCitizenId(FragileCitizenId citizenId): List<SafeZone>
-*   **LocationTrackingRepository:**
-    *   save(LocationTracking tracking): LocationTracking
-    *   findByFragileCitizenId(FragileCitizenId citizenId): Optional<LocationTracking>
-    *   findHistoryByFragileCitizenId(FragileCitizenId citizenId, Instant periodStart, Instant periodEnd): List<Location>
-*   **ZoneViolationRepository:**
-    *   save(ZoneViolation violation): ZoneViolation
-    *   findByFragileCitizenId(FragileCitizenId citizenId): List<ZoneViolation>
-    *   findBySafeZoneId(SafeZoneId safeZoneId): List<ZoneViolation>
+-   `SafeZoneRepository`: `save`, `findById`, `findActiveByFragileCitizenId`, `findAllByFragileCitizenId`.
+-   `LocationTrackingRepository`: `save`, `findByFragileCitizenId`, `findHistoryByFragileCitizenId`.
+-   `ZoneViolationRepository`: `save`, `findByFragileCitizenId`, `findBySafeZoneId`.
+-   `CallSessionRepository`, `CallLogRepository`.
+
 
 #### 2.6.6.2. Interface Layer
 
-Expone las capacidades del Bounded Context Mobility & Geofencing hacia clientes externos y sistemas con los que se integra. Esta capa transforma las solicitudes externas en comandos del dominio y adapta los eventos de dominio para su publicación hacia otros contextos, sin contener reglas propias de negocio.
+Expone la API REST y los adaptadores de entrada/salida de eventos y transformaciones sin lógica de negocio.
 
 ##### REST Controllers
 
-*   **SafeZoneController**
-    *   Expone las operaciones relacionadas con la administración de SafeZone.
-    *   Permite crear, actualizar, activar y desactivar zonas seguras.
-    *   *Endpoints:*
-        *   `POST /api/v1/safe-zones`
-        *   `PUT /api/v1/safe-zones/{safeZoneId}`
-        *   `PATCH /api/v1/safe-zones/{safeZoneId}/activate`
-        *   `PATCH /api/v1/safe-zones/{safeZoneId}/deactivate`
-        *   `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}/active`
+-   `SafeZonesController`: `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}`, `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}/active`, `POST /api/v1/safe-zones`, `PUT /api/v1/safe-zones/{safeZoneId}`, `DELETE /api/v1/safe-zones/{safeZoneId}`, `PATCH /api/v1/safe-zones/{safeZoneId}/activate`, `PATCH /api/v1/safe-zones/{safeZoneId}/deactivate`.
+-   `LocationTrackingController`: `GET /api/v1/location-tracking/{fragileCitizenId}/current`, `GET /api/v1/location-tracking/{fragileCitizenId}/status`, `GET /api/v1/location-tracking/{fragileCitizenId}/history`.
+-   `CommunicationController`: `GET /api/v1/communication/{fragileCitizenId}/device-capabilities`, `POST /api/v1/communication/calls/start`, `POST /api/v1/communication/calls/{callId}/end`, `POST /api/v1/communication/calls/log-unanswered`, `GET /api/v1/communication/{fragileCitizenId}/call-logs`, `POST /api/v1/communication/haptic-alert`.
 
-*   **LocationTrackingController**
-    *   Expone las operaciones relacionadas con la consulta del seguimiento de ubicación.
-    *   Permite consultar la ubicación actual, el estado actual y el historial de ubicaciones de un Fragile Citizen.
-    *   *Endpoints:*
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/current`
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/status`
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/history`
+##### Inbound & Outbound Adapters / Resources / Assemblers
 
-##### Inbound Adapters (Wearable Integration)
-
-*   **WearableLocationConsumer**
-    *   Adaptador de entrada responsable de recibir las ubicaciones enviadas por el Wearable Device.
-    *   Convierte el mensaje externo del dispositivo en un `ReceiveLocationCommand`.
-    *   No realiza directamente la evaluación de la geocerca; delega el procesamiento al Application Layer.
-    *   *Métodos:*
-        *   consumeLocation(WearableLocationMessage message): void
-        *   toCommand(WearableLocationMessage message): ReceiveLocationCommand
-
-*   **WearableLocationMessage**
-    *   Representa el mensaje externo recibido desde el dispositivo wearable.
-    *   *Atributos:*
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   recordedAt: Instant
-
-##### REST Resources
-
-*   **SafeZoneResource**
-    *   Representa la respuesta HTTP asociada a una SafeZone.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   name: String
-        *   latitude: Double
-        *   longitude: Double
-        *   radiusInMeters: Double
-        *   status: String
-
-*   **CurrentLocationResource**
-    *   Representa la ubicación actual del Fragile Citizen.
-    *   *Atributos:*
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-*   **LocationHistoryResource**
-    *   Representa un elemento individual del historial de ubicaciones.
-    *   *Atributos:*
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-##### Transformers & Assemblers
-
-*   **SafeZoneResourceAssembler**
-    *   Transforma entidades del dominio SafeZone en `SafeZoneResource` para respuestas REST.
-    *   *Métodos:*
-        *   toResource(SafeZone safeZone): SafeZoneResource
-
-*   **LocationResourceAssembler**
-    *   Transforma objetos del dominio Location y LocationTracking en recursos REST.
-    *   *Métodos:*
-        *   toCurrentResource(LocationTracking tracking): CurrentLocationResource
-        *   toHistoryResource(Location location): LocationHistoryResource
-
-*   **WearableLocationTransformer**
-    *   Convierte la carga útil del wearable en el comando ejecutable por el Application Layer.
-    *   *Métodos:*
-        *   toCommand(WearableLocationMessage message): ReceiveLocationCommand
-
-##### Outbound Adapters (Event Publishers)
-
-*   **MobilityEventPublisher**
-    *   Adaptador de salida responsable de publicar eventos de integración hacia otros Bounded Contexts.
-    *   Publica principalmente `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-    *   No crea ni gestiona alertas; únicamente comunica el hecho ocurrido en Mobility & Geofencing.
-    *   *Métodos:*
-        *   publish(SafeZoneViolationDetectedEvent event): void
-
-##### Responsabilidades de la Interface Layer
-
-*   Recibir solicitudes HTTP provenientes de clientes autorizados.
-*   Recibir mensajes de telemetría de ubicación provenientes del Wearable Device.
-*   Validar el formato y estructura básica de los datos de entrada.
-*   Transformar DTOs y mensajes externos en comandos de aplicación.
-*   Transformar resultados del dominio en recursos de respuesta normalizados.
-*   Publicar eventos de integración hacia otros Bounded Contexts.
-*   Mantener desacoplada la infraestructura de transporte respecto a la lógica de negocio del dominio.
+-   *Inbound:* `WearableLocationConsumer` transforma `WearableLocationMessage` (`fragileCitizenId`, `latitude`, `longitude`, `accuracyInMeters`, `recordedAt`) en `ReceiveLocationCommand` mediante `WearableLocationTransformer`.
+-   *REST Resources:* `SafeZoneResource`, `CreateSafeZoneResource`, `UpdateSafeZoneResource`, `CurrentLocationResource`, `LocationStatusResource`, `LocationHistoryResource`, `LocationTrackingResource`, `DeviceCapabilitiesResource`, `StartCallRequestResource`, `CallSessionResource`, `RegisterCallLogRequestResource`, `CallLogEntryResource`, `HapticAlertRequestResource`.
+-   *Assemblers:* `SafeZoneResourceAssembler`, `LocationResourceAssembler`, `CommunicationResourceAssembler`.
 
 #### 2.6.6.3. Application Layer
 
-Orquesta los casos de uso del Bounded Context Mobility & Geofencing, coordinando comandos, consultas, agregados, repositorios y eventos de dominio. Esta capa define los flujos de aplicación, pero delega las reglas de negocio y las invariantes al Domain Layer.
+Orquesta comandos, consultas, manejadores de eventos y puertos de entrada/salida delegando las reglas al dominio.
 
-##### Command Services
-
-*   **SafeZoneCommandService**
-    *   Coordina los casos de uso relacionados con la administración del ciclo de vida de SafeZone.
-    *   *Métodos:*
-        *   createSafeZone(CreateSafeZoneCommand command): SafeZone
-        *   updateSafeZone(UpdateSafeZoneCommand command): SafeZone
-        *   activateSafeZone(ActivateSafeZoneCommand command): void
-        *   deactivateSafeZone(DeactivateSafeZoneCommand command): void
-
-*   **LocationTrackingCommandService**
-    *   Coordina la recepción y procesamiento de las ubicaciones provenientes del wearable.
-    *   Utiliza `GeofenceEvaluationService` para determinar si la ubicación se encuentra dentro o fuera de la zona segura.
-    *   Cuando se detecta una salida de la zona, coordina el registro de la `ZoneViolation` y la publicación del evento correspondiente.
-    *   *Métodos:*
-        *   receiveLocation(ReceiveLocationCommand command): void
-        *   evaluateLocation(EvaluateLocationCommand command): LocationStatus
-
-##### Query Services
-
-*   **SafeZoneQueryService**
-    *   Proporciona consultas de solo lectura relacionadas con las zonas seguras configuradas.
-    *   *Métodos:*
-        *   getActiveSafeZone(GetActiveSafeZoneQuery query): Optional<SafeZone>
-        *   getSafeZonesByFragileCitizen(FragileCitizenId fragileCitizenId): List<SafeZone>
-
-*   **LocationTrackingQueryService**
-    *   Proporciona información de seguimiento sin modificar el estado del dominio.
-    *   *Métodos:*
-        *   getCurrentLocation(GetCurrentLocationQuery query): Optional<Location>
-        *   getLocationHistory(GetLocationHistoryQuery query): List<Location>
-        *   getLocationStatus(GetLocationStatusQuery query): Optional<LocationStatus>
-
-##### Command Handlers
-
-*   **CreateSafeZoneCommandHandler**
-    *   Recibe `CreateSafeZoneCommand` y delega la creación al `SafeZoneCommandService`.
-*   **UpdateSafeZoneCommandHandler**
-    *   Procesa `UpdateSafeZoneCommand` y coordina la actualización de los límites de una zona existente.
-*   **ActivateSafeZoneCommandHandler**
-    *   Procesa `ActivateSafeZoneCommand` y activa la zona segura correspondiente.
-*   **DeactivateSafeZoneCommandHandler**
-    *   Procesa `DeactivateSafeZoneCommand` y desactiva la zona segura correspondiente.
-*   **ReceiveLocationCommandHandler**
-    *   Recibe `ReceiveLocationCommand` y valida que la ubicación pueda ser procesada.
-    *   Obtiene la SafeZone activa del Fragile Citizen y coordina la evaluación espacial de la ubicación.
-    *   Actualiza el seguimiento de ubicación (`LocationTracking`).
-    *   Si la ubicación se encuentra fuera de la zona segura, coordina el registro de la `ZoneViolation`.
-
-##### Event Handlers
-
-*   **LocationReceivedEventHandler**
-    *   Procesa `LocationReceivedEvent`.
-    *   Coordina la evaluación de la ubicación recibida respecto a la SafeZone activa.
-*   **LocationStatusUpdatedEventHandler**
-    *   Procesa `LocationStatusUpdatedEvent`.
-    *   Si el resultado es `OUTSIDE_SAFE_ZONE`, coordina el registro de la violación y la generación de `SafeZoneViolationDetectedEvent`.
-*   **SafeZoneViolationDetectedEventHandler**
-    *   Responsable de preparar la publicación del evento de integración hacia Emergency & Alerting a través del puerto de salida correspondiente.
-    *   No genera una alerta ni determina su severidad; su responsabilidad se limita a comunicar que se detectó una violación de zona.
-
-##### Internal Application Services
-
-*   **LocationEvaluationApplicationService**
-    *   Coordina el flujo de extremo a extremo en la evaluación de una ubicación:
-        1. Recupera la SafeZone activa.
-        2. Invoca el `GeofenceEvaluationService`.
-        3. Actualiza el agregado `LocationTracking`.
-        4. Registra una `ZoneViolation` cuando corresponde.
-        5. Publica los eventos de dominio resultantes.
-    *   *Flujo principal:*
-        *   `ReceiveLocationCommand` $\rightarrow$ `LocationTrackingCommandService` $\rightarrow$ `SafeZoneRepository` $\rightarrow$ `GeofenceEvaluationService` $\rightarrow$ `LocationTrackingRepository` $\rightarrow$ `ZoneViolationRepository` $\rightarrow$ `SafeZoneViolationDetectedEvent`
-
-##### Application Ports
-
-*   **Inbound Ports:**
-    *   **WearableLocationInputPort:** Puerto de entrada utilizado para recibir ubicaciones provenientes del adaptador del wearable.
-        *   *Métodos:*
-            *   receiveLocation(ReceiveLocationCommand command): void
-*   **Outbound Ports:**
-    *   **MobilityEventOutputPort:** Puerto de salida utilizado para publicar eventos de integración hacia otros Bounded Contexts.
-        *   *Métodos:*
-            *   publish(SafeZoneViolationDetectedEvent event): void
-
-##### Responsabilidades de la Application Layer
-
-*   Orquestar los casos de uso del Bounded Context.
-*   Coordinar Commands, Queries y Domain Events.
-*   Invocar los agregados y servicios del dominio.
-*   Utilizar las interfaces de repositorio definidas en el Domain Layer.
-*   Coordinar la recepción y evaluación de ubicaciones.
-*   Coordinar el registro de `ZoneViolation`.
-*   Publicar `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-*   Mantener la lógica de negocio compleja fuera de esta capa.
-*   No gestionar alertas, incidentes, severidad ni escalamiento, ya que esas responsabilidades pertenecen a Emergency & Alerting.
+-   *Command Services:* `SafeZoneCommandService`, `LocationTrackingCommandService`, `CommunicationCommandService`.
+-   *Query Services:* `LocationTrackingQueryService`, `CommunicationQueryService` (y consultas de zonas seguras).
+-   *Event Handlers:* `SafeZoneViolationDetectedEventHandler` despacha la publicación de `SafeZoneViolationDetectedEvent` hacia `MobilityEventOutputPort`.
+-   *Ports:* `WearableLocationInputPort` (entrada) y `MobilityEventOutputPort` (salida).
 
 #### 2.6.6.4. Infrastructure Layer
 
-Implementa los mecanismos técnicos que permiten persistir la información del Bounded Context Mobility & Geofencing, recibir ubicaciones desde el Wearable Device y publicar eventos hacia otros Bounded Contexts. Esta capa contiene las implementaciones concretas de los puertos definidos por las capas Domain y Application, sin introducir reglas de negocio propias.
+Implementa la persistencia JPA, la suscripción MQTT y la publicación de eventos en memoria.
 
-##### Persistence Implementations (Repositories)
+##### Persistence & Assemblers
 
-*   **SafeZoneRepositoryImpl**
-    *   Implementación concreta de `SafeZoneRepository`.
-    *   Utiliza Spring Data JPA para persistir y recuperar agregados `SafeZone`.
-    *   *Métodos:*
-        *   save(SafeZone safeZone): SafeZone
-        *   findById(SafeZoneId id): Optional<SafeZone>
-        *   findActiveByFragileCitizenId(FragileCitizenId citizenId): Optional<SafeZone>
-        *   findAllByFragileCitizenId(FragileCitizenId citizenId): List<SafeZone>
+-   *Repositories:* `SafeZoneRepositoryImpl`, `LocationTrackingRepositoryImpl`, `ZoneViolationRepositoryImpl`, `CallSessionRepositoryImpl`, `CallLogRepositoryImpl`, respaldados por sus repositorios Spring Data JPA (`SafeZoneJpaRepository`, `LocationTrackingJpaRepository`, `LocationRecordJpaRepository`, `ZoneViolationJpaRepository`, `SpringDataCallSessionRepository`, `SpringDataCallLogRepository`).
+-   *JPA Entities:* `SafeZoneJpaEntity`, `LocationTrackingJpaEntity`, `LocationRecordJpaEntity`, `ZoneViolationJpaEntity`, `CallSessionJpaEntity`, `CallLogJpaEntity`.
+-   *Assemblers:* `SafeZoneAssembler` (y conversores de persistencia entre agregados y entidades JPA).
 
-*   **LocationTrackingRepositoryImpl**
-    *   Implementación concreta de `LocationTrackingRepository`.
-    *   Gestiona la persistencia del estado actual y el historial de ubicaciones.
-    *   *Métodos:*
-        *   save(LocationTracking tracking): LocationTracking
-        *   findByFragileCitizenId(FragileCitizenId citizenId): Optional<LocationTracking>
-        *   findHistoryByFragileCitizenId(FragileCitizenId citizenId, Instant periodStart, Instant periodEnd): List<Location>
+##### Messaging & Event Publishing
 
-*   **ZoneViolationRepositoryImpl**
-    *   Implementación concreta de `ZoneViolationRepository`.
-    *   Persiste las violaciones de zonas seguras detectadas por el dominio.
-    *   *Métodos:*
-        *   save(ZoneViolation violation): ZoneViolation
-        *   findByFragileCitizenId(FragileCitizenId citizenId): List<ZoneViolation>
-        *   findBySafeZoneId(SafeZoneId safeZoneId): List<ZoneViolation>
-
-##### JPA Entities
-
-*   **SafeZoneJpaEntity**
-    *   Representación persistente del agregado SafeZone en base de datos relacional.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   name: String
-        *   latitude: Double
-        *   longitude: Double
-        *   radiusInMeters: Double
-        *   status: String
-        *   createdAt: Instant
-        *   updatedAt: Instant
-
-*   **LocationTrackingJpaEntity**
-    *   Representación persistente del seguimiento actual de un Fragile Citizen.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   currentLatitude: Double
-        *   currentLongitude: Double
-        *   accuracyInMeters: Double
-        *   currentStatus: String
-        *   lastUpdatedAt: Instant
-
-*   **LocationRecordJpaEntity**
-    *   Representa un registro individual e inmutable del historial de ubicaciones.
-    *   *Atributos:*
-        *   id: UUID
-        *   locationTrackingId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-*   **ZoneViolationJpaEntity**
-    *   Representación persistente de una violación de zona segura detectada.
-    *   *Atributos:*
-        *   id: UUID
-        *   safeZoneId: UUID
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   detectedAt: Instant
-
-##### Spring Data JPA Repositories
-
-*   **SafeZoneJpaRepository**
-    *   Repositorio Spring Data utilizado por `SafeZoneRepositoryImpl`.
-    *   *Métodos:*
-        *   findById(UUID id)
-        *   findByFragileCitizenIdAndStatus(UUID fragileCitizenId, String status)
-        *   findAllByFragileCitizenId(UUID fragileCitizenId)
-
-*   **LocationTrackingJpaRepository**
-    *   Repositorio Spring Data utilizado para acceder al seguimiento actual.
-    *   *Métodos:*
-        *   findByFragileCitizenId(UUID fragileCitizenId)
-
-*   **LocationRecordJpaRepository**
-    *   Repositorio Spring Data utilizado para consultar el historial de telemetría de ubicaciones.
-    *   *Métodos:*
-        *   findByLocationTrackingIdAndRecordedAtBetween(UUID trackingId, Instant start, Instant end)
-
-*   **ZoneViolationJpaRepository**
-    *   Repositorio Spring Data utilizado para consultar las violaciones registradas.
-    *   *Métodos:*
-        *   findByFragileCitizenId(UUID fragileCitizenId)
-        *   findBySafeZoneId(UUID safeZoneId)
-
-##### Assemblers & Converters
-
-*   **SafeZonePersistenceAssembler**
-    *   Convierte bidireccionalmente entre el agregado de dominio `SafeZone` y `SafeZoneJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(SafeZone safeZone): SafeZoneJpaEntity
-        *   toDomain(SafeZoneJpaEntity entity): SafeZone
-
-*   **LocationTrackingPersistenceAssembler**
-    *   Convierte bidireccionalmente entre `LocationTracking` y `LocationTrackingJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(LocationTracking tracking): LocationTrackingJpaEntity
-        *   toDomain(LocationTrackingJpaEntity entity): LocationTracking
-
-*   **ZoneViolationPersistenceAssembler**
-    *   Convierte bidireccionalmente entre `ZoneViolation` y `ZoneViolationJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(ZoneViolation violation): ZoneViolationJpaEntity
-        *   toDomain(ZoneViolationJpaEntity entity): ZoneViolation
-
-*   **CoordinatesConverter**
-    *   Convierte el Value Object `Coordinates` a los campos persistentes `latitude` y `longitude`, y viceversa.
-
-##### Inbound Infrastructure Adapters
-
-*   **WearableLocationAdapter**
-    *   Implementa el mecanismo técnico utilizado para recibir las ubicaciones provenientes del Wearable Device (mediante HTTP, MQTT u otro protocolo IoT).
-    *   Convierte el mensaje externo recibido en `WearableLocationMessage` y lo entrega al `WearableLocationInputPort`.
-    *   No contiene lógica de evaluación de geocercas.
-
-##### Outbound Infrastructure Adapters (Messaging)
-
-*   **MobilityEventPublisherAdapter**
-    *   Implementa el puerto de salida `MobilityEventOutputPort`.
-    *   Publica eventos de integración mediante el mecanismo de mensajería (Message Broker: RabbitMQ/Kafka).
-    *   Publica principalmente `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-    *   *Métodos:*
-        *   publish(SafeZoneViolationDetectedEvent event): void
-
-*   **SafeZoneViolationIntegrationEvent**
-    *   Representación serializable del evento de integración enviado fuera del Bounded Context.
-    *   *Atributos:*
-        *   eventId: UUID
-        *   fragileCitizenId: UUID
-        *   safeZoneId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   detectedAt: Instant
-
-##### Infrastructure Configuration
-
-*   **MobilityPersistenceConfiguration:** Configura los componentes de persistencia JPA, conexiones al pool de base de datos y gestión de transacciones.
-*   **MobilityMessagingConfiguration:** Configura el broker de mensajería, exchanges/topics, serialización JSON y canales de publicación de eventos.
-*   **WearableIntegrationConfiguration:** Configura el conector y los endpoints del protocolo técnico de comunicación con el Wearable Device.
-
-##### Responsabilidades de la Infrastructure Layer
-
-*   Implementar técnicamente los repositorios definidos por el Domain Layer.
-*   Persistir de forma consistente `SafeZone`, `LocationTracking`, `LocationRecord` y `ZoneViolation`.
-*   Implementar la capa técnica de transporte y comunicación con el Wearable Device.
-*   Publicar eventos de integración hacia el broker para el consumo de Emergency & Alerting.
-*   Configurar los beans de Spring para JPA, base de datos y mensajería asíncrona.
-*   Transformar objetos de dominio a entidades de persistencia y viceversa (aislando la base de datos).
-*   Mantener los detalles tecnológicos y dependencias de frameworks fuera del Domain y Application Layer.
-*   No implementar reglas de negocio como la evaluación de geocercas o la determinación de violaciones; estas responsabilidades pertenecen estrictamente al Domain Layer.
+-   `WearableLocationMqttSubscriber` y `WearableLocationMessageHandler`: Suscriben al tópico `location` del broker Mosquitto mediante MQTT sobre WebSocket (QoS 1) y delegan en `WearableLocationInputPort`.
+-   `MobilityEventPublisherAdapter`: Implementa `MobilityEventOutputPort` y publica `SafeZoneViolationIntegrationEvent` (`eventId: UUID`, `fragileCitizenId: UUID`, `safeZoneId: UUID`, `latitude: Double`, `longitude: Double`, `detectedAt: Instant`) en memoria mediante Spring Application Events hacia Emergency & Alerting.
 
 #### 2.6.6.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -11806,14 +11411,14 @@ La Tabla 4.28 presenta las decisiones consideradas en el despliegue.
 
 <a id="tabla-4-28"></a>**Tabla 4.28.** Consideraciones de despliegue
 
-| Decision | Description |
+| Decisión | Descripción |
 |---|---|
-| **Transporte de telemetría** | En la presente iteración, la pulsera es reemplazada por el IoT Simulator, que publica la telemetría y los eventos del dispositivo mediante MQTT en canales independientes (`vitals`, `alerts`, `location`, `activity` y `sleep`), de modo que cada Bounded Context se suscriba únicamente a lo que consume. El broker Mosquitto se despliega en la misma máquina virtual y el backend se suscribe mediante MQTT sobre WebSocket. Las alertas críticas se publican con QoS 1 y la telemetría de rutina con QoS 0. Un broker gestionado, como HiveMQ Cloud o EMQX, podrá reemplazar a Mosquitto cuando se integre la pulsera física, modificando únicamente la dirección configurada en el backend. |
-| **Seguridad del simulador y del broker** | El broker permite conexiones anónimas y la API del simulador no implementa autenticación, además de utilizar el servidor de desarrollo de Flask. Por ello, el acceso se restringe mediante el firewall de la red a las direcciones IP del equipo y del backend, y el simulador se utiliza únicamente como herramienta de desarrollo y validación. |
-| **Ciclo de vida de la infraestructura** | La infraestructura del simulador se encuentra definida como código y puede crearse o destruirse con un solo comando, por lo que se mantiene activa únicamente durante las pruebas y demostraciones. |
-| **Eventos de integración** | Debido a que los Bounded Contexts se despliegan dentro de una única REST API, los eventos de integración entre ellos se publican en memoria mediante Spring Application Events, sin requerir infraestructura adicional. Los puertos de salida definidos en cada contexto, como `MobilityEventOutputPort`, permiten reemplazar este mecanismo por un Message Broker como RabbitMQ si en el futuro los contextos se despliegan de forma independiente. |
-| **Ubicación de los servicios** | La REST API y la base de datos se despliegan en la región Chile Central de Azure, la más cercana a Lima, para reducir la latencia hacia los usuarios y entre ambos servicios. |
-| **Recursos de la máquina virtual** | La máquina virtual de los Web Services cuenta con 1 GiB de RAM, por lo que el contenedor de la API se limita a 768 MB y la JVM utiliza el recolector de basura serial y un máximo del 70 % de esa memoria. |
+| **Transporte de telemetría** | El IoT Simulator publica la telemetría en Mosquitto mediante MQTT sobre TCP (puerto 1883), en tópicos independientes (`vitals`, `alerts`, `location`, `activity`, `sleep`), con QoS 0 para la telemetría de rutina y QoS 1 para las señales críticas. El backend se suscribe mediante MQTT sobre WebSocket (puerto 9001) con QoS 1 a los tópicos `vitals` (Health Monitoring), `location` (Mobility & Geofencing) y `activity` y `sleep` (Care Routines & Wellness); la suscripción al tópico `alerts` está prevista para una versión posterior. |
+| **Seguridad del simulador y broker** | Mosquitto admite conexiones anónimas y el simulador Flask carece de autenticación, por lo que el acceso se restringe por firewall a las IPs del equipo y del backend exclusivamente en pruebas. |
+| **Ciclo de vida del simulador** | Definido como código y levantado o destruido bajo demanda durante pruebas y demostraciones. |
+| **Eventos de integración** | Publicados en memoria mediante Spring Application Events dentro de la API Spring Boot a través de `MobilityEventOutputPort` y `MobilityEventPublisherAdapter`. |
+| **Ubicación de servicios** | API REST y base de datos PostgreSQL desplegadas en Azure Chile Central. |
+| **Recursos de la VM** | Máquina virtual de 1 GiB de RAM con contenedor limitado a 768 MB, recolector Serial GC y tope del 70 % de memoria asignada. |
 
 #### Deployment Diagram
 
@@ -14288,7 +13893,7 @@ Ante una alerta de caída, esperaría que el detalle muestre los signos vitales 
 
 ### 4.3.3. Evaluaciones según heurísticas
 
-La evaluación heurística se realizó sobre el prototipo de alta fidelidad de la aplicación móvil, considerando principios de usabilidad, diseño inclusivo y arquitectura de información. A continuación se presentan su alcance, las tareas evaluadas y los problemas encontrados con su severidad y recomendación. Como la evaluación se hizo sobre el prototipo, para cada problema se indica también su estado en la versión entregada al cierre del Sprint 2, revisado en la rama `develop` de cada aplicación: el commit `d33414a` de Kotlin y el commit `0ced4d7` de Flutter.
+La evaluación heurística se realizó sobre el prototipo de alta fidelidad de la aplicación móvil, considerando principios de usabilidad, diseño inclusivo y arquitectura de información. A continuación se presentan su alcance, las tareas evaluadas y los problemas encontrados con su severidad y recomendación. Como la evaluación se hizo sobre el prototipo, para cada problema se indica también su estado en las aplicaciones implementadas, revisado durante el Sprint 3 en la rama `develop` de cada aplicación (el commit `d85dd7c` de Kotlin y el commit `8769be1` de Flutter), y se presenta como evidencia una captura de cada aplicación en ejecución en un emulador Android, junto a la pantalla correspondiente del prototipo.
 
 #### UX Heuristics & Principles Evaluation
 **Usability - Inclusive Design - Information Architecture**
@@ -14350,7 +13955,7 @@ La Tabla 4.130 resume los problemas encontrados y su estado en la versión entre
 | 1 | Los campos de fecha/hora en "Nueva toma", "Nueva cita" y "Nueva actividad" se muestran vacíos, sin placeholder ni formato de referencia (ej. HH:MM) | 2 | Usability: Prevención de errores | Corregido | Corregido |
 | 2 | El reordenamiento de contactos de emergencia solo puede hacerse mediante gesto de "mantener presionado y arrastrar", sin alternativa accesible (botones subir/bajar) | 3 | Inclusive Design: Proporciona experiencias comparables | Corregido | Corregido |
 | 3 | Las opciones del panel "Buscar y filtrar" se muestran como filas de texto plano, sin checkbox ni indicador visual de selección, pese a ser una selección múltiple con contador ("Aplicar · 0") | 2 | Usability: Reconocimiento antes que recuerdo | Corregido | Corregido |
-| 4 | En "Exportar expediente", las opciones de periodo se listan en orden "Últimos 30 días" → "Últimos 7 días", invirtiendo la progresión lógica de menor a mayor duración | 1 | Information Architecture: Organization Systems | Persiste | No implementado |
+| 4 | En "Exportar expediente", las opciones de periodo se listan en orden "Últimos 30 días" → "Últimos 7 días", invirtiendo la progresión lógica de menor a mayor duración | 1 | Information Architecture: Organization Systems | Corregido | Persiste |
 | 5 | El gráfico de "Sueño" usa tonos de verde muy similares entre sí (Profundo/Ligero) junto con un tono naranja (Despierta) para diferenciar tres estados, sin patrón o textura adicional | 2 | Inclusive Design: Proporciona experiencias comparables | No implementado | No implementado |
 
 
@@ -14381,6 +13986,15 @@ Agregar placeholders con el formato esperado y un ícono reconocible de reloj/ca
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Los campos de fecha y hora son selectores con un ícono de reloj o de calendario y siempre muestran un valor. En Kotlin, `RoutineTimeField` y `RoutineDateField` (`careroutineswellness/presentation/common/RoutineFormFields.kt`) abren un `TimePicker` y un `DatePickerDialog`; en Flutter, `routine_form_fields.dart` usa `showTimePicker` y `showDatePicker` con los íconos `Icons.schedule` e `Icons.calendar_today_outlined`.
 
+La Figura 4.47 muestra el formulario Nueva toma en ambas aplicaciones: el campo Hora de la toma presenta el ícono de reloj y un valor inicial. Los formularios Nueva cita y Nueva actividad utilizan los mismos campos.
+
+<a id="figura-4-47"></a>**Figura 4.47.** Formulario Nueva toma en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/kotlin-med-form.png" alt="Formulario Nueva toma en Kotlin" width="250"></td><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/flutter-med-form.png" alt="Formulario Nueva toma en Flutter" width="250"></td></tr>
+</table>
+
 ---
 **PROBLEMA #2: Reordenamiento de contactos de emergencia sin alternativa accesible al gesto de arrastre**
 
@@ -14388,9 +14002,9 @@ Agregar placeholders con el formato esperado y un ícono reconocible de reloj/ca
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.47 muestra la pantalla Contactos de emergencia.
+En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.48 muestra la pantalla Contactos de emergencia.
 
-<a id="figura-4-47"></a>**Figura 4.47.** Pantalla Contactos de emergencia
+<a id="figura-4-48"></a>**Figura 4.48.** Pantalla Contactos de emergencia
 
 ![Vista de contactos de emergencia](assets/images/chatper4/heuristics-evaluations/emergency-contacts.png)
 
@@ -14398,6 +14012,15 @@ En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de u
 Agregar una alternativa accesible al drag-and-drop, como botones de flecha arriba/abajo en el menú de tres puntos de cada contacto, o una opción "Cambiar prioridad" dentro de "Editar contacto".
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada contacto tiene botones para subir y bajar su prioridad, y no se usa el gesto de arrastre. En Kotlin, `ContactCard.kt` (`emergencyalerting/presentation/emergencycontacts/component`) muestra los botones `ic_arrow_up` e `ic_arrow_down`; en Flutter, `contact_card.dart` muestra los botones "Subir" y "Bajar" con `Icons.keyboard_arrow_up` e `Icons.keyboard_arrow_down`.
+
+La Figura 4.49 muestra la pantalla Contactos de emergencia en ambas aplicaciones, con los botones para subir y bajar la prioridad de cada contacto.
+
+<a id="figura-4-49"></a>**Figura 4.49.** Pantalla Contactos de emergencia en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/kotlin-contacts.png" alt="Contactos de emergencia en Kotlin" width="250"></td><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/flutter-contacts.png" alt="Contactos de emergencia en Flutter" width="250"></td></tr>
+</table>
 
 ---
 
@@ -14407,9 +14030,9 @@ Agregar una alternativa accesible al drag-and-drop, como botones de flecha arrib
 **Heurística violada:** Usability - Reconocimiento antes que recuerdo
 
 **Problema:**
-En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.48 muestra el panel Buscar y filtrar del módulo de Salud.
+En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.50 muestra el panel Buscar y filtrar del módulo de Salud.
 
-<a id="figura-4-48"></a>**Figura 4.48.** Panel Buscar y filtrar del módulo de Salud
+<a id="figura-4-50"></a>**Figura 4.50.** Panel Buscar y filtrar del módulo de Salud
 
 ![Vista de buscar y filtrar del módulo de salud](assets/images/chatper4/heuristics-evaluations/search-and-filter.png)
 
@@ -14417,6 +14040,15 @@ En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco,
 Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila seleccionada, de forma que el usuario pueda reconocer su selección sin necesidad de recordarla.
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada opción seleccionada cambia de fondo y de borde y muestra un ícono de check, y el botón indica cuántas opciones se eligieron. En Kotlin lo hace `FilterOptionRow` en `VitalFilterSheet.kt`; en Flutter, `vital_filter_sheet.dart`.
+
+La Figura 4.51 muestra el panel Buscar y filtrar en ambas aplicaciones con dos opciones seleccionadas: cada una aparece resaltada con un check y el botón indica "Aplicar · 2".
+
+<a id="figura-4-51"></a>**Figura 4.51.** Panel Buscar y filtrar en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/kotlin-filter.png" alt="Panel Buscar y filtrar en Kotlin" width="250"></td><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/flutter-filter.png" alt="Panel Buscar y filtrar en Flutter" width="250"></td></tr>
+</table>
 
 ---
 
@@ -14426,16 +14058,25 @@ Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila 
 **Heurística violada:** Information Architecture - Organization Systems
 
 **Problema:**
-En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.49 muestra la pantalla Exportar expediente.
+En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.52 muestra la pantalla Exportar expediente.
 
-<a id="figura-4-49"></a>**Figura 4.49.** Pantalla Exportar expediente
+<a id="figura-4-52"></a>**Figura 4.52.** Pantalla Exportar expediente
 
 ![Vista de exportar expediente](assets/images/chatper4/heuristics-evaluations/export-file.png)
 
 **Recomendación:**
 Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 días", "Personalizado".
 
-**Estado en la versión entregada:** Persiste en Kotlin: `ExportRecordSheet.kt` (`healthmonitoring/presentation/vitalhistory/component`) muestra "Últimos 30 días" antes que "Últimos 7 días" y deja seleccionada la primera opción. En Flutter no está implementado: el botón "Exportar PDF" del historial muestra un aviso de que la función aún no está disponible. La corrección queda para el Sprint 3.
+**Estado en la versión entregada:** Corregido en Kotlin durante el Sprint 3: `ExportRecordSheet.kt` (`healthmonitoring/presentation/vitalhistory/component`) presenta las opciones en el orden "Últimos 7 días", "Últimos 30 días" y "Personalizado", y deja seleccionada la primera ([Pull Request #36 de guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app/pull/36)). En Flutter, la exportación se implementó en el Sprint 3 (US19), pero `export_record_sheet.dart` (`health_monitoring/presentation/vital_history/components`) todavía lista "Últimos 30 días" antes de "Últimos 7 días", por lo que el problema persiste.
+
+La Figura 4.53 muestra la hoja Exportar expediente en Kotlin, con los periodos ordenados de menor a mayor duración.
+
+<a id="figura-4-53"></a>**Figura 4.53.** Exportar expediente en la versión implementada en Kotlin
+
+<table>
+<tr><th align="center">Kotlin</th></tr>
+<tr><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/kotlin-export.png" alt="Exportar expediente en Kotlin" width="250"></td></tr>
+</table>
 
 ---
 
@@ -14445,16 +14086,25 @@ Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 dí
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.50 muestra la pantalla Sueño del módulo de Rutinas.
+En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.54 muestra la pantalla Sueño del módulo de Rutinas.
 
-<a id="figura-4-50"></a>**Figura 4.50.** Pantalla Sueño del módulo de Rutinas
+<a id="figura-4-54"></a>**Figura 4.54.** Pantalla Sueño del módulo de Rutinas
 
 ![Vista de registro del sueño](assets/images/chatper4/heuristics-evaluations/sleep-record.png)
 
 **Recomendación:**
 Usar colores con mayor contraste entre sí (ej. verde oscuro, celeste y naranja) o agregar un patrón/textura distinto a cada barra además del color, siguiendo WCAG 1.4.1 (no depender únicamente del color para transmitir información).
 
-**Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando se implementen las fases de sueño (US17).
+**Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando la pantalla distinga las fases de sueño.
+
+La Figura 4.55 muestra la pantalla Sueño en ambas aplicaciones, que presenta el tiempo total, la continuidad y los despertares de cada noche sin distinguir fases.
+
+<a id="figura-4-55"></a>**Figura 4.55.** Pantalla Sueño en la versión implementada
+
+<table>
+<tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
+<tr><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/kotlin-sleep.png" alt="Pantalla Sueño en Kotlin" width="250"></td><td align="center"><img src="assets/images/chatper4/heuristics-evaluations/delivered/flutter-sleep.png" alt="Pantalla Sueño en Flutter" width="250"></td></tr>
+</table>
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -14474,21 +14124,21 @@ Al cierre del Sprint 1, Guardian+ contaba con el Landing Page desplegado en Clou
 
 En el Sprint 3, último del proyecto, se completaron los 18 elementos comprometidos, con 69 Story Points frente a una velocidad prevista de 45. La aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %), con IAM, Profile, Subscriptions, Mobility & Geofencing y los reportes de salud; las dos aplicaciones pagan la suscripción con Stripe en modo de prueba; y los Web Services incorporaron el catálogo de planes, la consulta filtrada de incidentes (TS01) y la sincronización de las pulseras con el IoT Simulator.
 
-Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil del Sprint 2 reforzó ese resultado: la entrevistada describió la interfaz como intuitiva y atractiva, propuso distinguir los valores alterados por color y con una alerta, que es como la aplicación ya los presenta, y destacó el registro de la medicación y de las citas, así como la ubicación para acompañar a su familiar cuando se queda solo en casa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación persiste en Kotlin y el gráfico de fases de sueño todavía no se implementa.
+Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil del Sprint 2 reforzó ese resultado: la entrevistada describió la interfaz como intuitiva y atractiva, propuso distinguir los valores alterados por color y con una alerta, que es como la aplicación ya los presenta, y destacó el registro de la medicación y de las citas, así como la ubicación para acompañar a su familiar cuando se queda solo en casa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación está corregido en Kotlin y persiste en Flutter, y el gráfico de sueño todavía no distingue fases.
 
 A partir de estos resultados, el equipo plantea las siguientes recomendaciones para los siguientes pasos del roadmap de Guardian+:
 
 - Reemplazar el IoT Simulator por la pulsera basada en ESP32-S3 con su firmware, manteniendo los mismos tópicos MQTT para que el backend no cambie.
 - Pasar la integración con Stripe del modo de prueba al modo de producción, con los planes y precios definitivos.
-- Aplicar las recomendaciones pendientes de la evaluación heurística: el orden de los periodos de exportación en Kotlin y el contraste del gráfico de sueño.
+- Aplicar las recomendaciones pendientes de la evaluación heurística: el orden de los periodos de exportación en Flutter y el contraste del gráfico de sueño cuando distinga las fases.
 - Realizar la prueba piloto descrita en la sección 1.2.2.3 para medir las hipótesis H1 a H4 y ampliar las entrevistas de validación a más cuidadores.
 - Incorporar al Landing Page elementos más dinámicos, como sugirieron los usuarios entrevistados, para captar mejor la atención del visitante.
 
 ## Video About-the-Product
 
-El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.51 muestra una captura del video.
+El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.56 muestra una captura del video.
 
-<a id="figura-4-51"></a>**Figura 4.51.** Video About-the-Product de Guardian+
+<a id="figura-4-56"></a>**Figura 4.56.** Video About-the-Product de Guardian+
 
 ![Video About-the-Product](assets/images/chatper4/about-the-product/about-the-product-video.png)
 
@@ -14521,9 +14171,9 @@ La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inici
 | 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
 | 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
 
-La Figura 4.52 muestra un cuadro del video, durante la sesión de QA del equipo.
+La Figura 4.57 muestra un cuadro del video, durante la sesión de QA del equipo.
 
-<a id="figura-4-52"></a>**Figura 4.52.** Video About-the-Team de Guardian+
+<a id="figura-4-57"></a>**Figura 4.57.** Video About-the-Team de Guardian+
 
 ![Video About-the-Team](assets/images/chatper4/about-the-team/about-the-team-video.png)
 

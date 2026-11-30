@@ -3403,11 +3403,11 @@ La vista de contexto representa la arquitectura objetivo de la solución. Las vi
 
 #### 2.5.3.1. Software Architecture Context Level Diagrams
 
-En esta sección se presenta la vista de contexto de Guardian+ aplicando el C4 Model, elaborada con Structurizr. Este diagrama posiciona a Guardian+ como un único sistema de software en el centro, y muestra alrededor a los actores que lo utilizan y a los sistemas externos con los que se integra, sin entrar todavía en detalles internos de implementación.
+En esta sección se presenta la vista de contexto de Guardian+ aplicando el C4 Model, elaborada con Structurizr. La vista corresponde a la arquitectura objetivo de la solución. Este diagrama posiciona a Guardian+ como un único sistema de software en el centro, y muestra alrededor a los actores que lo utilizan y a los sistemas externos con los que se integra, sin entrar todavía en detalles internos de implementación.
 
-Guardian+ es utilizado por tres tipos de actores: el Familiar, quien supervisa remotamente el bienestar de la persona bajo cuidado sin estar presente de forma permanente; el Cuidador, encargado del cuidado frecuente o permanente de dicha persona, ya sea de forma particular o institucional; y la Persona bajo cuidado (adulto mayor, persona con discapacidad o en situación de dependencia), quien interactúa con el sistema físicamente a través de la pulsera IoT.
+Guardian+ es utilizado por tres tipos de actores: el Familiar, quien supervisa remotamente el bienestar de la persona bajo cuidado sin estar presente de forma permanente; el Cuidador, encargado del cuidado frecuente o permanente de dicha persona, ya sea de forma particular o institucional; y la Persona bajo cuidado (adulto mayor, persona con discapacidad o en situación de dependencia), quien interactúa con el sistema físicamente a través de la pulsera IoT. En la versión actual, la pulsera es reemplazada por el IoT Simulator.
 
-El sistema se integra con cuatro servicios externos, cada uno resolviendo una necesidad específica que Guardian+ no implementa por sí mismo: Stripe, para el procesamiento de pagos y suscripciones; un servicio de notificaciones push/SMS, para el despacho de alertas y recordatorios; un servicio de videollamada, que habilita la comunicación directa en tiempo real entre familiar/cuidador y la persona bajo cuidado; y Google Maps, utilizado tanto para la geocodificación y el cálculo de geocercas en el backend como para la visualización del mapa y la ubicación en tiempo real dentro de la aplicación móvil. La Figura 2.40 presenta el diagrama de contexto.
+En la arquitectura objetivo, el sistema se integra con cuatro servicios externos, cada uno resolviendo una necesidad específica que Guardian+ no implementa por sí mismo: Stripe, para el procesamiento de pagos y suscripciones; un servicio de notificaciones push/SMS, para el despacho de alertas y recordatorios; un servicio de videollamada, que habilita la comunicación directa en tiempo real entre familiar/cuidador y la persona bajo cuidado; y Google Maps, utilizado tanto para la geocodificación y el cálculo de geocercas en el backend como para la visualización del mapa y la ubicación en tiempo real dentro de la aplicación móvil. En la versión actual, de estos servicios están integrados Stripe, en modo de prueba desde el Sprint 3, y las notificaciones push, mediante Firebase Cloud Messaging; el envío de SMS se simula dentro del backend, la comunicación directa usa la marcación telefónica nativa del smartphone y los mapas se muestran con OpenStreetMap, sin consultar Google Maps. A su vez, la versión actual utiliza dos servicios que no forman parte del diagrama: Brevo, para los correos de IAM, y Google, para el inicio de sesión con una cuenta de Google. La sección 2.5.3 detalla estas diferencias. La Figura 2.40 presenta el diagrama de contexto.
 
 <a id="figura-2-40"></a>**Figura 2.40.** Diagrama de contexto de Guardian+
 
@@ -5388,7 +5388,7 @@ Los beneficios disponibles son administrados mediante el catálogo de `Entitleme
 
 El Bounded Context **Profile** pertenece al Generic Domain de Guardian+. Su responsabilidad consiste en gestionar la información descriptiva de los usuarios, los perfiles de las personas bajo cuidado, las relaciones de cuidado entre familiares o cuidadores y la persona a su cargo, y las preferencias de idioma, accesibilidad y notificaciones de la aplicación.
 
-Este contexto separa la información personal de la identidad y la autenticación: utiliza `UserId` únicamente como referencia externa al Bounded Context IAM y no almacena contraseñas, tokens ni credenciales. Al establecer o finalizar una relación de cuidado publica los eventos `CareRelationshipEstablished` y `CareRelationshipEnded`, que Emergency & Alerting utiliza para mantener actualizados los contactos de emergencia. La integración directa con IAM queda pendiente hasta que dicho contexto se implemente en el backend.
+Este contexto separa la información personal de la identidad y la autenticación: utiliza `UserId` únicamente como referencia externa al Bounded Context IAM y no almacena contraseñas, tokens ni credenciales. Al establecer o finalizar una relación de cuidado publica los eventos `CareRelationshipEstablished` y `CareRelationshipEnded`, que son el contrato previsto para que Emergency & Alerting mantenga sincronizados los contactos de emergencia; por ahora, Emergency & Alerting consulta a Profile mediante `ProfileContextFacade` para verificar las relaciones de cuidado activas y obtener el nombre de la persona bajo cuidado. El Bounded Context IAM está implementado en los Web Services desde el Sprint 2 y expone `IamContextFacade`; desde Profile quedan pendientes la validación de `UserId` mediante esa interfaz y el consumo de `UserAccountRegisteredIntegrationEvent` (sección 2.6.4.4).
 
 La arquitectura táctica se implementa sobre Java y Spring Boot con una estructura de paquetes dividida en cuatro capas: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.profile` del repositorio `guardian-plus-platform`, con la siguiente estructura:
 
@@ -6320,19 +6320,19 @@ Actualmente, la aplicación móvil utiliza el identificador de la cuenta de IAM 
 
 #### 2.6.4.5. Bounded Context Software Architecture Component Level Diagrams
 
-La Figura 2.56 presenta la arquitectura a nivel de componentes propuesta para el Bounded Context **Profile**. La vista representa la organización general necesaria para administrar perfiles de usuario, perfiles de personas bajo cuidado, relaciones de cuidado y preferencias de aplicación.
+La Figura 2.56 presenta la arquitectura a nivel de componentes del Bounded Context **Profile**, responsable de administrar los perfiles de usuario, los perfiles de las personas bajo cuidado, las relaciones de cuidado y las preferencias de la aplicación. Los componentes con borde continuo están implementados al cierre del Sprint 2, mientras que los que se muestran con borde punteado y sin color, junto con sus relaciones, corresponden a integraciones previstas.
 
 <a id="figura-2-56"></a>**Figura 2.56.** Diagrama de componentes del Bounded Context Profile
 
 ![Profile Component Level Diagram](../assets/images/chapterII/Profile/ProofileComponents.png)
 
-La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia los clientes de Guardian+. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`.
+La **Interface Layer** se representa mediante los componentes REST responsables de exponer las operaciones del contexto hacia las aplicaciones móviles en Kotlin y Flutter. En la implementación actual estas responsabilidades se encuentran distribuidas entre `UserProfilesController`, `CareRecipientProfilesController`, `CareRelationshipsController` y `UserPreferencesController`. Esta capa incluye también `ProfileContextFacade`, la interfaz pública que Emergency & Alerting consulta para conocer los cuidadores con una relación de cuidado activa y el nombre de la persona bajo cuidado, sin acceder al modelo interno de Profile.
 
 Las solicitudes recibidas son delegadas hacia la Application Layer, implementada mediante Command Services y Query Services específicos para cada Aggregate Root. Esta capa coordina los casos de uso sin incorporar directamente las reglas propias del dominio.
 
 La lógica principal del dominio se concentra en cuatro Aggregate Roots: `UserProfile`, `CareRecipientProfile`, `CareRelationship` y `UserPreferences`. Adicionalmente, `CareRelationshipPolicy` encapsula la regla que evita establecer relaciones activas duplicadas entre un mismo usuario y una misma persona bajo cuidado.
 
-El diagrama incluye además el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa.
+El diagrama incluye además, con borde punteado, el adaptador hacia IAM, que corresponde a la integración pendiente descrita en la sección anterior: IAM ya expone `IamContextFacade`, pero Profile todavía no lo consume y mantiene `UserId` únicamente como referencia externa. Del mismo modo, la relación entre el publicador de eventos y los demás Bounded Contexts se muestra punteada, porque ningún contexto consume todavía los Domain Events de Profile.
 
 La **Infrastructure Layer** implementada actualmente incluye los Repository Adapters, entidades JPA, Persistence Repositories, Persistence Assemblers, converters requeridos y la configuración técnica del contexto. La persistencia se realiza sobre las tablas propias de Profile y los Domain Events registrados por los Aggregate Roots son publicados utilizando la infraestructura de eventos proporcionada por Spring.
 
@@ -6676,14 +6676,19 @@ Las columnas `person_under_care_id` y `wearable_device_id` referencian, respecti
 
 ### 2.6.6. Bounded Context: Mobility & Geofencing
 
-El Bounded Context **Mobility & Geofencing** pertenece al Supporting Domain de Guardian+. Su responsabilidad consiste en gestionar el seguimiento de ubicación de un Fragile Citizen, administrar las Safe Zones configuradas y evaluar las ubicaciones recibidas para determinar si la persona permanece dentro de una zona segura o si se ha producido una Safe Zone Violation.
+El Bounded Context **Mobility & Geofencing** (`com.healthify.guardian.platform.mobilitygeofencing`) gestiona el seguimiento de ubicación de un `Fragile Citizen`, la administración de `Safe Zones`, la detección de `SafeZoneViolation` y el canal de comunicación directa. Publica eventos de integración en memoria mediante Spring Application Events hacia Emergency & Alerting y recibe telemetría de ubicación mediante MQTT sobre WebSocket (broker Mosquitto, tópico `location`) y endpoints REST.
 
-Este contexto recibe la ubicación del Wearable Device, valida las coordenadas, mantiene el estado de ubicación y publica el evento de integración `SafeZoneViolation` cuando detecta una salida de la zona segura, que Emergency & Alerting consume para gestionar la respuesta y el escalamiento. A diferencia de Health Monitoring, no interpreta signos vitales, y su responsabilidad termina en la detección y el registro de los eventos de ubicación.
+Está implementado en Java y Spring Boot bajo Tactical DDD y Clean Architecture en cuatro capas:
 
-La arquitectura táctica se implementa sobre Java y Spring Boot con una estructura de paquetes dividida en cuatro capas: domain, interfaces, application e infrastructure. Su código se organiza en el paquete `com.healthify.guardian.platform.mobilitygeofencing` del repositorio `guardian-plus-platform`, con la siguiente estructura:
-
-```
+```text
 com.healthify.guardian.platform.mobilitygeofencing/
+├── application/
+│   ├── internal/
+│   │   ├── commandservices/
+│   │   ├── eventhandlers/
+│   │   └── queryservices/
+│   └── ports/
+│       └── inbound/
 ├── domain/
 │   ├── model/
 │   │   ├── aggregates/
@@ -6691,526 +6696,121 @@ com.healthify.guardian.platform.mobilitygeofencing/
 │   │   ├── entities/
 │   │   ├── events/
 │   │   ├── queries/
+│   │   ├── repositories/
 │   │   └── valueobjects/
 │   ├── repositories/
 │   └── services/
-├── interfaces/
-│   ├── events/
-│   ├── rest/
-│   │   ├── controllers/
-│   │   ├── resources/
-│   │   └── transform/
-│   └── transform/
-├── application/
-│   ├── internal/
-│   │   ├── commandservices/
-│   │   └── queryservices/
-│   └── ports/
-│       └── inbound/
-└── infrastructure/
-    ├── persistence/
-    │   └── jpa/
-    │       ├── adapters/
-    │       ├── assemblers/
-    │       ├── entities/
-    │       └── repositories/
-    └── publisher/
+├── infrastructure/
+│   ├── messaging/
+│   │   └── mqtt/
+│   ├── persistence/
+│   │   └── jpa/
+│   │       ├── adapters/
+│   │       ├── assemblers/
+│   │       ├── entities/
+│   │       └── repositories/
+│   └── publisher/
+└── interfaces/
+    ├── events/
+    ├── rest/
+    │   ├── controllers/
+    │   ├── resources/
+    │   └── transform/
+    └── transform/
 ```
 
 #### 2.6.6.1. Domain Layer
 
-Encapsula la lógica pura del dominio de movilidad y geocercas, las reglas de configuración de zonas seguras y la evaluación de las ubicaciones recibidas desde el dispositivo wearable. El dominio determina si una ubicación se encuentra dentro o fuera de una SafeZone y registra una violación cuando corresponde, sin asumir responsabilidades propias de Emergency & Alerting, como la generación de alertas, escalamiento o gestión de incidentes.
+Contiene los agregados, entidades, value objects, servicios, comandos, consultas, eventos y contratos de repositorio del dominio de movilidad, geocercas y comunicación directa.
 
 ##### Aggregates
 
-*   **SafeZone**
-    *   Agregado raíz que representa una zona geográfica segura configurada para un Fragile Citizen.
-    *   Mantiene las reglas y límites necesarios para determinar si una ubicación pertenece a la zona.
-    *   Es responsable de preservar la consistencia de la configuración de la zona, incluyendo su estado activo.
-    *   *Atributos:*
-        *   id: SafeZoneId
-        *   fragileCitizenId: FragileCitizenId
-        *   name: String
-        *   boundary: SafeZoneBoundary
-        *   status: SafeZoneStatus
-        *   createdAt: Instant
-        *   updatedAt: Instant
-    *   *Métodos:*
-        *   SafeZone(CreateSafeZoneCommand command)
-        *   updateBoundary(SafeZoneBoundary boundary): void
-        *   activate(): void
-        *   deactivate(): void
-        *   contains(Location location): boolean
-        *   isActive(): boolean
-
-*   **LocationTracking**
-    *   Agregado raíz que representa el registro de seguimiento de ubicación de un Fragile Citizen.
-    *   Cada ubicación recibida se procesa y conserva como parte del historial de seguimiento, evitando que el agregado SafeZone tenga que mantener una colección potencialmente ilimitada de ubicaciones.
-    *   *Atributos:*
-        *   id: LocationTrackingId
-        *   fragileCitizenId: FragileCitizenId
-        *   currentLocation: Location
-        *   currentStatus: LocationStatus
-        *   lastUpdatedAt: Instant
-    *   *Métodos:*
-        *   LocationTracking(FragileCitizenId fragileCitizenId)
-        *   recordLocation(Location location, LocationStatus status): void
-        *   getCurrentLocation(): Location
-        *   getCurrentStatus(): LocationStatus
+-   **SafeZone:** Zona geográfica segura asociada a un `Fragile Citizen` con límites y estado activo/inactivo.
+    -   *Atributos:* `id: SafeZoneId`, `fragileCitizenId: FragileCitizenId`, `name: String`, `boundary: SafeZoneBoundary`, `status: SafeZoneStatus`, `createdAt: Instant`, `updatedAt: Instant`.
+    -   *Métodos:* `SafeZone(CreateSafeZoneCommand)`, `updateBoundary(SafeZoneBoundary)`, `activate()`, `deactivate()`, `contains(Location): boolean`, `isActive(): boolean`.
+-   **LocationTracking:** Seguimiento vigente e historial de ubicaciones de un `Fragile Citizen`.
+    -   *Atributos:* `id: LocationTrackingId`, `fragileCitizenId: FragileCitizenId`, `currentLocation: Location`, `currentStatus: LocationStatus`, `lastUpdatedAt: Instant`.
+    -   *Métodos:* `LocationTracking(FragileCitizenId)`, `recordLocation(Location, LocationStatus)`, `getCurrentLocation(): Location`, `getCurrentStatus(): LocationStatus`.
+-   **CallSession:** Sesión de comunicación directa asociada a un `Fragile Citizen`.
 
 ##### Entities
 
-*   **ZoneViolation**
-    *   Entidad que representa el registro de una ubicación que fue determinada como externa a una SafeZone activa.
-    *   Su propósito es conservar la ocurrencia de la violación dentro del contexto de movilidad. La generación y gestión de la alerta correspondiente pertenece a Emergency & Alerting.
-    *   *Atributos:*
-        *   id: ZoneViolationId
-        *   safeZoneId: SafeZoneId
-        *   fragileCitizenId: FragileCitizenId
-        *   location: Location
-        *   detectedAt: Instant
-    *   *Métodos:*
-        *   ZoneViolation(SafeZoneId safeZoneId, FragileCitizenId fragileCitizenId, Location location)
-        *   getLocation(): Location
-        *   getDetectedAt(): Instant
+-   **ZoneViolation:** Registro de una ubicación evaluada fuera de una `SafeZone` activa.
+    -   *Atributos:* `id: ZoneViolationId`, `safeZoneId: SafeZoneId`, `fragileCitizenId: FragileCitizenId`, `location: Location`, `detectedAt: Instant`.
+    -   *Métodos:* `ZoneViolation(SafeZoneId, FragileCitizenId, Location)`, `getLocation(): Location`, `getDetectedAt(): Instant`.
+-   **CallLogEntry:** Registro de historial de llamadas realizadas o no atendidas.
 
 ##### Value Objects
 
-*   **Coordinates:** Encapsula las coordenadas geográficas de una ubicación (latitude: Double, longitude: Double). Invariante: latitud entre $-90.0$ y $90.0$, longitud entre $-180.0$ y $180.0$. Método: isValid().
-*   **Location:** Representa una ubicación capturada por el wearable (coordinates: Coordinates, recordedAt: Instant, accuracyInMeters: Double). Es inmutable y representa el valor recibido para un instante determinado.
-*   **SafeZoneBoundary:** Encapsula los límites geográficos de una SafeZone mediante un centro y un radio (center: Coordinates, radiusInMeters: Double). Invariante: radio mayor que 0. Método: contains(Coordinates coordinates).
-*   **LocationStatus:** Representa el resultado de la evaluación de una ubicación respecto a una zona segura. Valores: WITHIN_SAFE_ZONE, OUTSIDE_SAFE_ZONE.
-*   **SafeZoneStatus:** Representa el estado de una zona segura. Valores: ACTIVE, INACTIVE.
-*   **SafeZoneId:** Identificador inmutable de una zona segura, basado en UUID.
-*   **LocationTrackingId:** Identificador inmutable del agregado de seguimiento, basado en UUID.
-*   **ZoneViolationId:** Identificador inmutable de una violación de zona, basado en UUID.
-*   **FragileCitizenId:** Identificador de referencia inmutable del Fragile Citizen monitoreado.
+-   `Coordinates(latitude: Double, longitude: Double)`: Latitud en $[-90.0, 90.0]$ y longitud en $[-180.0, 180.0]$; `isValid()`.
+-   `Location(coordinates: Coordinates, recordedAt: Instant, accuracyInMeters: Double)`: Ubicación inmutable capturada.
+-   `SafeZoneBoundary(center: Coordinates, radiusInMeters: Double)`: Centro y radio mayor que `0`; `contains(Coordinates)`.
+-   `LocationStatus`: `WITHIN_SAFE_ZONE`, `OUTSIDE_SAFE_ZONE`.
+-   `SafeZoneStatus`: `ACTIVE`, `INACTIVE`.
+-   `SafeZoneId`, `LocationTrackingId`, `ZoneViolationId`, `FragileCitizenId`: Identificadores inmutables (`UUID`).
+-   `CallStatus`, `CallType`, `WristbandCapabilityProfile`: Estados, tipos de llamada y capacidades del dispositivo.
 
 ##### Domain Services
 
-*   **GeofenceEvaluationService**
-    *   Servicio de dominio encargado de evaluar una ubicación contra los límites de una SafeZone.
-    *   Se utiliza porque la evaluación geográfica no representa una responsabilidad exclusiva de una única entidad y requiere aplicar una regla espacial del dominio.
-    *   *Métodos:*
-        *   evaluate(Location location, SafeZoneBoundary boundary): LocationStatus
-        *   isInside(Location location, SafeZoneBoundary boundary): boolean
+-   **GeofenceEvaluationService:** Evalúa una `Location` contra un `SafeZoneBoundary` (`evaluate(Location, SafeZoneBoundary): LocationStatus`, `isInside(Location, SafeZoneBoundary): boolean`).
 
-##### Commands & Queries (Domain Model)
+##### Commands & Queries
 
-*   CreateSafeZoneCommand(UUID fragileCitizenId, String name, Coordinates center, Double radiusInMeters)
-*   UpdateSafeZoneCommand(UUID safeZoneId, String name, Coordinates center, Double radiusInMeters)
-*   ActivateSafeZoneCommand(UUID safeZoneId)
-*   DeactivateSafeZoneCommand(UUID safeZoneId)
-*   ReceiveLocationCommand(UUID fragileCitizenId, Coordinates coordinates, Double accuracyInMeters, Instant recordedAt)
-*   EvaluateLocationCommand(UUID fragileCitizenId, UUID locationTrackingId)
-*   GetCurrentLocationQuery(FragileCitizenId fragileCitizenId)
-*   GetLocationHistoryQuery(FragileCitizenId fragileCitizenId, Instant periodStart, Instant periodEnd)
-*   GetActiveSafeZoneQuery(FragileCitizenId fragileCitizenId)
-*   GetLocationStatusQuery(FragileCitizenId fragileCitizenId)
+-   *Commands:* `CreateSafeZoneCommand`, `UpdateSafeZoneCommand`, `ActivateSafeZoneCommand`, `DeactivateSafeZoneCommand`, `DeleteSafeZoneCommand`, `ReceiveLocationCommand`.
+-   *Queries:* `GetLocationHistoryQuery` (y consultas de ubicación actual, estado y zona activa).
 
 ##### Domain Events
 
-*   SafeZoneCreatedEvent: Emitido después de crear correctamente una nueva SafeZone.
-*   LocationReceivedEvent: Emitido después de validar y registrar una ubicación proveniente del wearable.
-*   LocationStatusUpdatedEvent: Emitido después de evaluar una ubicación y determinar su estado respecto a la SafeZone.
-*   SafeZoneViolationDetectedEvent: Emitido cuando una ubicación válida es evaluada como OUTSIDE_SAFE_ZONE. Este evento puede ser publicado hacia Emergency & Alerting, que se encarga de iniciar el flujo correspondiente de alertamiento.
+-   `SafeZoneCreatedEvent`, `SafeZoneUpdatedEvent`, `SafeZoneActivatedEvent`, `SafeZoneDeactivatedEvent`, `SafeZoneDeletedEvent`.
+-   `LocationReceivedEvent`, `LocationStatusUpdatedEvent`, `SafeZoneViolationDetectedEvent`.
 
 ##### Repositories (Domain Interfaces)
 
-*   **SafeZoneRepository:**
-    *   save(SafeZone safeZone): SafeZone
-    *   findById(SafeZoneId id): Optional<SafeZone>
-    *   findActiveByFragileCitizenId(FragileCitizenId citizenId): Optional<SafeZone>
-    *   findAllByFragileCitizenId(FragileCitizenId citizenId): List<SafeZone>
-*   **LocationTrackingRepository:**
-    *   save(LocationTracking tracking): LocationTracking
-    *   findByFragileCitizenId(FragileCitizenId citizenId): Optional<LocationTracking>
-    *   findHistoryByFragileCitizenId(FragileCitizenId citizenId, Instant periodStart, Instant periodEnd): List<Location>
-*   **ZoneViolationRepository:**
-    *   save(ZoneViolation violation): ZoneViolation
-    *   findByFragileCitizenId(FragileCitizenId citizenId): List<ZoneViolation>
-    *   findBySafeZoneId(SafeZoneId safeZoneId): List<ZoneViolation>
+-   `SafeZoneRepository`: `save`, `findById`, `findActiveByFragileCitizenId`, `findAllByFragileCitizenId`.
+-   `LocationTrackingRepository`: `save`, `findByFragileCitizenId`, `findHistoryByFragileCitizenId`.
+-   `ZoneViolationRepository`: `save`, `findByFragileCitizenId`, `findBySafeZoneId`.
+-   `CallSessionRepository`, `CallLogRepository`.
+
 
 #### 2.6.6.2. Interface Layer
 
-Expone las capacidades del Bounded Context Mobility & Geofencing hacia clientes externos y sistemas con los que se integra. Esta capa transforma las solicitudes externas en comandos del dominio y adapta los eventos de dominio para su publicación hacia otros contextos, sin contener reglas propias de negocio.
+Expone la API REST y los adaptadores de entrada/salida de eventos y transformaciones sin lógica de negocio.
 
 ##### REST Controllers
 
-*   **SafeZoneController**
-    *   Expone las operaciones relacionadas con la administración de SafeZone.
-    *   Permite crear, actualizar, activar y desactivar zonas seguras.
-    *   *Endpoints:*
-        *   `POST /api/v1/safe-zones`
-        *   `PUT /api/v1/safe-zones/{safeZoneId}`
-        *   `PATCH /api/v1/safe-zones/{safeZoneId}/activate`
-        *   `PATCH /api/v1/safe-zones/{safeZoneId}/deactivate`
-        *   `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}/active`
+-   `SafeZonesController`: `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}`, `GET /api/v1/safe-zones/fragile-citizen/{fragileCitizenId}/active`, `POST /api/v1/safe-zones`, `PUT /api/v1/safe-zones/{safeZoneId}`, `DELETE /api/v1/safe-zones/{safeZoneId}`, `PATCH /api/v1/safe-zones/{safeZoneId}/activate`, `PATCH /api/v1/safe-zones/{safeZoneId}/deactivate`.
+-   `LocationTrackingController`: `GET /api/v1/location-tracking/{fragileCitizenId}/current`, `GET /api/v1/location-tracking/{fragileCitizenId}/status`, `GET /api/v1/location-tracking/{fragileCitizenId}/history`.
+-   `CommunicationController`: `GET /api/v1/communication/{fragileCitizenId}/device-capabilities`, `POST /api/v1/communication/calls/start`, `POST /api/v1/communication/calls/{callId}/end`, `POST /api/v1/communication/calls/log-unanswered`, `GET /api/v1/communication/{fragileCitizenId}/call-logs`, `POST /api/v1/communication/haptic-alert`.
 
-*   **LocationTrackingController**
-    *   Expone las operaciones relacionadas con la consulta del seguimiento de ubicación.
-    *   Permite consultar la ubicación actual, el estado actual y el historial de ubicaciones de un Fragile Citizen.
-    *   *Endpoints:*
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/current`
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/status`
-        *   `GET /api/v1/location-tracking/{fragileCitizenId}/history`
+##### Inbound & Outbound Adapters / Resources / Assemblers
 
-##### Inbound Adapters (Wearable Integration)
-
-*   **WearableLocationConsumer**
-    *   Adaptador de entrada responsable de recibir las ubicaciones enviadas por el Wearable Device.
-    *   Convierte el mensaje externo del dispositivo en un `ReceiveLocationCommand`.
-    *   No realiza directamente la evaluación de la geocerca; delega el procesamiento al Application Layer.
-    *   *Métodos:*
-        *   consumeLocation(WearableLocationMessage message): void
-        *   toCommand(WearableLocationMessage message): ReceiveLocationCommand
-
-*   **WearableLocationMessage**
-    *   Representa el mensaje externo recibido desde el dispositivo wearable.
-    *   *Atributos:*
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   recordedAt: Instant
-
-##### REST Resources
-
-*   **SafeZoneResource**
-    *   Representa la respuesta HTTP asociada a una SafeZone.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   name: String
-        *   latitude: Double
-        *   longitude: Double
-        *   radiusInMeters: Double
-        *   status: String
-
-*   **CurrentLocationResource**
-    *   Representa la ubicación actual del Fragile Citizen.
-    *   *Atributos:*
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-*   **LocationHistoryResource**
-    *   Representa un elemento individual del historial de ubicaciones.
-    *   *Atributos:*
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-##### Transformers & Assemblers
-
-*   **SafeZoneResourceAssembler**
-    *   Transforma entidades del dominio SafeZone en `SafeZoneResource` para respuestas REST.
-    *   *Métodos:*
-        *   toResource(SafeZone safeZone): SafeZoneResource
-
-*   **LocationResourceAssembler**
-    *   Transforma objetos del dominio Location y LocationTracking en recursos REST.
-    *   *Métodos:*
-        *   toCurrentResource(LocationTracking tracking): CurrentLocationResource
-        *   toHistoryResource(Location location): LocationHistoryResource
-
-*   **WearableLocationTransformer**
-    *   Convierte la carga útil del wearable en el comando ejecutable por el Application Layer.
-    *   *Métodos:*
-        *   toCommand(WearableLocationMessage message): ReceiveLocationCommand
-
-##### Outbound Adapters (Event Publishers)
-
-*   **MobilityEventPublisher**
-    *   Adaptador de salida responsable de publicar eventos de integración hacia otros Bounded Contexts.
-    *   Publica principalmente `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-    *   No crea ni gestiona alertas; únicamente comunica el hecho ocurrido en Mobility & Geofencing.
-    *   *Métodos:*
-        *   publish(SafeZoneViolationDetectedEvent event): void
-
-##### Responsabilidades de la Interface Layer
-
-*   Recibir solicitudes HTTP provenientes de clientes autorizados.
-*   Recibir mensajes de telemetría de ubicación provenientes del Wearable Device.
-*   Validar el formato y estructura básica de los datos de entrada.
-*   Transformar DTOs y mensajes externos en comandos de aplicación.
-*   Transformar resultados del dominio en recursos de respuesta normalizados.
-*   Publicar eventos de integración hacia otros Bounded Contexts.
-*   Mantener desacoplada la infraestructura de transporte respecto a la lógica de negocio del dominio.
+-   *Inbound:* `WearableLocationConsumer` transforma `WearableLocationMessage` (`fragileCitizenId`, `latitude`, `longitude`, `accuracyInMeters`, `recordedAt`) en `ReceiveLocationCommand` mediante `WearableLocationTransformer`.
+-   *REST Resources:* `SafeZoneResource`, `CreateSafeZoneResource`, `UpdateSafeZoneResource`, `CurrentLocationResource`, `LocationStatusResource`, `LocationHistoryResource`, `LocationTrackingResource`, `DeviceCapabilitiesResource`, `StartCallRequestResource`, `CallSessionResource`, `RegisterCallLogRequestResource`, `CallLogEntryResource`, `HapticAlertRequestResource`.
+-   *Assemblers:* `SafeZoneResourceAssembler`, `LocationResourceAssembler`, `CommunicationResourceAssembler`.
 
 #### 2.6.6.3. Application Layer
 
-Orquesta los casos de uso del Bounded Context Mobility & Geofencing, coordinando comandos, consultas, agregados, repositorios y eventos de dominio. Esta capa define los flujos de aplicación, pero delega las reglas de negocio y las invariantes al Domain Layer.
+Orquesta comandos, consultas, manejadores de eventos y puertos de entrada/salida delegando las reglas al dominio.
 
-##### Command Services
-
-*   **SafeZoneCommandService**
-    *   Coordina los casos de uso relacionados con la administración del ciclo de vida de SafeZone.
-    *   *Métodos:*
-        *   createSafeZone(CreateSafeZoneCommand command): SafeZone
-        *   updateSafeZone(UpdateSafeZoneCommand command): SafeZone
-        *   activateSafeZone(ActivateSafeZoneCommand command): void
-        *   deactivateSafeZone(DeactivateSafeZoneCommand command): void
-
-*   **LocationTrackingCommandService**
-    *   Coordina la recepción y procesamiento de las ubicaciones provenientes del wearable.
-    *   Utiliza `GeofenceEvaluationService` para determinar si la ubicación se encuentra dentro o fuera de la zona segura.
-    *   Cuando se detecta una salida de la zona, coordina el registro de la `ZoneViolation` y la publicación del evento correspondiente.
-    *   *Métodos:*
-        *   receiveLocation(ReceiveLocationCommand command): void
-        *   evaluateLocation(EvaluateLocationCommand command): LocationStatus
-
-##### Query Services
-
-*   **SafeZoneQueryService**
-    *   Proporciona consultas de solo lectura relacionadas con las zonas seguras configuradas.
-    *   *Métodos:*
-        *   getActiveSafeZone(GetActiveSafeZoneQuery query): Optional<SafeZone>
-        *   getSafeZonesByFragileCitizen(FragileCitizenId fragileCitizenId): List<SafeZone>
-
-*   **LocationTrackingQueryService**
-    *   Proporciona información de seguimiento sin modificar el estado del dominio.
-    *   *Métodos:*
-        *   getCurrentLocation(GetCurrentLocationQuery query): Optional<Location>
-        *   getLocationHistory(GetLocationHistoryQuery query): List<Location>
-        *   getLocationStatus(GetLocationStatusQuery query): Optional<LocationStatus>
-
-##### Command Handlers
-
-*   **CreateSafeZoneCommandHandler**
-    *   Recibe `CreateSafeZoneCommand` y delega la creación al `SafeZoneCommandService`.
-*   **UpdateSafeZoneCommandHandler**
-    *   Procesa `UpdateSafeZoneCommand` y coordina la actualización de los límites de una zona existente.
-*   **ActivateSafeZoneCommandHandler**
-    *   Procesa `ActivateSafeZoneCommand` y activa la zona segura correspondiente.
-*   **DeactivateSafeZoneCommandHandler**
-    *   Procesa `DeactivateSafeZoneCommand` y desactiva la zona segura correspondiente.
-*   **ReceiveLocationCommandHandler**
-    *   Recibe `ReceiveLocationCommand` y valida que la ubicación pueda ser procesada.
-    *   Obtiene la SafeZone activa del Fragile Citizen y coordina la evaluación espacial de la ubicación.
-    *   Actualiza el seguimiento de ubicación (`LocationTracking`).
-    *   Si la ubicación se encuentra fuera de la zona segura, coordina el registro de la `ZoneViolation`.
-
-##### Event Handlers
-
-*   **LocationReceivedEventHandler**
-    *   Procesa `LocationReceivedEvent`.
-    *   Coordina la evaluación de la ubicación recibida respecto a la SafeZone activa.
-*   **LocationStatusUpdatedEventHandler**
-    *   Procesa `LocationStatusUpdatedEvent`.
-    *   Si el resultado es `OUTSIDE_SAFE_ZONE`, coordina el registro de la violación y la generación de `SafeZoneViolationDetectedEvent`.
-*   **SafeZoneViolationDetectedEventHandler**
-    *   Responsable de preparar la publicación del evento de integración hacia Emergency & Alerting a través del puerto de salida correspondiente.
-    *   No genera una alerta ni determina su severidad; su responsabilidad se limita a comunicar que se detectó una violación de zona.
-
-##### Internal Application Services
-
-*   **LocationEvaluationApplicationService**
-    *   Coordina el flujo de extremo a extremo en la evaluación de una ubicación:
-        1. Recupera la SafeZone activa.
-        2. Invoca el `GeofenceEvaluationService`.
-        3. Actualiza el agregado `LocationTracking`.
-        4. Registra una `ZoneViolation` cuando corresponde.
-        5. Publica los eventos de dominio resultantes.
-    *   *Flujo principal:*
-        *   `ReceiveLocationCommand` $\rightarrow$ `LocationTrackingCommandService` $\rightarrow$ `SafeZoneRepository` $\rightarrow$ `GeofenceEvaluationService` $\rightarrow$ `LocationTrackingRepository` $\rightarrow$ `ZoneViolationRepository` $\rightarrow$ `SafeZoneViolationDetectedEvent`
-
-##### Application Ports
-
-*   **Inbound Ports:**
-    *   **WearableLocationInputPort:** Puerto de entrada utilizado para recibir ubicaciones provenientes del adaptador del wearable.
-        *   *Métodos:*
-            *   receiveLocation(ReceiveLocationCommand command): void
-*   **Outbound Ports:**
-    *   **MobilityEventOutputPort:** Puerto de salida utilizado para publicar eventos de integración hacia otros Bounded Contexts.
-        *   *Métodos:*
-            *   publish(SafeZoneViolationDetectedEvent event): void
-
-##### Responsabilidades de la Application Layer
-
-*   Orquestar los casos de uso del Bounded Context.
-*   Coordinar Commands, Queries y Domain Events.
-*   Invocar los agregados y servicios del dominio.
-*   Utilizar las interfaces de repositorio definidas en el Domain Layer.
-*   Coordinar la recepción y evaluación de ubicaciones.
-*   Coordinar el registro de `ZoneViolation`.
-*   Publicar `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-*   Mantener la lógica de negocio compleja fuera de esta capa.
-*   No gestionar alertas, incidentes, severidad ni escalamiento, ya que esas responsabilidades pertenecen a Emergency & Alerting.
+-   *Command Services:* `SafeZoneCommandService`, `LocationTrackingCommandService`, `CommunicationCommandService`.
+-   *Query Services:* `LocationTrackingQueryService`, `CommunicationQueryService` (y consultas de zonas seguras).
+-   *Event Handlers:* `SafeZoneViolationDetectedEventHandler` despacha la publicación de `SafeZoneViolationDetectedEvent` hacia `MobilityEventOutputPort`.
+-   *Ports:* `WearableLocationInputPort` (entrada) y `MobilityEventOutputPort` (salida).
 
 #### 2.6.6.4. Infrastructure Layer
 
-Implementa los mecanismos técnicos que permiten persistir la información del Bounded Context Mobility & Geofencing, recibir ubicaciones desde el Wearable Device y publicar eventos hacia otros Bounded Contexts. Esta capa contiene las implementaciones concretas de los puertos definidos por las capas Domain y Application, sin introducir reglas de negocio propias.
+Implementa la persistencia JPA, la suscripción MQTT y la publicación de eventos en memoria.
 
-##### Persistence Implementations (Repositories)
+##### Persistence & Assemblers
 
-*   **SafeZoneRepositoryImpl**
-    *   Implementación concreta de `SafeZoneRepository`.
-    *   Utiliza Spring Data JPA para persistir y recuperar agregados `SafeZone`.
-    *   *Métodos:*
-        *   save(SafeZone safeZone): SafeZone
-        *   findById(SafeZoneId id): Optional<SafeZone>
-        *   findActiveByFragileCitizenId(FragileCitizenId citizenId): Optional<SafeZone>
-        *   findAllByFragileCitizenId(FragileCitizenId citizenId): List<SafeZone>
+-   *Repositories:* `SafeZoneRepositoryImpl`, `LocationTrackingRepositoryImpl`, `ZoneViolationRepositoryImpl`, `CallSessionRepositoryImpl`, `CallLogRepositoryImpl`, respaldados por sus repositorios Spring Data JPA (`SafeZoneJpaRepository`, `LocationTrackingJpaRepository`, `LocationRecordJpaRepository`, `ZoneViolationJpaRepository`, `SpringDataCallSessionRepository`, `SpringDataCallLogRepository`).
+-   *JPA Entities:* `SafeZoneJpaEntity`, `LocationTrackingJpaEntity`, `LocationRecordJpaEntity`, `ZoneViolationJpaEntity`, `CallSessionJpaEntity`, `CallLogJpaEntity`.
+-   *Assemblers:* `SafeZoneAssembler` (y conversores de persistencia entre agregados y entidades JPA).
 
-*   **LocationTrackingRepositoryImpl**
-    *   Implementación concreta de `LocationTrackingRepository`.
-    *   Gestiona la persistencia del estado actual y el historial de ubicaciones.
-    *   *Métodos:*
-        *   save(LocationTracking tracking): LocationTracking
-        *   findByFragileCitizenId(FragileCitizenId citizenId): Optional<LocationTracking>
-        *   findHistoryByFragileCitizenId(FragileCitizenId citizenId, Instant periodStart, Instant periodEnd): List<Location>
+##### Messaging & Event Publishing
 
-*   **ZoneViolationRepositoryImpl**
-    *   Implementación concreta de `ZoneViolationRepository`.
-    *   Persiste las violaciones de zonas seguras detectadas por el dominio.
-    *   *Métodos:*
-        *   save(ZoneViolation violation): ZoneViolation
-        *   findByFragileCitizenId(FragileCitizenId citizenId): List<ZoneViolation>
-        *   findBySafeZoneId(SafeZoneId safeZoneId): List<ZoneViolation>
-
-##### JPA Entities
-
-*   **SafeZoneJpaEntity**
-    *   Representación persistente del agregado SafeZone en base de datos relacional.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   name: String
-        *   latitude: Double
-        *   longitude: Double
-        *   radiusInMeters: Double
-        *   status: String
-        *   createdAt: Instant
-        *   updatedAt: Instant
-
-*   **LocationTrackingJpaEntity**
-    *   Representación persistente del seguimiento actual de un Fragile Citizen.
-    *   *Atributos:*
-        *   id: UUID
-        *   fragileCitizenId: UUID
-        *   currentLatitude: Double
-        *   currentLongitude: Double
-        *   accuracyInMeters: Double
-        *   currentStatus: String
-        *   lastUpdatedAt: Instant
-
-*   **LocationRecordJpaEntity**
-    *   Representa un registro individual e inmutable del historial de ubicaciones.
-    *   *Atributos:*
-        *   id: UUID
-        *   locationTrackingId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   accuracyInMeters: Double
-        *   status: String
-        *   recordedAt: Instant
-
-*   **ZoneViolationJpaEntity**
-    *   Representación persistente de una violación de zona segura detectada.
-    *   *Atributos:*
-        *   id: UUID
-        *   safeZoneId: UUID
-        *   fragileCitizenId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   detectedAt: Instant
-
-##### Spring Data JPA Repositories
-
-*   **SafeZoneJpaRepository**
-    *   Repositorio Spring Data utilizado por `SafeZoneRepositoryImpl`.
-    *   *Métodos:*
-        *   findById(UUID id)
-        *   findByFragileCitizenIdAndStatus(UUID fragileCitizenId, String status)
-        *   findAllByFragileCitizenId(UUID fragileCitizenId)
-
-*   **LocationTrackingJpaRepository**
-    *   Repositorio Spring Data utilizado para acceder al seguimiento actual.
-    *   *Métodos:*
-        *   findByFragileCitizenId(UUID fragileCitizenId)
-
-*   **LocationRecordJpaRepository**
-    *   Repositorio Spring Data utilizado para consultar el historial de telemetría de ubicaciones.
-    *   *Métodos:*
-        *   findByLocationTrackingIdAndRecordedAtBetween(UUID trackingId, Instant start, Instant end)
-
-*   **ZoneViolationJpaRepository**
-    *   Repositorio Spring Data utilizado para consultar las violaciones registradas.
-    *   *Métodos:*
-        *   findByFragileCitizenId(UUID fragileCitizenId)
-        *   findBySafeZoneId(UUID safeZoneId)
-
-##### Assemblers & Converters
-
-*   **SafeZonePersistenceAssembler**
-    *   Convierte bidireccionalmente entre el agregado de dominio `SafeZone` y `SafeZoneJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(SafeZone safeZone): SafeZoneJpaEntity
-        *   toDomain(SafeZoneJpaEntity entity): SafeZone
-
-*   **LocationTrackingPersistenceAssembler**
-    *   Convierte bidireccionalmente entre `LocationTracking` y `LocationTrackingJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(LocationTracking tracking): LocationTrackingJpaEntity
-        *   toDomain(LocationTrackingJpaEntity entity): LocationTracking
-
-*   **ZoneViolationPersistenceAssembler**
-    *   Convierte bidireccionalmente entre `ZoneViolation` y `ZoneViolationJpaEntity`.
-    *   *Métodos:*
-        *   toEntity(ZoneViolation violation): ZoneViolationJpaEntity
-        *   toDomain(ZoneViolationJpaEntity entity): ZoneViolation
-
-*   **CoordinatesConverter**
-    *   Convierte el Value Object `Coordinates` a los campos persistentes `latitude` y `longitude`, y viceversa.
-
-##### Inbound Infrastructure Adapters
-
-*   **WearableLocationAdapter**
-    *   Implementa el mecanismo técnico utilizado para recibir las ubicaciones provenientes del Wearable Device (mediante HTTP, MQTT u otro protocolo IoT).
-    *   Convierte el mensaje externo recibido en `WearableLocationMessage` y lo entrega al `WearableLocationInputPort`.
-    *   No contiene lógica de evaluación de geocercas.
-
-##### Outbound Infrastructure Adapters (Messaging)
-
-*   **MobilityEventPublisherAdapter**
-    *   Implementa el puerto de salida `MobilityEventOutputPort`.
-    *   Publica eventos de integración mediante el mecanismo de mensajería (Message Broker: RabbitMQ/Kafka).
-    *   Publica principalmente `SafeZoneViolationDetectedEvent` hacia Emergency & Alerting.
-    *   *Métodos:*
-        *   publish(SafeZoneViolationDetectedEvent event): void
-
-*   **SafeZoneViolationIntegrationEvent**
-    *   Representación serializable del evento de integración enviado fuera del Bounded Context.
-    *   *Atributos:*
-        *   eventId: UUID
-        *   fragileCitizenId: UUID
-        *   safeZoneId: UUID
-        *   latitude: Double
-        *   longitude: Double
-        *   detectedAt: Instant
-
-##### Infrastructure Configuration
-
-*   **MobilityPersistenceConfiguration:** Configura los componentes de persistencia JPA, conexiones al pool de base de datos y gestión de transacciones.
-*   **MobilityMessagingConfiguration:** Configura el broker de mensajería, exchanges/topics, serialización JSON y canales de publicación de eventos.
-*   **WearableIntegrationConfiguration:** Configura el conector y los endpoints del protocolo técnico de comunicación con el Wearable Device.
-
-##### Responsabilidades de la Infrastructure Layer
-
-*   Implementar técnicamente los repositorios definidos por el Domain Layer.
-*   Persistir de forma consistente `SafeZone`, `LocationTracking`, `LocationRecord` y `ZoneViolation`.
-*   Implementar la capa técnica de transporte y comunicación con el Wearable Device.
-*   Publicar eventos de integración hacia el broker para el consumo de Emergency & Alerting.
-*   Configurar los beans de Spring para JPA, base de datos y mensajería asíncrona.
-*   Transformar objetos de dominio a entidades de persistencia y viceversa (aislando la base de datos).
-*   Mantener los detalles tecnológicos y dependencias de frameworks fuera del Domain y Application Layer.
-*   No implementar reglas de negocio como la evaluación de geocercas o la determinación de violaciones; estas responsabilidades pertenecen estrictamente al Domain Layer.
+-   `WearableLocationMqttSubscriber` y `WearableLocationMessageHandler`: Suscriben al tópico `location` del broker Mosquitto mediante MQTT sobre WebSocket (QoS 1) y delegan en `WearableLocationInputPort`.
+-   `MobilityEventPublisherAdapter`: Implementa `MobilityEventOutputPort` y publica `SafeZoneViolationIntegrationEvent` (`eventId: UUID`, `fragileCitizenId: UUID`, `safeZoneId: UUID`, `latitude: Double`, `longitude: Double`, `detectedAt: Instant`) en memoria mediante Spring Application Events hacia Emergency & Alerting.
 
 #### 2.6.6.5. Bounded Context Software Architecture Component Level Diagrams
 
