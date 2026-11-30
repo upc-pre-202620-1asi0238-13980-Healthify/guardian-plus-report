@@ -2664,6 +2664,189 @@ La Tabla 4.100 detalla las tareas del Sprint 3. Las tareas TA-19 (TS02) y TA-20 
 | — | — | TA-40 | Student Outcome and Version Registry | Completar el Student Outcome del TB2 y registrar la versión del informe. | 2 | Azama Fukuda, Juan Pablo / Mechan Montenegro, Luciana Carolina / Luis Miranda, Diego Andres / López Monroy, Rodrigo Alfredo / Sanchez Cuadrado, Juan Antonio | Done |
 | — | — | TA-41 | Conclusions and recommendations | Actualizar las conclusiones y recomendaciones con los resultados del Sprint 3. | 2 | Mechan Montenegro, Luciana Carolina | Done |
 
+#### 4.2.3.4. Development Evidence for Sprint Review
+
+En esta sección se registran los commits que implementan el alcance del Sprint 3 en cada repositorio. La mayor parte del trabajo se concentró en la aplicación en Flutter, que incorporó los Bounded Contexts que le faltaban, y en la integración de pagos con Stripe en los Web Services y en las dos aplicaciones. El Landing Page no tuvo cambios funcionales en este Sprint y se mantiene con la versión `v1.0.0` publicada en el Sprint 1.
+
+##### Web Services — Subscriptions & Stripe
+
+Implementación del catálogo de planes de suscripción y del pago con Stripe en modo de prueba (SP02). El backend crea un PaymentIntent para el pago inicial o la renovación y entrega a la aplicación su `clientSecret`; Stripe confirma el resultado mediante el webhook `payment_intent.succeeded` o `payment_intent.payment_failed`, que se valida con su firma y se registra una sola vez para no procesar dos veces el mismo evento. El proveedor de pagos se elige con la variable `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER`, de modo que el flujo simulado del Sprint 2 se mantiene para el desarrollo local y las pruebas. El catálogo se integró mediante el Pull Request [#33](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform/pull/33), y la integración con Stripe, el 29 de noviembre. La Tabla 4.101 presenta los commits.
+
+<a id="tabla-4-101"></a>**Tabla 4.101.** Commits de Web Services: Subscriptions & Stripe
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/stripe-integration` | `99c6715` | `feat(subscriptions): integrate Stripe payments and webhooks` | 2026-11-20 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/subscription-plans-api` | `fdae055` | `feat(subscriptions): expose plan catalog and seed subscription plans` | 2026-11-25 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `develop` | `96c6de2` | `feat(subscriptions): integrate Stripe payments and webhooks` | 2026-11-29 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `fix/subscription-lifecycle` | `a62a84d` | `fix(subscriptions): harden lifecycle and Stripe payment idempotency` | 2026-11-26 |
+
+##### Web Services — Emergency & Alerting
+
+Implementación del endpoint de consulta y filtrado de incidentes de TS01, que pagina los incidentes del más reciente al más antiguo y los filtra por persona bajo cuidado, tipo de evento, severidad y rango de fechas, y del aviso a los cuidadores cuando una caída se descarta desde la pulsera (US10), que completa el flujo iniciado en el Sprint 2. La Tabla 4.102 presenta los commits.
+
+<a id="tabla-4-102"></a>**Tabla 4.102.** Commits de Web Services: Emergency & Alerting
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/incidents-api` | `bbc5d99` | `feat(emergency-alerting): add filtered incident query endpoint` | 2026-11-20 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/incidents-api` | `53b589b` | `chore: normalize TA-18 file formatting` | 2026-11-20 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/emergency-alerting-dismissal-notice` | `a355beb` | `feat(emergency-alerting): notify caregivers when a fall is dismissed from the wristband` | 2026-11-22 |
+
+##### Web Services — Health Monitoring & IAM
+
+En Health Monitoring, la desvinculación de una pulsera genera un evento de dominio y los vínculos y desvínculos se publican en el broker MQTT, para que el IoT Simulator empiece o deje de simular cada pulsera sin reiniciarse. Se integró mediante el Pull Request [#36](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform/pull/36). En IAM, los correos de verificación y los códigos OTP pasaron a enviarse desde el dominio `healthify.abrdns.com`, autenticado en Brevo. La Tabla 4.103 presenta los commits.
+
+<a id="tabla-4-103"></a>**Tabla 4.103.** Commits de Web Services: Health Monitoring & IAM
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `2fdb73c` | `feat(health-monitoring): raise an event when a wearable is unlinked` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `f5aa678` | `feat(health-monitoring): publish wearable link changes to the broker` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `1dddb42` | `test(health-monitoring): cover the wearable link change messages` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `feat/wearable-device-sync` | `76e946b` | `docs: explain how link changes reach the IoT simulator` | 2026-11-30 |
+| [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) | `chore/iam-healthify-sender` | `38a4856` | `chore(iam): send e-mails from the healthify.abrdns.com sender` | 2026-11-29 |
+
+##### Mobile App — Subscriptions & Stripe
+
+La aplicación en Kotlin consulta el catálogo de planes de la plataforma y paga los planes y las renovaciones con la PaymentSheet de Stripe, que recibe el `clientSecret` del backend. La clave publicable de Stripe se configura en `local.properties`, para que las claves de prueba no se suban al repositorio. Se integró mediante el Pull Request [#37](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app/pull/37). También se ordenaron los periodos de exportación del reporte de salud del más corto al más largo. La Tabla 4.104 presenta los commits.
+
+<a id="tabla-4-104"></a>**Tabla 4.104.** Commits de Mobile App: Subscriptions & Stripe
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `feat/stripe-payments` | `6c476e2` | `build(subscriptions): add the Stripe Android SDK and the publishable key setting` | 2026-11-30 |
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `feat/stripe-payments` | `1e44587` | `feat(subscriptions): request plans and payments from the platform` | 2026-11-30 |
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `feat/stripe-payments` | `b606626` | `feat(subscriptions): pay plans and renewals with the Stripe PaymentSheet` | 2026-11-30 |
+| [guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app) | `fix/export-period-order` | `457b730` | `fix(health-monitoring): list the export periods from shortest to longest` | 2026-11-29 |
+
+##### Mobile App (Flutter) — IAM & Profile
+
+La aplicación en Flutter se conectó a IAM: registro con verificación del correo, inicio de sesión en dos pasos con el código OTP, sesión persistente con el token Bearer, recuperación de contraseña e inicio de sesión y registro con Google. Se agregaron también el perfil, el onboarding de la persona bajo cuidado, las preferencias de idioma y accesibilidad y la consulta de la cuenta con sesión iniciada. Se integró mediante los Pull Requests [#7](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/7), [#9](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/9), [#12](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/12), [#13](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/13), [#14](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/14) y [#15](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/15). La Tabla 4.105 presenta los commits más representativos.
+
+<a id="tabla-4-105"></a>**Tabla 4.105.** Commits de Mobile App (Flutter): IAM & Profile
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `634d526` | `feat(auth): add IAM authentication data layer` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `6b4f3ab` | `feat(auth): wire persistent session and bearer authentication` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `816110a` | `feat(auth): connect login otp and session start flow` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `ebd1ff4` | `feat(auth): add user registration and email verification flow` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `5a04a02` | `feat(profile): add profile and settings screens` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `b04bd66` | `feat(profile): add personal data and care management flows` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `6eb652c` | `feat(profile): add language and accessibility preferences` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `dd7fac8` | `feat(profile): add account onboarding flow` | 2026-11-18 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/profile-subscriptions-flutter` | `1d2fba9` | `feat(profile): add localized profile and subscription status flows` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `e3c3707` | `feat(auth): add password reset and email availability endpoints to the IAM data layer` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `d425da3` | `feat(auth): add password reset and email availability use cases` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `d7d82c8` | `feat(auth): check email availability before creating the account` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `08d20f6` | `feat(auth): add forgot password and reset password screens` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-register-otp-password-reset` | `e4971ad` | `feat(auth): open password recovery from the login` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-google-sign-in` | `bfe6c14` | `feat(auth): exchange the Google ID token for a platform session` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-google-sign-in` | `2e11684` | `feat(auth): sign in with Google from the login` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-google-sign-in` | `28e0e2c` | `feat(auth): sign up with Google from the sign-up screen` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/onboarding-prefill-sign-up-name` | `0a0b652` | `feat(auth): keep the full name typed at sign-up` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/onboarding-prefill-sign-up-name` | `550c6e8` | `fix(profile): prefill the onboarding with the sign-up name` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-current-user-account` | `67f3843` | `feat(auth): get the signed-in account from the platform` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-current-user-account` | `63a79fe` | `feat(profile): resolve the signed-in account through the platform` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/auth-current-user-account` | `5f05ff0` | `feat(profile): show the account email in personal data` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `develop` | `c1da34a` | `fix(auth): sign out when the account of the session no longer exists` | 2026-11-30 |
+
+##### Mobile App (Flutter) — Subscriptions & Stripe
+
+La aplicación en Flutter muestra el estado de la suscripción y paga los planes con la PaymentSheet de Stripe mediante el paquete `flutter_stripe`, con la clave publicable cargada desde un archivo local de definiciones. Se integró mediante los Pull Requests [#17](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/17) y [#18](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/18). La Tabla 4.106 presenta los commits.
+
+<a id="tabla-4-106"></a>**Tabla 4.106.** Commits de Mobile App (Flutter): Subscriptions & Stripe
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/stripe-payments` | `885795d` | `feat(subscriptions): integrate Stripe payments and subscription lifecycle` | 2026-11-26 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/stripe-payments` | `f3b6a49` | `chore(subscriptions): load the Stripe publishable key from a local define file` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/stripe-payments` | `07be435` | `fix(subscriptions): report a PaymentSheet that cannot load instead of waiting` | 2026-11-30 |
+
+##### Mobile App (Flutter) — Mobility & Geofencing
+
+Implementación de la ubicación de la persona bajo cuidado, su historial, las zonas seguras sobre un mapa de OpenStreetMap con su editor, el monitoreo perimetral (US28) y las llamadas con la pulsera con el registro de las no atendidas (US23). Se integró mediante los Pull Requests [#8](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/8) y [#11](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/11). La Tabla 4.107 presenta los commits más representativos.
+
+<a id="tabla-4-107"></a>**Tabla 4.107.** Commits de Mobile App (Flutter): Mobility & Geofencing
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `014c94a` | `feat(mobility-geofencing): implement MobilityGeofencingApi for location tracking and communication features` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `7e6a154` | `feat(mobility-geofencing): implement LocationTrackingRepository and CommunicationRepository for location and call management` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `a672663` | `feat(mobility-geofencing): add use cases for location tracking and safe zone management` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `a36cac3` | `feat(mobility-geofencing): add communication use cases for device capabilities, call management, and haptic alerts` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `939f9f3` | `feat(mobility-geofencing): implement SafeZonesPage for managing safe zones with map and list view` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `7ffacdc` | `feat(mobility-geofencing): add SafeZoneEditorPage for creating and editing safe zones` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `60184bc` | `feat(mobility-geofencing): add PerimeterMonitoringPage for real-time perimeter monitoring and alerts` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `9effaf7` | `feat(mobility-geofencing): add LocationHistoryPage for displaying location history of care recipients` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `3e494cc` | `feat(mobility-geofencing): add ZonesMap for displaying safe zones on OpenStreetMap` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `5e1fbdb` | `feat(mobility-geofencing): add CallPage for direct communication with call management features` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/mobilitygeofencing` | `93c730b` | `feat(mobility-geofencing): integrate video call and location monitoring features in home page` | 2026-11-19 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `243fa74` | `feat(mobility-geofencing): integrate perimeter monitoring page into main navigation` | 2026-11-24 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `490e1de` | `feat(mobility): enhance status display with localized labels and improve JSON handling` | 2026-11-24 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `340e368` | `fix(mobility): improve error handling and logging in perimeter and safe zones view models` | 2026-11-24 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `fix/correct-commit-authorship` | `2c7ca74` | `fix(mobility): improve logging for unanswered calls and refine safe zone creation tests` | 2026-11-24 |
+
+##### Mobile App (Flutter) — Emergency & Alerting
+
+El detalle de la alerta muestra los signos vitales y la ubicación de la persona en el momento del incidente, obtenidos de Health Monitoring y de Mobility & Geofencing, y las pantallas de Emergency & Alerting quedaron disponibles en español y en inglés. Se integró mediante el Pull Request [#10](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/10). La Tabla 4.108 presenta los commits.
+
+<a id="tabla-4-108"></a>**Tabla 4.108.** Commits de Mobile App (Flutter): Emergency & Alerting
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `dd3597e` | `feat(emergency-alerting): add alert context domain and use case` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `15893e8` | `feat(emergency-alerting): read alert context from health monitoring and mobility` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `f43ea61` | `feat(emergency-alerting): show vital signs and location in the alert detail` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `fb79b06` | `feat(emergency-alerting): add Spanish and English texts of emergency alerting` | 2026-11-21 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/emergency-alerting-push-and-context` | `3a33855` | `feat(emergency-alerting): localize the emergency alerting screens` | 2026-11-21 |
+
+##### Mobile App (Flutter) — Care Routines & Wellness
+
+Se completaron las pantallas de rutinas con las políticas del dominio: el tiempo de reemisión de los recordatorios de medicación (US06), los días completos de suministro del stock (US29), la actividad ligera (US14), la hidratación (US26), la inactividad (US27) y las interrupciones de cada noche en el registro de sueño (US17). Todas las pantallas quedaron disponibles en español y en inglés. Se integró mediante el Pull Request [#16](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/16). La Tabla 4.109 presenta los commits.
+
+<a id="tabla-4-109"></a>**Tabla 4.109.** Commits de Mobile App (Flutter): Care Routines & Wellness
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `f38d373` | `feat(care-routines): add the routine policies and whole days of supply to the domain` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `6be5806` | `feat(l10n): add the Care Routines & Wellness texts in Spanish and English` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `422dbab` | `refactor(care-routines): localize the shared labels, dates and messages` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `89694c6` | `feat(care-routines): localize the routines overview` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `c593092` | `feat(care-routines): localize medication and take the reissue time from the policy` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `8a4c5f8` | `feat(care-routines): localize medical appointments` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `566f17d` | `feat(care-routines): localize light activity` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `0c92d04` | `feat(care-routines): localize hydration and document its default plan` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `81b7ef5` | `fix(care-routines): show the night's real interruptions on fragmented sleep` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `03d1680` | `feat(care-routines): localize inactivity` | 2026-11-28 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/care-routines-wellness-l10n` | `a72da69` | `feat(care-routines): localize medication stock` | 2026-11-28 |
+
+##### Mobile App (Flutter) — Health Monitoring
+
+Implementación de los reportes de salud: el historial de signos vitales filtrado por periodo con su tendencia (US07), su exportación en PDF para compartirlo desde el teléfono (US19) y el reporte semanal (US24). También se agregó la desvinculación de la pulsera desde su detalle. Se integró mediante el Pull Request [#19](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/19). La Tabla 4.110 presenta los commits.
+
+<a id="tabla-4-110"></a>**Tabla 4.110.** Commits de Mobile App (Flutter): Health Monitoring
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/health-reports` | `cab4f7a` | `feat(health-monitoring): add health reports and their platform client` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/health-reports` | `dfe90b0` | `feat(health-monitoring): export the vital sign record as a PDF` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/health-reports` | `b07ca5d` | `feat(health-monitoring): show the weekly report` | 2026-11-30 |
+| [guardian-plus-mobile-app-flutter](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter) | `feat/unlink-wearable` | `ced8215` | `feat(health-monitoring): unlink the wearable from its details` | 2026-11-30 |
+
+##### IoT Simulator
+
+El IoT Simulator se suscribe a los vínculos y desvínculos de pulseras que publica el backend, y agrega o retira cada pulsera simulada sin volver a sincronizar toda la flota. La Tabla 4.111 presenta los commits.
+
+<a id="tabla-4-111"></a>**Tabla 4.111.** Commits del IoT Simulator
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|---|---|---|---|---|
+| [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `08d027c` | `feat(model): add and remove single devices without resyncing the fleet` | 2026-11-30 |
+| [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `3e19ff2` | `feat(interfaces): follow wearable links and unlinks published by the backend` | 2026-11-30 |
+| [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) | `feat/live-device-sync` | `ad3554b` | `docs: explain how the simulator follows wearable links live` | 2026-11-30 |
+
 ## 4.3. Validation Interviews
 
 En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
@@ -2728,9 +2911,9 @@ El video de las entrevistas de validación del Landing Page se encuentra publica
 
 ![Video de las entrevistas de validación](../assets/images/chatper4/validation-interviews/validation-interviews-video.png)
 
-La Tabla 4.101 presenta el enlace al video de las entrevistas de validación.
+La Tabla 4.112 presenta el enlace al video de las entrevistas de validación.
 
-<a id="tabla-4-101"></a>**Tabla 4.101.** Video de las entrevistas de validación
+<a id="tabla-4-112"></a>**Tabla 4.112.** Video de las entrevistas de validación
 
 | Recurso | Enlace |
 |---|---|
@@ -2742,9 +2925,9 @@ La Tabla 4.101 presenta el enlace al video de las entrevistas de validación.
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b843_upc_edu_pe/IQBKYPpWt5CVTKNKT1KQHr26Aaz4_Jr5SuOov7l5OLCPyUE?e=EdUJcA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.102 presenta los datos de la entrevistada.
+La Tabla 4.113 presenta los datos de la entrevistada.
 
-<a id="tabla-4-102"></a>**Tabla 4.102.** Datos de la entrevista de validación a Rocio Alvarado
+<a id="tabla-4-113"></a>**Tabla 4.113.** Datos de la entrevista de validación a Rocio Alvarado
 
 | Campo | Valor |
 |---|---|
@@ -2766,9 +2949,9 @@ Sobre el resto de secciones, indicó que la pantalla de Inicio de la app refleja
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQABOx69dgUqQJVteesEI7SjAdyRmsIZdNLA461ekIXLgtg?e=7FNzjH)
 
-La Tabla 4.103 presenta los datos del entrevistado.
+La Tabla 4.114 presenta los datos del entrevistado.
 
-<a id="tabla-4-103"></a>**Tabla 4.103.** Datos de la entrevista de validación a Junior Antenor
+<a id="tabla-4-114"></a>**Tabla 4.114.** Datos de la entrevista de validación a Junior Antenor
 
 | Campo | Valor |
 |---|---|
@@ -2791,9 +2974,9 @@ La Figura 4.36 muestra una captura de la entrevista de validación a Junior Ante
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQD8oJT2Z8TpSoJBUXSMSMGhAfeo7eDVGKMqM2Pu5ygx8Ys?e=Uh9lJl&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.104 presenta los datos de la entrevistada.
+La Tabla 4.115 presenta los datos de la entrevistada.
 
-<a id="tabla-4-104"></a>**Tabla 4.104.** Datos de la entrevista de validación a Roxana Paola Diana
+<a id="tabla-4-115"></a>**Tabla 4.115.** Datos de la entrevista de validación a Roxana Paola Diana
 
 | Campo | Valor |
 |---|---|
@@ -2813,9 +2996,9 @@ La Figura 4.37 muestra una captura de la entrevista de validación a Roxana Paol
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319404_upc_edu_pe/IQDoaeLwjz7pRrzg8-g7O6AzAdLOTQcjJpGE6qaMDAqHBEg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=5m6P3a)
 
-La Tabla 4.105 presenta los datos del entrevistado.
+La Tabla 4.116 presenta los datos del entrevistado.
 
-<a id="tabla-4-105"></a>**Tabla 4.105.** Datos de la entrevista de validación a Piero Segurda Cardenas
+<a id="tabla-4-116"></a>**Tabla 4.116.** Datos de la entrevista de validación a Piero Segurda Cardenas
 
 | Campo | Valor |
 |---|---|
@@ -2835,9 +3018,9 @@ La Figura 4.38 muestra una captura de la entrevista de validación a Piero Segur
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQB7Nk6PrMXqS5-kBKUcezySARYOt3pUCZya8d1mWq2jZBE?e=0Sqbtb)
 
-La Tabla 4.106 presenta los datos de la entrevistada.
+La Tabla 4.117 presenta los datos de la entrevistada.
 
-<a id="tabla-4-106"></a>**Tabla 4.106.** Datos de la entrevista de validación a Gabriela Cuadros
+<a id="tabla-4-117"></a>**Tabla 4.117.** Datos de la entrevista de validación a Gabriela Cuadros
 
 | Campo | Valor |
 |---|---|
@@ -2861,9 +3044,9 @@ A continuación se presenta el registro de la entrevista de validación de la ap
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en YouTube](https://youtu.be/X1aPOoKQ9yE)
 
-La Tabla 4.107 presenta los datos de la entrevistada.
+La Tabla 4.118 presenta los datos de la entrevistada.
 
-<a id="tabla-4-107"></a>**Tabla 4.107.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="tabla-4-118"></a>**Tabla 4.118.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 | Campo | Valor |
 |---|---|
@@ -2889,9 +3072,9 @@ La evaluación heurística se realizó sobre el prototipo de alta fidelidad de l
 #### UX Heuristics & Principles Evaluation
 **Usability - Inclusive Design - Information Architecture**
 
-La Tabla 4.108 presenta los datos generales de la evaluación.
+La Tabla 4.119 presenta los datos generales de la evaluación.
 
-<a id="tabla-4-108"></a>**Tabla 4.108.** Datos generales de la evaluación heurística
+<a id="tabla-4-119"></a>**Tabla 4.119.** Datos generales de la evaluación heurística
 
 | | |
 |---|---|
@@ -2923,9 +3106,9 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 **ESCALA DE SEVERIDAD:**
 
-La Tabla 4.109 define la escala de severidad utilizada.
+La Tabla 4.120 define la escala de severidad utilizada.
 
-<a id="tabla-4-109"></a>**Tabla 4.109.** Escala de severidad de la evaluación heurística
+<a id="tabla-4-120"></a>**Tabla 4.120.** Escala de severidad de la evaluación heurística
 
 | Nivel | Descripción |
 |---|---|
@@ -2937,9 +3120,9 @@ La Tabla 4.109 define la escala de severidad utilizada.
 
 **TABLA RESUMEN:**
 
-La Tabla 4.110 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
+La Tabla 4.121 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
 
-<a id="tabla-4-110"></a>**Tabla 4.110.** Resumen de problemas de la evaluación heurística
+<a id="tabla-4-121"></a>**Tabla 4.121.** Resumen de problemas de la evaluación heurística
 
 | # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado en Kotlin | Estado en Flutter |
 |---|---|---|---|---|---|
@@ -3086,9 +3269,9 @@ El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte d
 
 ![Video About-the-Product](../assets/images/chatper4/about-the-product/about-the-product-video.png)
 
-La Tabla 4.111 presenta el enlace al video.
+La Tabla 4.122 presenta el enlace al video.
 
-<a id="tabla-4-111"></a>**Tabla 4.111.** Video About-the-Product
+<a id="tabla-4-122"></a>**Tabla 4.122.** Video About-the-Product
 
 | Recurso | Enlace |
 |---|---|
@@ -3098,9 +3281,9 @@ La Tabla 4.111 presenta el enlace al video.
 
 El video About-the-Team resume el proceso de trabajo del equipo Healthify en los Sprints 1 y 2 de Guardian+. Con narración en off y capturas de las sesiones de trabajo del equipo, muestra la investigación con Lean UX y Needfinding, el EventStorming con el que se definieron los Bounded Contexts, las reuniones de Sprint Planning, el diseño en Figma, el desarrollo de la aplicación móvil y la sesión de QA al cierre del Sprint 1. Al final, cuatro integrantes del equipo presentan su testimonio ante cámara. El video dura 6 minutos y 39 segundos y corresponde a su primera versión.
 
-La Tabla 4.112 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
+La Tabla 4.123 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
 
-<a id="tabla-4-112"></a>**Tabla 4.112.** Pauta de secuencias del video About-the-Team
+<a id="tabla-4-123"></a>**Tabla 4.123.** Pauta de secuencias del video About-the-Team
 
 | Inicio | Sección |
 |---|---|
@@ -3121,9 +3304,9 @@ La Figura 4.49 muestra un cuadro del video, durante la sesión de QA del equipo.
 
 ![Video About-the-Team](../assets/images/chatper4/about-the-team/about-the-team-video.png)
 
-La Tabla 4.113 presenta el enlace al video publicado en Microsoft Stream.
+La Tabla 4.124 presenta el enlace al video publicado en Microsoft Stream.
 
-<a id="tabla-4-113"></a>**Tabla 4.113.** Video About-the-Team
+<a id="tabla-4-124"></a>**Tabla 4.124.** Video About-the-Team
 
 | Recurso | Enlace |
 |---|---|
