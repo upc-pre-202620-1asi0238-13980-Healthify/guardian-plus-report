@@ -1134,7 +1134,7 @@ Las Tablas 2.13 a 2.49 presentan cada User Story, Technical Story y Spike con su
 
 <br>
 
-<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Estimación y registro de fases de sueño
+<a id="tabla-2-29"></a>**Tabla 2.29.** User Story US17: Registro y evaluación de la calidad del sueño
 
 <table>
   <tr>
@@ -1151,7 +1151,7 @@ Las Tablas 2.13 a 2.49 presentan cada User Story, Technical Story y Spike con su
   </tr>
   <tr>
     <th>Title</th>
-    <td colspan="3"><strong>Estimación y registro de fases de sueño</strong></td>
+    <td colspan="3"><strong>Registro y evaluación de la calidad del sueño</strong></td>
   </tr>
   <tr>
     <th colspan="4" style="text-align: center;">Description</th>
