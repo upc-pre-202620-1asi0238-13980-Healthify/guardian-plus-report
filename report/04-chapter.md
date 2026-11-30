@@ -3031,6 +3031,28 @@ El despliegue se realizó en los pasos de la Tabla 4.120:
 
 La clave publicable de Stripe se configura fuera del repositorio en las dos aplicaciones: en Kotlin, en `local.properties` mediante `stripe.publishable.key`, y en Flutter, en un archivo local de definiciones que se pasa al compilar. Así, cada integrante compila con la clave de prueba del equipo sin publicarla en GitHub. Las notificaciones push siguen usando el proyecto de Firebase `guardian-plus-1f1dd` configurado en el Sprint 2.
 
+#### 4.2.3.9. Team Collaboration Insights during Sprint
+
+Durante el Sprint 3 el equipo trabajó en los repositorios de los Web Services, de la aplicación en Kotlin, de la aplicación en Flutter y del IoT Simulator mediante ramas por funcionalidad integradas con Pull Requests. A continuación se muestran las analíticas de colaboración (Pulse) del último mes de cada repositorio, del 30 de octubre al 30 de noviembre de 2026, que incluyen también las últimas integraciones del Sprint 2.
+
+**Backend (Web Services):** 8 pull requests fusionados por 5 integrantes y 4 abiertos, con 47 commits de 5 autores en `develop` y 55 en todas las ramas. El volumen es menor que en el Sprint 2 porque el backend ya cubría todos los Bounded Contexts y el trabajo se centró en Stripe, TS01 y la sincronización de pulseras. La Figura 4.34 muestra los insights del repositorio de los Web Services.
+
+<a id="figura-4-34"></a>**Figura 4.34.** Insights del repositorio de los Web Services en el Sprint 3
+
+![backend-insights](../assets/images/chatper4/sprint3/insights/backend-insights.png)
+
+**Mobile App (Kotlin):** 14 pull requests fusionados por 4 integrantes, con 52 commits de 4 autores en `develop` y 53 en todas las ramas. La mayor parte corresponde al cierre del Sprint 2; en el Sprint 3 la aplicación en Kotlin recibió la integración con Stripe. La Figura 4.35 muestra los insights del repositorio de la aplicación móvil.
+
+<a id="figura-4-35"></a>**Figura 4.35.** Insights del repositorio de la aplicación móvil en el Sprint 3
+
+![mobile-app-insights](../assets/images/chatper4/sprint3/insights/mobile-app-insights.png)
+
+**Mobile App (Flutter):** 19 pull requests fusionados por los 5 integrantes, con 196 commits en `develop` y 198 en todas las ramas. Fue el repositorio con más actividad del Sprint, porque cada integrante implementó en Flutter el Bounded Context que lideraba. Pulse muestra 6 autores porque un grupo de commits de Mobility & Geofencing se subió con una cuenta distinta; el Pull Request [#11](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/11) volvió a registrarlos con la cuenta de su autor. La Figura 4.36 muestra los insights del repositorio de la aplicación en Flutter.
+
+<a id="figura-4-36"></a>**Figura 4.36.** Insights del repositorio de la aplicación en Flutter en el Sprint 3
+
+![flutter-app-insights](../assets/images/chatper4/sprint3/insights/flutter-app-insights.png)
+
 ## 4.3. Validation Interviews
 
 En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
@@ -3089,9 +3111,9 @@ Para cada tarea se registra si el participante la completó sin ayuda, con ayuda
 
 A continuación se presenta el registro de las entrevistas de validación del Landing Page, incluyendo la ficha de cada entrevistado, la captura de pantalla correspondiente y el análisis de sus respuestas.
 
-El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.34 muestra una captura del video.
+El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.37 muestra una captura del video.
 
-<a id="figura-4-34"></a>**Figura 4.34.** Video de las entrevistas de validación del Landing Page
+<a id="figura-4-37"></a>**Figura 4.37.** Video de las entrevistas de validación del Landing Page
 
 ![Video de las entrevistas de validación](../assets/images/chatper4/validation-interviews/validation-interviews-video.png)
 
@@ -3119,9 +3141,9 @@ La Tabla 4.122 presenta los datos de la entrevistada.
 | Edad | 22 |
 | Distrito | Jesus María |
 
-La Figura 4.35 muestra una captura de la entrevista de validación a Rocio Alvarado.
+La Figura 4.38 muestra una captura de la entrevista de validación a Rocio Alvarado.
 
-<a id="figura-4-35"></a>**Figura 4.35.** Captura de la entrevista de validación a Rocio Alvarado
+<a id="figura-4-38"></a>**Figura 4.38.** Captura de la entrevista de validación a Rocio Alvarado
 
 ![Captura Entrevista Validación Familiar 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_1.png)
 
@@ -3143,9 +3165,9 @@ La Tabla 4.123 presenta los datos del entrevistado.
 | Edad | 33 |
 | Distrito | San Juan Bautista |
 
-La Figura 4.36 muestra una captura de la entrevista de validación a Junior Antenor.
+La Figura 4.39 muestra una captura de la entrevista de validación a Junior Antenor.
 
-<a id="figura-4-36"></a>**Figura 4.36.** Captura de la entrevista de validación a Junior Antenor
+<a id="figura-4-39"></a>**Figura 4.39.** Captura de la entrevista de validación a Junior Antenor
 
 ![Captura Entrevista Validación Familiar 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_2.png)
 
@@ -3168,9 +3190,9 @@ La Tabla 4.124 presenta los datos de la entrevistada.
 | Edad | 39 |
 | Distrito | Surco |
 
-La Figura 4.37 muestra una captura de la entrevista de validación a Roxana Paola Diana.
+La Figura 4.40 muestra una captura de la entrevista de validación a Roxana Paola Diana.
 
-<a id="figura-4-37"></a>**Figura 4.37.** Captura de la entrevista de validación a Roxana Paola Diana
+<a id="figura-4-40"></a>**Figura 4.40.** Captura de la entrevista de validación a Roxana Paola Diana
 
 ![Captura Entrevista Validación Cuidador 1](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_1.png)
 
@@ -3190,9 +3212,9 @@ La Tabla 4.125 presenta los datos del entrevistado.
 | Edad | 20 |
 | Distrito | Callao |
 
-La Figura 4.38 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
+La Figura 4.41 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
 
-<a id="figura-4-38"></a>**Figura 4.38.** Captura de la entrevista de validación a Piero Segurda Cardenas
+<a id="figura-4-41"></a>**Figura 4.41.** Captura de la entrevista de validación a Piero Segurda Cardenas
 
 ![Captura Entrevista Validación Cuidador 2](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_2.png)
 
@@ -3212,9 +3234,9 @@ La Tabla 4.126 presenta los datos de la entrevistada.
 | Edad | 21 |
 | Distrito | Santa Anita |
 
-La Figura 4.39 muestra una captura de la entrevista de validación a Gabriela Cuadros.
+La Figura 4.42 muestra una captura de la entrevista de validación a Gabriela Cuadros.
 
-<a id="figura-4-39"></a>**Figura 4.39.** Captura de la entrevista de validación a Gabriela Cuadros
+<a id="figura-4-42"></a>**Figura 4.42.** Captura de la entrevista de validación a Gabriela Cuadros
 
 ![Captura Entrevista Validación Cuidador 3](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_3.png)
 
@@ -3239,9 +3261,9 @@ La Tabla 4.127 presenta los datos de la entrevistada.
 | Distrito | Santiago de Surco |
 | Segmento | Familiares |
 
-La Figura 4.40 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
+La Figura 4.43 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
 
-<a id="figura-4-40"></a>**Figura 4.40.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="figura-4-43"></a>**Figura 4.43.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 ![Captura Entrevista Validación Aplicación Móvil](../assets/images/chatper4/validation-interviews/entrevista_validacion_app_1.png)
 
@@ -3325,17 +3347,17 @@ La Tabla 4.130 resume los problemas encontrados y su estado en la versión entre
 **Problema:**
 En las pantallas "Nueva toma", "Nueva cita" y "Nueva actividad" del módulo de Rutinas, los campos "Hora de la toma", "Fecha"/"Hora" y "Hora del aviso" se muestran como recuadros completamente vacíos, sin placeholder (ej. "14:00" o "HH:MM") ni un ícono de reloj/calendario que indique que son selectores. Esto contrasta con el formulario "Nuevo contacto de emergencia" del módulo de Alertas, que sí incluye placeholders claros (ej. "Ej. Carlos Rojas", "999 999 999"), evidenciando además una inconsistencia de patrones entre bounded contexts.
 
-Las Figuras 4.41 a 4.43 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
+Las Figuras 4.44 a 4.46 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
 
-<a id="figura-4-41"></a>**Figura 4.41.** Pantalla Nueva toma del módulo de Rutinas
+<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Nueva toma del módulo de Rutinas
 
 ![Vista de nueva toma de medicamento](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-1.png)
 
-<a id="figura-4-42"></a>**Figura 4.42.** Pantalla Nueva cita del módulo de Rutinas
+<a id="figura-4-45"></a>**Figura 4.45.** Pantalla Nueva cita del módulo de Rutinas
 
 ![Vista de agendar nueva cita](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-2.png)
 
-<a id="figura-4-43"></a>**Figura 4.43.** Pantalla Nueva actividad del módulo de Rutinas
+<a id="figura-4-46"></a>**Figura 4.46.** Pantalla Nueva actividad del módulo de Rutinas
 
 ![Vista para registrar una nueva actividad](../assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-3.png)
 
@@ -3351,9 +3373,9 @@ Agregar placeholders con el formato esperado y un ícono reconocible de reloj/ca
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.44 muestra la pantalla Contactos de emergencia.
+En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.47 muestra la pantalla Contactos de emergencia.
 
-<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Contactos de emergencia
+<a id="figura-4-47"></a>**Figura 4.47.** Pantalla Contactos de emergencia
 
 ![Vista de contactos de emergencia](../assets/images/chatper4/heuristics-evaluations/emergency-contacts.png)
 
@@ -3370,9 +3392,9 @@ Agregar una alternativa accesible al drag-and-drop, como botones de flecha arrib
 **Heurística violada:** Usability - Reconocimiento antes que recuerdo
 
 **Problema:**
-En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.45 muestra el panel Buscar y filtrar del módulo de Salud.
+En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.48 muestra el panel Buscar y filtrar del módulo de Salud.
 
-<a id="figura-4-45"></a>**Figura 4.45.** Panel Buscar y filtrar del módulo de Salud
+<a id="figura-4-48"></a>**Figura 4.48.** Panel Buscar y filtrar del módulo de Salud
 
 ![Vista de buscar y filtrar del módulo de salud](../assets/images/chatper4/heuristics-evaluations/search-and-filter.png)
 
@@ -3389,9 +3411,9 @@ Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila 
 **Heurística violada:** Information Architecture - Organization Systems
 
 **Problema:**
-En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.46 muestra la pantalla Exportar expediente.
+En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.49 muestra la pantalla Exportar expediente.
 
-<a id="figura-4-46"></a>**Figura 4.46.** Pantalla Exportar expediente
+<a id="figura-4-49"></a>**Figura 4.49.** Pantalla Exportar expediente
 
 ![Vista de exportar expediente](../assets/images/chatper4/heuristics-evaluations/export-file.png)
 
@@ -3408,9 +3430,9 @@ Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 dí
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.47 muestra la pantalla Sueño del módulo de Rutinas.
+En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.50 muestra la pantalla Sueño del módulo de Rutinas.
 
-<a id="figura-4-47"></a>**Figura 4.47.** Pantalla Sueño del módulo de Rutinas
+<a id="figura-4-50"></a>**Figura 4.50.** Pantalla Sueño del módulo de Rutinas
 
 ![Vista de registro del sueño](../assets/images/chatper4/heuristics-evaluations/sleep-record.png)
 
@@ -3447,9 +3469,9 @@ A partir de estos resultados, el equipo plantea las siguientes recomendaciones p
 
 ## Video About-the-Product
 
-El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.48 muestra una captura del video.
+El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.51 muestra una captura del video.
 
-<a id="figura-4-48"></a>**Figura 4.48.** Video About-the-Product de Guardian+
+<a id="figura-4-51"></a>**Figura 4.51.** Video About-the-Product de Guardian+
 
 ![Video About-the-Product](../assets/images/chatper4/about-the-product/about-the-product-video.png)
 
@@ -3482,9 +3504,9 @@ La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inici
 | 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
 | 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
 
-La Figura 4.49 muestra un cuadro del video, durante la sesión de QA del equipo.
+La Figura 4.52 muestra un cuadro del video, durante la sesión de QA del equipo.
 
-<a id="figura-4-49"></a>**Figura 4.49.** Video About-the-Team de Guardian+
+<a id="figura-4-52"></a>**Figura 4.52.** Video About-the-Team de Guardian+
 
 ![Video About-the-Team](../assets/images/chatper4/about-the-team/about-the-team-video.png)
 
