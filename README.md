@@ -11143,11 +11143,20 @@ Las versiones de lenguajes y frameworks corresponden a las configuradas actualme
 | | Spring Boot | 4.1.1 |
 | | springdoc-openapi | 3.1.0 |
 | | PostgreSQL | Driver JDBC gestionado por Spring Boot |
+| | stripe-java | 34.1.0 |
 | **Mobile Application** | Kotlin | 2.2.10 |
 | | Android Gradle Plugin | 9.4.1 |
 | | Jetpack Compose BOM | 2026.02.01 |
 | | Material Design 3 | Gestionado por Compose BOM |
 | | Android SDK | `compileSdk` y `targetSdk` 37, `minSdk` 24 |
+| | Stripe Android SDK | 23.26.0 |
+| **Mobile Application (Flutter)** | Dart SDK | 3.13.5 o superior |
+| | http | 1.6.0 |
+| | get_it | 9.3.0 |
+| | flutter_map | 8.2.2 |
+| | google_sign_in | 7.2.0 |
+| | flutter_stripe | 15.0.0 |
+| | pdf | 3.13.1 |
 | **IoT Simulator** | Python | 3.14 (imagen Docker); Python 3 de Debian 12 en la VM |
 | | Flask | 3.1.0 |
 | | paho-mqtt | 2.1.0 |
