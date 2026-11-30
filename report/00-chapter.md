@@ -264,7 +264,7 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 2.26. User Story US14: Recordatorios programados para actividad física ligera](02-chapter.md#tabla-2-26)
 - [Tabla 2.27. User Story US15: Activación de auxilio mediante botón SOS en pulsera](02-chapter.md#tabla-2-27)
 - [Tabla 2.28. User Story US16: Administración de agenda de contactos de auxilio](02-chapter.md#tabla-2-28)
-- [Tabla 2.29. User Story US17: Estimación y registro de fases de sueño](02-chapter.md#tabla-2-29)
+- [Tabla 2.29. User Story US17: Registro y evaluación de la calidad del sueño](02-chapter.md#tabla-2-29)
 - [Tabla 2.30. User Story US18: Telemetría de geolocalización en tiempo real](02-chapter.md#tabla-2-30)
 - [Tabla 2.31. User Story US19: Exportación de reporte cronológico de telemetría médica](02-chapter.md#tabla-2-31)
 - [Tabla 2.32. User Story US20: Notificación de nivel crítico de batería en wearable](02-chapter.md#tabla-2-32)
