@@ -3352,7 +3352,7 @@ Ante una alerta de caída, esperaría que el detalle muestre los signos vitales 
 
 **Entrevistado 2**
 
-**Enlace a la grabación de la entrevista:** [Ver grabación]()
+**Enlace a la grabación de la entrevista:** [Ver grabación](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQDC71nWud0KTbUeTgDJKsLUASjCVRiuCMRG1pu6KCvDako?e=JvNgu6&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 La Tabla 4.130 presenta los datos de la entrevistada.
 
