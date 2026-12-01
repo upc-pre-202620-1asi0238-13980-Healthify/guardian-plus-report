@@ -14278,11 +14278,11 @@ La Tabla 4.135 presenta la pauta de secuencias del video, con el tiempo de inici
 | 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
 | 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
 
-La Figura 4.62 muestra un cuadro del video, durante la sesión de QA del equipo.
+La Figura 4.62 muestra un cuadro del video, durante la presentación de las User Personas.
 
 <a id="figura-4-62"></a>**Figura 4.62.** Video About-the-Team de Guardian+
 
-![Video About-the-Team](assets/images/chatper4/about-the-team/about-the-team-video.png)
+![Video About-the-Team](assets/images/chatper4/about-the-team/about-the-team-tb2-video.png)
 
 La Tabla 4.136 presenta el enlace al video publicado en Microsoft Stream.
 
@@ -14290,7 +14290,7 @@ La Tabla 4.136 presenta el enlace al video publicado en Microsoft Stream.
 
 | Recurso | Enlace |
 |---|---|
-| Video About-the-Team (Microsoft Stream) | [Guardian+ - About the Team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQAi2cFotfazTLisDzPQ-uJcAd5WKLuhr4gcOV-PgepqZU0?e=si4X2r&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Video About-the-Team (Microsoft Stream) | [Guardian+ - About the Team TB2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQDTcSck0tIwSJI0NSCYFcZ6ASPeHBb18phe5-AEyZ4AV6A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=8e27UC) |
 
 <div style="page-break-before: always; break-before: page;"></div>
 
