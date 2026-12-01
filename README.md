@@ -481,15 +481,16 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.125. Datos de la entrevista de validación a Piero Segurda Cardenas](#tabla-4-125)
 - [Tabla 4.126. Datos de la entrevista de validación a Gabriela Cuadros](#tabla-4-126)
 - [Tabla 4.127. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](#tabla-4-127)
-- [Tabla 4.128. Datos generales de la evaluación heurística](#tabla-4-128)
-- [Tabla 4.129. Escala de severidad de la evaluación heurística](#tabla-4-129)
-- [Tabla 4.130. Resumen de problemas de la evaluación heurística](#tabla-4-130)
+- [Tabla 4.128. Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#tabla-4-128)
+- [Tabla 4.129. Datos generales de la evaluación heurística](#tabla-4-129)
+- [Tabla 4.130. Escala de severidad de la evaluación heurística](#tabla-4-130)
+- [Tabla 4.131. Resumen de problemas de la evaluación heurística](#tabla-4-131)
 
 **Conclusiones**
 
-- [Tabla 4.131. Video About-the-Product](#tabla-4-131)
-- [Tabla 4.132. Pauta de secuencias del video About-the-Team](#tabla-4-132)
-- [Tabla 4.133. Video About-the-Team](#tabla-4-133)
+- [Tabla 4.132. Video About-the-Product](#tabla-4-132)
+- [Tabla 4.133. Pauta de secuencias del video About-the-Team](#tabla-4-133)
+- [Tabla 4.134. Video About-the-Team](#tabla-4-134)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -691,23 +692,24 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.41. Captura de la entrevista de validación a Piero Segurda Cardenas](#figura-4-41)
 - [Figura 4.42. Captura de la entrevista de validación a Gabriela Cuadros](#figura-4-42)
 - [Figura 4.43. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](#figura-4-43)
-- [Figura 4.44. Pantalla Nueva toma del módulo de Rutinas](#figura-4-44)
-- [Figura 4.45. Pantalla Nueva cita del módulo de Rutinas](#figura-4-45)
-- [Figura 4.46. Pantalla Nueva actividad del módulo de Rutinas](#figura-4-46)
-- [Figura 4.47. Formulario Nueva toma en la versión implementada](#figura-4-47)
-- [Figura 4.48. Pantalla Contactos de emergencia](#figura-4-48)
-- [Figura 4.49. Pantalla Contactos de emergencia en la versión implementada](#figura-4-49)
-- [Figura 4.50. Panel Buscar y filtrar del módulo de Salud](#figura-4-50)
-- [Figura 4.51. Panel Buscar y filtrar en la versión implementada](#figura-4-51)
-- [Figura 4.52. Pantalla Exportar expediente](#figura-4-52)
-- [Figura 4.53. Exportar expediente en la versión implementada en Kotlin](#figura-4-53)
-- [Figura 4.54. Pantalla Sueño del módulo de Rutinas](#figura-4-54)
-- [Figura 4.55. Pantalla Sueño en la versión implementada](#figura-4-55)
+- [Figura 4.44. Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#figura-4-44)
+- [Figura 4.45. Pantalla Nueva toma del módulo de Rutinas](#figura-4-45)
+- [Figura 4.46. Pantalla Nueva cita del módulo de Rutinas](#figura-4-46)
+- [Figura 4.47. Pantalla Nueva actividad del módulo de Rutinas](#figura-4-47)
+- [Figura 4.48. Formulario Nueva toma en la versión implementada](#figura-4-48)
+- [Figura 4.49. Pantalla Contactos de emergencia](#figura-4-49)
+- [Figura 4.50. Pantalla Contactos de emergencia en la versión implementada](#figura-4-50)
+- [Figura 4.51. Panel Buscar y filtrar del módulo de Salud](#figura-4-51)
+- [Figura 4.52. Panel Buscar y filtrar en la versión implementada](#figura-4-52)
+- [Figura 4.53. Pantalla Exportar expediente](#figura-4-53)
+- [Figura 4.54. Exportar expediente en la versión implementada en Kotlin](#figura-4-54)
+- [Figura 4.55. Pantalla Sueño del módulo de Rutinas](#figura-4-55)
+- [Figura 4.56. Pantalla Sueño en la versión implementada](#figura-4-56)
 
 **Conclusiones**
 
-- [Figura 4.56. Video About-the-Product de Guardian+](#figura-4-56)
-- [Figura 4.57. Video About-the-Team de Guardian+](#figura-4-57)
+- [Figura 4.57. Video About-the-Product de Guardian+](#figura-4-57)
+- [Figura 4.58. Video About-the-Team de Guardian+](#figura-4-58)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -13689,7 +13691,7 @@ Durante el Sprint 3 el equipo trabajó en los repositorios de los Web Services, 
 
 ## 4.3. Validation Interviews
 
-En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
+En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y las entrevistas de validación de la aplicación móvil, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
 
 ### 4.3.1. Diseño de Entrevistas
 
@@ -13876,9 +13878,11 @@ La Figura 4.42 muestra una captura de la entrevista de validación a Gabriela Cu
 
 **Análisis de la entrevista:**  Gabriela entiende Guardián+ como una herramienta integral que combina una pulsera inteligente para monitorear la salud y seguridad del paciente, recibir alertas y mantener conectado al círculo de cuidado. Considera que el principal riesgo que monitorea diariamente son las caídas, especialmente cuando no tiene al paciente a la vista, y valora funciones como el botón SOS, la detección de caídas y las alertas automáticas, ya que reducirían su esfuerzo y la necesidad de supervisión constante. También encuentra útil un dashboard que concentre signos vitales, recordatorios, alertas y cambios importantes, siempre que la información sea clara y no esté saturada. Las zonas seguras y la geolocalización le permitirían reducir el monitoreo continuo, mientras que destaca como diferencial la integración de seguridad, salud, rutinas y comunicación, junto con un sistema de escalamiento de alertas. Para un paciente con necesidades intensivas recomendaría el plan Cuidado Pro, por sus cuidados ilimitados, reportes avanzados, historial extendido y soporte prioritario. Finalmente, espera que el formulario de contacto proporcione una comparación clara de planes, precios y funciones, además de información sobre la pulsera, configuración de alertas y privacidad de datos.
 
-#### Aplicación móvil — Sprint 2
+#### Aplicación móvil — Sprint 
 
-A continuación se presenta el registro de la entrevista de validación de la aplicación móvil. Esta sesión, con una participante del segmento Familiares, se realizó con el guion de preguntas, antes de incorporar las tareas observables de la sección 4.3.1. Las sesiones con tareas observables, que incluyen al segmento Cuidadores, se realizarán en el Sprint 3.
+A continuación se presenta el registro de la entrevista de validación de la aplicación móvil para ambos segmentos. Esta sesión se realizó con el guion de preguntas.
+
+##### Segmento 1: Familiares
 
 **Entrevistado 1**
 
@@ -13905,6 +13909,31 @@ La Figura 4.43 muestra una captura de la entrevista de validación de la aplicac
 
 Ante una alerta de caída, esperaría que el detalle muestre los signos vitales registrados en ese momento para saber cómo se encuentra la persona, y que la alerta le llegue a su celular. De la sección Rutinas valoró principalmente el registro de la medicación, para confirmar si su familiar tomó cada pastilla y a qué hora, y el de las citas médicas, para que ninguna se pase; también consideró útiles la actividad, la hidratación y el sueño para conocer el bienestar general de la persona. Usaría la ubicación y las zonas seguras cuando su familiar se queda solo en casa mientras ella trabaja. En su valoración general consideró la aplicación interesante y bastante completa, porque reúne en un solo lugar lo necesario para estar pendiente de su familiar, de sus indicadores y de su actividad del día. No identificó puntos de mejora durante la sesión y comentó que podrían surgir con el uso diario de la aplicación.
 
+**Entrevistado 2**
+
+**Enlace a la grabación de la entrevista:** [Ver grabación]()
+
+La Tabla 4.128 presenta los datos de la entrevistada.
+
+<a id="tabla-4-128"></a>**Tabla 4.128.** Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado
+
+| Campo | Valor |
+|---|---|
+| Nombre y apellido | Rocío Miranda Alvarado Silva |
+| Edad | 22 |
+| Distrito | Jesús María |
+| Segmento | Familiares |
+
+La Figura 4.44 muestra una captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado.
+
+<a id="figura-4-44"></a>**Figura 4.44.** Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado
+
+![Captura Entrevista Validación Aplicación Móvil 2](assets/images/chatper4/validation-interviews/entrevista_validacion_app_2.png)
+
+**Análisis de la entrevista:** Rocío recorrió las secciones Inicio, Salud, Alertas, Rutinas y Ubicación. Indicó que la pantalla de Inicio y la barra de navegación son muy claras y que identifica sin dificultad a dónde ir según lo que necesita. En Salud revisaría primero la respiración y leyó el gráfico sin ayuda: entendió que la franja verde es el rango normal y que un valor en la zona gris está fuera de lo esperado, por una respiración muy acelerada o muy lenta.
+
+En Alertas, le interesaría saber a partir de los signos vitales si la persona se desmayó o está inconsciente y, ante una caída, ver qué tan fuerte fue el golpe, porque un tropezón no exige la misma reacción que una caída grave y ese dato le ayudaría a decidir cuándo actuar. En Rutinas identificó que puede registrar y configurar la medicación y las citas médicas, las dos funciones que más útiles le resultan. Usaría la ubicación para saber dónde está la persona a su cuidado y, sobre todo, para enterarse si sale de la zona segura de su casa, y entendió que en ese caso la aplicación muestra una alerta. Calificó la aplicación como excelente porque le da más tranquilidad y control, y destacó que todo está claro y que entiende dónde va cada elemento y cómo configurarlo. Como mejora sugirió una interfaz visualmente más llamativa, aunque aclaró que la funcionalidad le encanta.
+
 ### 4.3.3. Evaluaciones según heurísticas
 
 La evaluación heurística se realizó sobre el prototipo de alta fidelidad de la aplicación móvil, considerando principios de usabilidad, diseño inclusivo y arquitectura de información. A continuación se presentan su alcance, las tareas evaluadas y los problemas encontrados con su severidad y recomendación. Como la evaluación se hizo sobre el prototipo, para cada problema se indica también su estado en las aplicaciones implementadas, revisado durante el Sprint 3 en la rama `develop` de cada aplicación (el commit `d85dd7c` de Kotlin y el commit `8769be1` de Flutter), y se presenta como evidencia una captura de cada aplicación en ejecución en un emulador Android, junto a la pantalla correspondiente del prototipo.
@@ -13912,9 +13941,9 @@ La evaluación heurística se realizó sobre el prototipo de alta fidelidad de l
 #### UX Heuristics & Principles Evaluation
 **Usability - Inclusive Design - Information Architecture**
 
-La Tabla 4.128 presenta los datos generales de la evaluación.
+La Tabla 4.129 presenta los datos generales de la evaluación.
 
-<a id="tabla-4-128"></a>**Tabla 4.128.** Datos generales de la evaluación heurística
+<a id="tabla-4-129"></a>**Tabla 4.129.** Datos generales de la evaluación heurística
 
 | | |
 |---|---|
@@ -13946,9 +13975,9 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 **ESCALA DE SEVERIDAD:**
 
-La Tabla 4.129 define la escala de severidad utilizada.
+La Tabla 4.130 define la escala de severidad utilizada.
 
-<a id="tabla-4-129"></a>**Tabla 4.129.** Escala de severidad de la evaluación heurística
+<a id="tabla-4-130"></a>**Tabla 4.130.** Escala de severidad de la evaluación heurística
 
 | Nivel | Descripción |
 |---|---|
@@ -13960,9 +13989,9 @@ La Tabla 4.129 define la escala de severidad utilizada.
 
 **TABLA RESUMEN:**
 
-La Tabla 4.130 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
+La Tabla 4.131 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
 
-<a id="tabla-4-130"></a>**Tabla 4.130.** Resumen de problemas de la evaluación heurística
+<a id="tabla-4-131"></a>**Tabla 4.131.** Resumen de problemas de la evaluación heurística
 
 | # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado en Kotlin | Estado en Flutter |
 |---|---|---|---|---|---|
@@ -13981,17 +14010,17 @@ La Tabla 4.130 resume los problemas encontrados y su estado en la versión entre
 **Problema:**
 En las pantallas "Nueva toma", "Nueva cita" y "Nueva actividad" del módulo de Rutinas, los campos "Hora de la toma", "Fecha"/"Hora" y "Hora del aviso" se muestran como recuadros completamente vacíos, sin placeholder (ej. "14:00" o "HH:MM") ni un ícono de reloj/calendario que indique que son selectores. Esto contrasta con el formulario "Nuevo contacto de emergencia" del módulo de Alertas, que sí incluye placeholders claros (ej. "Ej. Carlos Rojas", "999 999 999"), evidenciando además una inconsistencia de patrones entre bounded contexts.
 
-Las Figuras 4.44 a 4.46 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
+Las Figuras 4.45 a 4.47 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
 
-<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Nueva toma del módulo de Rutinas
+<a id="figura-4-45"></a>**Figura 4.45.** Pantalla Nueva toma del módulo de Rutinas
 
 ![Vista de nueva toma de medicamento](assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-1.png)
 
-<a id="figura-4-45"></a>**Figura 4.45.** Pantalla Nueva cita del módulo de Rutinas
+<a id="figura-4-46"></a>**Figura 4.46.** Pantalla Nueva cita del módulo de Rutinas
 
 ![Vista de agendar nueva cita](assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-2.png)
 
-<a id="figura-4-46"></a>**Figura 4.46.** Pantalla Nueva actividad del módulo de Rutinas
+<a id="figura-4-47"></a>**Figura 4.47.** Pantalla Nueva actividad del módulo de Rutinas
 
 ![Vista para registrar una nueva actividad](assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-3.png)
 
@@ -14000,9 +14029,9 @@ Agregar placeholders con el formato esperado y un ícono reconocible de reloj/ca
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Los campos de fecha y hora son selectores con un ícono de reloj o de calendario y siempre muestran un valor. En Kotlin, `RoutineTimeField` y `RoutineDateField` (`careroutineswellness/presentation/common/RoutineFormFields.kt`) abren un `TimePicker` y un `DatePickerDialog`; en Flutter, `routine_form_fields.dart` usa `showTimePicker` y `showDatePicker` con los íconos `Icons.schedule` e `Icons.calendar_today_outlined`.
 
-La Figura 4.47 muestra el formulario Nueva toma en ambas aplicaciones: el campo Hora de la toma presenta el ícono de reloj y un valor inicial. Los formularios Nueva cita y Nueva actividad utilizan los mismos campos.
+La Figura 4.48 muestra el formulario Nueva toma en ambas aplicaciones: el campo Hora de la toma presenta el ícono de reloj y un valor inicial. Los formularios Nueva cita y Nueva actividad utilizan los mismos campos.
 
-<a id="figura-4-47"></a>**Figura 4.47.** Formulario Nueva toma en la versión implementada
+<a id="figura-4-48"></a>**Figura 4.48.** Formulario Nueva toma en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14016,9 +14045,9 @@ La Figura 4.47 muestra el formulario Nueva toma en ambas aplicaciones: el campo 
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.48 muestra la pantalla Contactos de emergencia.
+En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.49 muestra la pantalla Contactos de emergencia.
 
-<a id="figura-4-48"></a>**Figura 4.48.** Pantalla Contactos de emergencia
+<a id="figura-4-49"></a>**Figura 4.49.** Pantalla Contactos de emergencia
 
 ![Vista de contactos de emergencia](assets/images/chatper4/heuristics-evaluations/emergency-contacts.png)
 
@@ -14027,9 +14056,9 @@ Agregar una alternativa accesible al drag-and-drop, como botones de flecha arrib
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada contacto tiene botones para subir y bajar su prioridad, y no se usa el gesto de arrastre. En Kotlin, `ContactCard.kt` (`emergencyalerting/presentation/emergencycontacts/component`) muestra los botones `ic_arrow_up` e `ic_arrow_down`; en Flutter, `contact_card.dart` muestra los botones "Subir" y "Bajar" con `Icons.keyboard_arrow_up` e `Icons.keyboard_arrow_down`.
 
-La Figura 4.49 muestra la pantalla Contactos de emergencia en ambas aplicaciones, con los botones para subir y bajar la prioridad de cada contacto.
+La Figura 4.50 muestra la pantalla Contactos de emergencia en ambas aplicaciones, con los botones para subir y bajar la prioridad de cada contacto.
 
-<a id="figura-4-49"></a>**Figura 4.49.** Pantalla Contactos de emergencia en la versión implementada
+<a id="figura-4-50"></a>**Figura 4.50.** Pantalla Contactos de emergencia en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14044,9 +14073,9 @@ La Figura 4.49 muestra la pantalla Contactos de emergencia en ambas aplicaciones
 **Heurística violada:** Usability - Reconocimiento antes que recuerdo
 
 **Problema:**
-En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.50 muestra el panel Buscar y filtrar del módulo de Salud.
+En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.51 muestra el panel Buscar y filtrar del módulo de Salud.
 
-<a id="figura-4-50"></a>**Figura 4.50.** Panel Buscar y filtrar del módulo de Salud
+<a id="figura-4-51"></a>**Figura 4.51.** Panel Buscar y filtrar del módulo de Salud
 
 ![Vista de buscar y filtrar del módulo de salud](assets/images/chatper4/heuristics-evaluations/search-and-filter.png)
 
@@ -14055,9 +14084,9 @@ Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila 
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada opción seleccionada cambia de fondo y de borde y muestra un ícono de check, y el botón indica cuántas opciones se eligieron. En Kotlin lo hace `FilterOptionRow` en `VitalFilterSheet.kt`; en Flutter, `vital_filter_sheet.dart`.
 
-La Figura 4.51 muestra el panel Buscar y filtrar en ambas aplicaciones con dos opciones seleccionadas: cada una aparece resaltada con un check y el botón indica "Aplicar · 2".
+La Figura 4.52 muestra el panel Buscar y filtrar en ambas aplicaciones con dos opciones seleccionadas: cada una aparece resaltada con un check y el botón indica "Aplicar · 2".
 
-<a id="figura-4-51"></a>**Figura 4.51.** Panel Buscar y filtrar en la versión implementada
+<a id="figura-4-52"></a>**Figura 4.52.** Panel Buscar y filtrar en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14072,9 +14101,9 @@ La Figura 4.51 muestra el panel Buscar y filtrar en ambas aplicaciones con dos o
 **Heurística violada:** Information Architecture - Organization Systems
 
 **Problema:**
-En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.52 muestra la pantalla Exportar expediente.
+En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.53 muestra la pantalla Exportar expediente.
 
-<a id="figura-4-52"></a>**Figura 4.52.** Pantalla Exportar expediente
+<a id="figura-4-53"></a>**Figura 4.53.** Pantalla Exportar expediente
 
 ![Vista de exportar expediente](assets/images/chatper4/heuristics-evaluations/export-file.png)
 
@@ -14083,9 +14112,9 @@ Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 dí
 
 **Estado en la versión entregada:** Corregido en Kotlin durante el Sprint 3: `ExportRecordSheet.kt` (`healthmonitoring/presentation/vitalhistory/component`) presenta las opciones en el orden "Últimos 7 días", "Últimos 30 días" y "Personalizado", y deja seleccionada la primera ([Pull Request #36 de guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app/pull/36)). En Flutter, la exportación se implementó en el Sprint 3 (US19), pero `export_record_sheet.dart` (`health_monitoring/presentation/vital_history/components`) todavía lista "Últimos 30 días" antes de "Últimos 7 días", por lo que el problema persiste.
 
-La Figura 4.53 muestra la hoja Exportar expediente en Kotlin, con los periodos ordenados de menor a mayor duración.
+La Figura 4.54 muestra la hoja Exportar expediente en Kotlin, con los periodos ordenados de menor a mayor duración.
 
-<a id="figura-4-53"></a>**Figura 4.53.** Exportar expediente en la versión implementada en Kotlin
+<a id="figura-4-54"></a>**Figura 4.54.** Exportar expediente en la versión implementada en Kotlin
 
 <table>
 <tr><th align="center">Kotlin</th></tr>
@@ -14100,9 +14129,9 @@ La Figura 4.53 muestra la hoja Exportar expediente en Kotlin, con los periodos o
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.54 muestra la pantalla Sueño del módulo de Rutinas.
+En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.55 muestra la pantalla Sueño del módulo de Rutinas.
 
-<a id="figura-4-54"></a>**Figura 4.54.** Pantalla Sueño del módulo de Rutinas
+<a id="figura-4-55"></a>**Figura 4.55.** Pantalla Sueño del módulo de Rutinas
 
 ![Vista de registro del sueño](assets/images/chatper4/heuristics-evaluations/sleep-record.png)
 
@@ -14111,9 +14140,9 @@ Usar colores con mayor contraste entre sí (ej. verde oscuro, celeste y naranja)
 
 **Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando la pantalla distinga las fases de sueño.
 
-La Figura 4.55 muestra la pantalla Sueño en ambas aplicaciones, que presenta el tiempo total, la continuidad y los despertares de cada noche sin distinguir fases.
+La Figura 4.56 muestra la pantalla Sueño en ambas aplicaciones, que presenta el tiempo total, la continuidad y los despertares de cada noche sin distinguir fases.
 
-<a id="figura-4-55"></a>**Figura 4.55.** Pantalla Sueño en la versión implementada
+<a id="figura-4-56"></a>**Figura 4.56.** Pantalla Sueño en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14138,7 +14167,7 @@ Al cierre del Sprint 1, Guardian+ contaba con el Landing Page desplegado en Clou
 
 En el Sprint 3, último del proyecto, se completaron los 18 elementos comprometidos, con 69 Story Points frente a una velocidad prevista de 45. La aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %), con IAM, Profile, Subscriptions, Mobility & Geofencing y los reportes de salud; las dos aplicaciones pagan la suscripción con Stripe en modo de prueba; y los Web Services incorporaron el catálogo de planes, la consulta filtrada de incidentes (TS01) y la sincronización de las pulseras con el IoT Simulator.
 
-Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil del Sprint 2 reforzó ese resultado: la entrevistada describió la interfaz como intuitiva y atractiva, propuso distinguir los valores alterados por color y con una alerta, que es como la aplicación ya los presenta, y destacó el registro de la medicación y de las citas, así como la ubicación para acompañar a su familiar cuando se queda solo en casa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación está corregido en Kotlin y persiste en Flutter, y el gráfico de sueño todavía no distingue fases.
+Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil con dos familiares reforzó ese resultado: ambas entrevistadas describieron la interfaz como clara e intuitiva, identificaron sin ayuda si un signo vital está fuera de rango por su color o por el gráfico, y destacaron el registro de la medicación y de las citas, así como la ubicación y las zonas seguras para acompañar a su familiar cuando se queda solo en casa. Como oportunidades de mejora, una de ellas propuso mostrar en la alerta de caída qué tan fuerte fue el golpe y una interfaz visualmente más llamativa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación está corregido en Kotlin y persiste en Flutter, y el gráfico de sueño todavía no distingue fases.
 
 A partir de estos resultados, el equipo plantea las siguientes recomendaciones para los siguientes pasos del roadmap de Guardian+:
 
@@ -14147,18 +14176,19 @@ A partir de estos resultados, el equipo plantea las siguientes recomendaciones p
 - Aplicar las recomendaciones pendientes de la evaluación heurística: el orden de los periodos de exportación en Flutter y el contraste del gráfico de sueño cuando distinga las fases.
 - Realizar la prueba piloto descrita en la sección 1.2.2.3 para medir las hipótesis H1 a H4 y ampliar las entrevistas de validación a más cuidadores.
 - Incorporar al Landing Page elementos más dinámicos, como sugirieron los usuarios entrevistados, para captar mejor la atención del visitante.
+- Mostrar en el detalle de la alerta de caída la intensidad del impacto, como sugirió una de las familiares entrevistadas, para que el familiar pueda decidir cuándo actuar.
 
 ## Video About-the-Product
 
-El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.56 muestra una captura del video.
+El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.57 muestra una captura del video.
 
-<a id="figura-4-56"></a>**Figura 4.56.** Video About-the-Product de Guardian+
+<a id="figura-4-57"></a>**Figura 4.57.** Video About-the-Product de Guardian+
 
 ![Video About-the-Product](assets/images/chatper4/about-the-product/about-the-product-video.png)
 
-La Tabla 4.131 presenta el enlace al video.
+La Tabla 4.132 presenta el enlace al video.
 
-<a id="tabla-4-131"></a>**Tabla 4.131.** Video About-the-Product
+<a id="tabla-4-132"></a>**Tabla 4.132.** Video About-the-Product
 
 | Recurso | Enlace |
 |---|---|
@@ -14168,9 +14198,9 @@ La Tabla 4.131 presenta el enlace al video.
 
 El video About-the-Team resume el proceso de trabajo del equipo Healthify en los Sprints 1 y 2 de Guardian+. Con narración en off y capturas de las sesiones de trabajo del equipo, muestra la investigación con Lean UX y Needfinding, el EventStorming con el que se definieron los Bounded Contexts, las reuniones de Sprint Planning, el diseño en Figma, el desarrollo de la aplicación móvil y la sesión de QA al cierre del Sprint 1. Al final, cuatro integrantes del equipo presentan su testimonio ante cámara. El video dura 6 minutos y 39 segundos y corresponde a su primera versión.
 
-La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
+La Tabla 4.133 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
 
-<a id="tabla-4-132"></a>**Tabla 4.132.** Pauta de secuencias del video About-the-Team
+<a id="tabla-4-133"></a>**Tabla 4.133.** Pauta de secuencias del video About-the-Team
 
 | Inicio | Sección |
 |---|---|
@@ -14185,15 +14215,15 @@ La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inici
 | 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
 | 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
 
-La Figura 4.57 muestra un cuadro del video, durante la sesión de QA del equipo.
+La Figura 4.58 muestra un cuadro del video, durante la sesión de QA del equipo.
 
-<a id="figura-4-57"></a>**Figura 4.57.** Video About-the-Team de Guardian+
+<a id="figura-4-58"></a>**Figura 4.58.** Video About-the-Team de Guardian+
 
 ![Video About-the-Team](assets/images/chatper4/about-the-team/about-the-team-video.png)
 
-La Tabla 4.133 presenta el enlace al video publicado en Microsoft Stream.
+La Tabla 4.134 presenta el enlace al video publicado en Microsoft Stream.
 
-<a id="tabla-4-133"></a>**Tabla 4.133.** Video About-the-Team
+<a id="tabla-4-134"></a>**Tabla 4.134.** Video About-the-Team
 
 | Recurso | Enlace |
 |---|---|
