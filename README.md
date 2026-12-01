@@ -13584,7 +13584,7 @@ Los Web Services se documentan con OpenAPI mediante springdoc-openapi, del mismo
 
 ##### Subscriptions
 
-La Tabla 4.116 presenta los endpoints agregados en Subscriptions. El pago se realiza en dos pasos: el backend crea el PaymentIntent y entrega su `clientSecret`, y la aplicación lo usa para mostrar la PaymentSheet de Stripe. El resultado llega al backend por el webhook, no por la aplicación.
+La Tabla 4.116 presenta los endpoints agregados en Subscriptions y el cambio de `PATCH /plan`, que ahora programa los planes de menor precio para el fin del período en lugar de aplicarlos de inmediato. El pago se realiza en dos pasos: el backend crea el PaymentIntent y entrega su `clientSecret`, y la aplicación lo usa para mostrar la PaymentSheet de Stripe. El resultado llega al backend por el webhook, no por la aplicación.
 
 <a id="tabla-4-116"></a>**Tabla 4.116.** Endpoints agregados en Subscriptions
 
@@ -13594,6 +13594,9 @@ La Tabla 4.116 presenta los endpoints agregados en Subscriptions. El pago se rea
 | POST | `/api/v1/subscriptions/{subscriptionId}/payment` | Inicia el pago de una suscripción pendiente | Path: `subscriptionId` | 200 `PaymentInitiationResource` (`provider`, `externalReference`, `status`, `clientSecret`) / 400 |
 | POST | `/api/v1/subscriptions/{subscriptionId}/renewal/payment` | Inicia el pago de la renovación | Path: `subscriptionId` | 200 `PaymentInitiationResource` / 400 |
 | POST | `/api/v1/webhooks/stripe` | Recibe los eventos de pago de Stripe | Header: `Stripe-Signature`. Body: evento de Stripe | 200 / 400 si la firma no es válida |
+| POST | `/api/v1/subscriptions/{subscriptionId}/plan-change/payment` | Inicia el pago para pasar a un plan de mayor precio: la diferencia por los días que quedan del período, o el plan completo desde Esencial | Path: `subscriptionId`. Body: `newPlanId` | 200 `PaymentInitiationResource` / 400 con el motivo |
+| PATCH | `/api/v1/subscriptions/{subscriptionId}/plan` | Programa el paso a un plan de menor precio para el fin del período ya pagado | Path: `subscriptionId`. Body: `newPlanId` | 200 `SubscriptionResource` con `scheduledPlanId` / 400 con el motivo |
+| DELETE | `/api/v1/subscriptions/{subscriptionId}/scheduled-plan-change` | Cancela el cambio de plan programado y mantiene el plan actual | Path: `subscriptionId` | 200 `SubscriptionResource` / 400 con el motivo |
 
 ##### Emergency & Alerting
 
@@ -13614,10 +13617,13 @@ Los procesos del Sprint 3 que el sistema ejecuta sin un endpoint propio se detal
 | Confirmación del pago | `StripeWebhookService` | Valida la firma del evento, confirma o rechaza el pago con `payment_intent.succeeded` o `payment_intent.payment_failed` y registra cada evento procesado para ignorar los repetidos. |
 | Aviso de caída descartada | `AlertDismissedEventHandler` | Cuando la persona descarta una caída desde la pulsera, notifica por push a los cuidadores activos que no es necesario acudir (US10). |
 | Sincronización de pulseras | `WearableDeviceSyncMqttPublisher` | Publica en los tópicos `guardian/devices/linked` y `guardian/devices/unlinked` cada vínculo o desvínculo de una pulsera, para que el IoT Simulator la agregue o la retire. |
+| Cambio de plan pagado | `PlanChangePaymentConfirmedHandler` | Cuando Stripe confirma el pago de la diferencia (`payment_intent.succeeded` con el propósito `PLAN_CHANGE`), pasa la suscripción al nuevo plan y sincroniza sus beneficios sin cambiar la fecha de renovación. |
+| Cambio de plan programado | `ScheduledPlanChangeScheduler` | Cada minuto aplica los cambios a un plan de menor precio cuyo período ya terminó; con Esencial inicia el siguiente período sin pago. |
+| Plan Esencial por defecto | `DefaultPlanAssignmentEventHandler` | Al registrarse una cuenta, o al iniciar sesión una que aún no tiene suscripción, le asigna el plan Esencial activo, a partir de los eventos de integración de IAM. |
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-En el Sprint 3 se actualizaron los Web Services desplegados en Microsoft Azure con las integraciones en `develop`, se configuró la cuenta de Stripe en modo de prueba y se prepararon las dos aplicaciones para usar su clave publicable. El Landing Page se mantiene con el despliegue del Sprint 1 (sección 4.2.1.8), porque no tuvo cambios funcionales.
+En el Sprint 3 se actualizaron los Web Services desplegados en Microsoft Azure con las integraciones en `develop`, se configuró la cuenta de Stripe en modo de prueba y se prepararon las dos aplicaciones para usar su clave publicable. Además, el broker MQTT y el IoT Simulator, que desde el Sprint 1 se ejecutaban en una máquina virtual de Google Cloud, pasaron a ejecutarse en la misma máquina virtual de Azure que la API, de modo que el workflow `Deploy` actualiza en cada integración los cuatro servicios del entorno publicado. El Landing Page se mantiene con el despliegue del Sprint 1 (sección 4.2.1.8), porque no tuvo cambios funcionales.
 
 ##### Web Services
 
@@ -13629,11 +13635,14 @@ La Tabla 4.119 resume el despliegue de los Web Services al cierre del Sprint 3.
 |---|---|
 | **Plataforma** | Microsoft Azure (suscripción Azure for Students), región Chile Central |
 | **URL pública** | [guardian-plus-api.chilecentral.cloudapp.azure.com](https://guardian-plus-api.chilecentral.cloudapp.azure.com/swagger-ui/index.html) |
-| **Repositorio** | [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) |
-| **Rama desplegada** | `develop` |
-| **Infraestructura** | Máquina virtual `guardian-plus-vm` y Azure Database for PostgreSQL `guardian-plus-db-54c33b`, sin cambios respecto del Sprint 2 |
+| **Repositorios** | [guardian-plus-platform](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-platform) y [guardian-plus-iot-simulator](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-iot-simulator) |
+| **Rama desplegada** | `develop` en ambos repositorios |
+| **Infraestructura** | Máquina virtual `guardian-plus-vm` (Ubuntu 24.04, Standard B2ats v2 con 1 GiB de memoria) y Azure Database for PostgreSQL `guardian-plus-db-54c33b`, sin recursos nuevos respecto del Sprint 2 |
+| **Contenedores en la VM** | `app` (API, límite de 640 MiB, con el 60 % para el heap de Java), `caddy` (HTTPS), `mosquitto` (broker MQTT, 32 MiB, sin puertos publicados fuera de la máquina virtual) y `simulator` (IoT Simulator, 96 MiB), gestionados con Docker Compose |
+| **Imágenes en GHCR** | `guardian-plus-platform` y `guardian-plus-iot-simulator`, etiquetadas con `latest` y con el commit desplegado |
 | **Variables agregadas al `.env`** | `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER`, `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET` |
 | **Variables modificadas** | `IAM_EMAIL_SENDER`, con el remitente `no-reply@healthify.abrdns.com` |
+| **Variables de telemetría** | `HEALTH_MONITORING_MQTT_*`, `CARE_ROUTINES_WELLNESS_MQTT_*` y `MOBILITY_GEOFENCING_MQTT_*` se definen en `deploy/compose.yaml`, que las apunta al broker `ws://mosquitto:9001` del mismo entorno y tiene prioridad sobre el `.env` |
 
 El despliegue se realizó en los pasos de la Tabla 4.120:
 
@@ -13645,7 +13654,12 @@ El despliegue se realizó en los pasos de la Tabla 4.120:
 | **2** | Registro en el dashboard de Stripe del endpoint `/api/v1/webhooks/stripe` de la API publicada, con los eventos `payment_intent.succeeded` y `payment_intent.payment_failed`, y obtención de su secreto de firma. | Stripe notifica a la API el resultado de cada pago. |
 | **3** | Registro en el `.env` de la máquina virtual de `SUBSCRIPTIONS_BILLING_PAYMENT_PROVIDER=stripe`, `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET`. | La API publicada usa Stripe en lugar del flujo de pago simulado. |
 | **4** | Autenticación del dominio `healthify.abrdns.com` en Brevo y actualización de `IAM_EMAIL_SENDER`. | Los correos de verificación y los códigos OTP se envían desde el dominio del equipo. |
-| **5** | Integración en `develop` del catálogo de planes, de Stripe y de la sincronización de pulseras, publicadas por el workflow `Deploy`. | Los endpoints de la Tabla 4.116 quedan disponibles en Swagger UI. |
+| **5** | Integración en `develop` del catálogo de planes (Pull Request #33, 27 de noviembre), de Stripe y del nuevo remitente (29 de noviembre), de la sincronización de pulseras (Pull Request #36, 30 de noviembre) y de la configuración de producción del catálogo (Pull Request #37, 1 de diciembre). | Cinco despliegues consecutivos completados por el workflow `Deploy`, con los jobs `test`, `build` y `deploy`. |
+| **6** | Reinicio de la máquina virtual, que se había quedado sin memoria, y verificación de la API publicada. | La API volvió a responder. Las sesiones de cuentas que ya no existían en la base de datos se cierran de forma automática en las dos aplicaciones, que regresan al inicio de sesión. |
+| **7** | Diagnóstico de la telemetría: comparación de las 12 pulseras vinculadas en la API con las que publicaba el IoT Simulator de Google Cloud, suscribiéndose a sus tópicos MQTT. | El simulador ejecutaba la versión del Sprint 1, que carga las pulseras solo al iniciar e ignora los vínculos y desvínculos: la pulsera vinculada el 1 de diciembre no recibía lecturas y una desvinculada seguía publicando. |
+| **8** | Ampliación de `deploy/compose.yaml` con los servicios `mosquitto` y `simulator` y de `deploy.yml` con la construcción de la imagen del IoT Simulator desde su rama `develop` y la carga de `mosquitto.conf`. En el IoT Simulator, la carga inicial de las pulseras se reintenta cada 10 segundos hasta que la API responde. | Cada despliegue actualiza también el simulador. En un ensayo local del mismo `compose.yaml`, una pulsera recién vinculada recibió lecturas en menos de 30 segundos, con un consumo de 499 MiB en la API, 60 MiB en el simulador y 20 MiB en Mosquitto. |
+| **9** | Integración de los cambios de plan con pago de la diferencia y del plan Esencial por defecto. | La columna `scheduled_plan_id` se crea de forma automática al iniciar la API y el proceso de cambios programados no requiere variables nuevas en el `.env`. |
+| **10** | Validación del entorno publicado. | Swagger UI expone los endpoints de las Tablas 4.116 y 4.117, y las pulseras vinculadas publican lecturas en vivo. |
 
 ##### Mobile Application
 
