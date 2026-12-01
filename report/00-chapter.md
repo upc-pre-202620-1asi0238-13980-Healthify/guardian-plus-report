@@ -483,15 +483,16 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.127. Datos de la entrevista de validación a Piero Segurda Cardenas](04-chapter.md#tabla-4-127)
 - [Tabla 4.128. Datos de la entrevista de validación a Gabriela Cuadros](04-chapter.md#tabla-4-128)
 - [Tabla 4.129. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](04-chapter.md#tabla-4-129)
-- [Tabla 4.130. Datos generales de la evaluación heurística](04-chapter.md#tabla-4-130)
-- [Tabla 4.131. Escala de severidad de la evaluación heurística](04-chapter.md#tabla-4-131)
-- [Tabla 4.132. Resumen de problemas de la evaluación heurística](04-chapter.md#tabla-4-132)
+- [Tabla 4.130. Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado](04-chapter.md#tabla-4-130)
+- [Tabla 4.131. Datos generales de la evaluación heurística](04-chapter.md#tabla-4-131)
+- [Tabla 4.132. Escala de severidad de la evaluación heurística](04-chapter.md#tabla-4-132)
+- [Tabla 4.133. Resumen de problemas de la evaluación heurística](04-chapter.md#tabla-4-133)
 
 **Conclusiones**
 
-- [Tabla 4.133. Video About-the-Product](04-chapter.md#tabla-4-133)
-- [Tabla 4.134. Pauta de secuencias del video About-the-Team](04-chapter.md#tabla-4-134)
-- [Tabla 4.135. Video About-the-Team](04-chapter.md#tabla-4-135)
+- [Tabla 4.134. Video About-the-Product](04-chapter.md#tabla-4-134)
+- [Tabla 4.135. Pauta de secuencias del video About-the-Team](04-chapter.md#tabla-4-135)
+- [Tabla 4.136. Video About-the-Team](04-chapter.md#tabla-4-136)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -697,23 +698,24 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.45. Captura de la entrevista de validación a Piero Segurda Cardenas](04-chapter.md#figura-4-45)
 - [Figura 4.46. Captura de la entrevista de validación a Gabriela Cuadros](04-chapter.md#figura-4-46)
 - [Figura 4.47. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](04-chapter.md#figura-4-47)
-- [Figura 4.48. Pantalla Nueva toma del módulo de Rutinas](04-chapter.md#figura-4-48)
-- [Figura 4.49. Pantalla Nueva cita del módulo de Rutinas](04-chapter.md#figura-4-49)
-- [Figura 4.50. Pantalla Nueva actividad del módulo de Rutinas](04-chapter.md#figura-4-50)
-- [Figura 4.51. Formulario Nueva toma en la versión implementada](04-chapter.md#figura-4-51)
-- [Figura 4.52. Pantalla Contactos de emergencia](04-chapter.md#figura-4-52)
-- [Figura 4.53. Pantalla Contactos de emergencia en la versión implementada](04-chapter.md#figura-4-53)
-- [Figura 4.54. Panel Buscar y filtrar del módulo de Salud](04-chapter.md#figura-4-54)
-- [Figura 4.55. Panel Buscar y filtrar en la versión implementada](04-chapter.md#figura-4-55)
-- [Figura 4.56. Pantalla Exportar expediente](04-chapter.md#figura-4-56)
-- [Figura 4.57. Exportar expediente en la versión implementada en Kotlin](04-chapter.md#figura-4-57)
-- [Figura 4.58. Pantalla Sueño del módulo de Rutinas](04-chapter.md#figura-4-58)
-- [Figura 4.59. Pantalla Sueño en la versión implementada](04-chapter.md#figura-4-59)
+- [Figura 4.48. Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado](04-chapter.md#figura-4-48)
+- [Figura 4.49. Pantalla Nueva toma del módulo de Rutinas](04-chapter.md#figura-4-49)
+- [Figura 4.50. Pantalla Nueva cita del módulo de Rutinas](04-chapter.md#figura-4-50)
+- [Figura 4.51. Pantalla Nueva actividad del módulo de Rutinas](04-chapter.md#figura-4-51)
+- [Figura 4.52. Formulario Nueva toma en la versión implementada](04-chapter.md#figura-4-52)
+- [Figura 4.53. Pantalla Contactos de emergencia](04-chapter.md#figura-4-53)
+- [Figura 4.54. Pantalla Contactos de emergencia en la versión implementada](04-chapter.md#figura-4-54)
+- [Figura 4.55. Panel Buscar y filtrar del módulo de Salud](04-chapter.md#figura-4-55)
+- [Figura 4.56. Panel Buscar y filtrar en la versión implementada](04-chapter.md#figura-4-56)
+- [Figura 4.57. Pantalla Exportar expediente](04-chapter.md#figura-4-57)
+- [Figura 4.58. Exportar expediente en la versión implementada en Kotlin](04-chapter.md#figura-4-58)
+- [Figura 4.59. Pantalla Sueño del módulo de Rutinas](04-chapter.md#figura-4-59)
+- [Figura 4.60. Pantalla Sueño en la versión implementada](04-chapter.md#figura-4-60)
 
 **Conclusiones**
 
-- [Figura 4.60. Video About-the-Product de Guardian+](04-chapter.md#figura-4-60)
-- [Figura 4.61. Video About-the-Team de Guardian+](04-chapter.md#figura-4-61)
+- [Figura 4.61. Video About-the-Product de Guardian+](04-chapter.md#figura-4-61)
+- [Figura 4.62. Video About-the-Team de Guardian+](04-chapter.md#figura-4-62)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
