@@ -3387,8 +3387,8 @@ La Tabla 4.131 presenta los datos de la entrevistada.
 | Campo | Valor |
 |---|---|
 | Nombre y apellido | Pilar Miranda |
-| Edad | PENDIENTE |
-| Distrito | PENDIENTE |
+| Edad | 24 |
+| Distrito | San Miguel |
 | Segmento | Familiares |
 | Timing (inicio en la grabación) | 11:08 |
 
@@ -3398,7 +3398,9 @@ La Figura 4.49 muestra una captura de la entrevista de validación de la aplicac
 
 ![Captura Entrevista Validación Aplicación Móvil 3](../assets/images/chatper4/validation-interviews/entrevista_validacion_app_3.png)
 
-**Análisis de la entrevista:** PENDIENTE
+**Análisis de la entrevista:** Pilar Miranda, que acompaña a su abuela en el día a día junto con el resto de su familia, recorrió la aplicación móvil siguiendo el orden de la barra de navegación. Consideró que la pantalla de Inicio resume bien lo importante, porque con solo abrirla sabe si la persona está bien, y que la barra inferior le permitió moverse entre secciones sin perderse. En la pestaña Salud indicó que revisaría primero la presión arterial, ya que es el valor que su familia controla con más frecuencia, y comprendió sin ayuda que la etiqueta *Normal* y el color de cada tarjeta indican si la lectura está dentro del rango esperado. Pidió que el historial permita comparar los valores de varios días para llevarlos a la consulta médica.
+
+Ante una alerta de caída, lo primero que haría sería llamar a la persona desde la misma alerta y, si no contesta, avisar al resto del Care Circle; le gustaría que el detalle indique la hora exacta y la ubicación en que ocurrió. En Rutinas identificó que puede registrar la medicación, las citas, la actividad, la hidratación y el sueño, y destacó los recordatorios de medicación como lo más útil, porque en su casa varias personas se turnan para dar las pastillas y a veces no saben si ya se tomaron. Usaría la ubicación y las zonas seguras cuando su abuela sale a caminar por el barrio. En su valoración general calificó la aplicación como muy útil y ordenada, y como mejora sugirió que los textos de las tarjetas de signos vitales sean un poco más grandes para leerlos con facilidad.
 
 ##### Segmento 2: Cuidadores
 
@@ -3424,7 +3426,9 @@ La Figura 4.50 muestra una captura de la entrevista de validación de la aplicac
 
 ![Captura Entrevista Validación Aplicación Móvil 4](../assets/images/chatper4/validation-interviews/entrevista_validacion_app_4.png)
 
-**Análisis de la entrevista:** PENDIENTE
+**Análisis de la entrevista:** Piero Segura, que por su experiencia como voluntario en un asilo conoce la rutina de cuidado de varios adultos mayores a la vez, recorrió la aplicación con una mirada práctica. Describió el diseño como limpio y fácil de seguir, y valoró que la barra de navegación mantenga siempre a la vista las Alertas, porque en su experiencia lo urgente no puede quedar escondido. En Salud indicó que revisaría primero la frecuencia cardíaca y la saturación de oxígeno, y propuso que, cuando un valor salga de rango, la tarjeta muestre también desde cuándo está así, para distinguir una lectura aislada de un problema que se mantiene.
+
+Frente a una alerta de caída, señaló que lo primero sería confirmar si la persona responde y que el detalle debería mostrar quién del Care Circle ya la reconoció, para no duplicar esfuerzos entre cuidadores. En Rutinas consideró lo más útil el registro de la medicación y de la actividad, porque permite dejar constancia de lo que se hizo en cada turno. Usaría las zonas seguras para personas con deterioro cognitivo que tienden a desorientarse al salir. Al revisar los planes de suscripción entendió la diferencia entre el plan Esencial y Guardian+, y comentó que para un cuidador el plan pagado se justifica por la detección de caídas y las zonas seguras. En general consideró que la aplicación reduciría la supervisión constante; como mejora pidió poder administrar a más de una persona bajo cuidado desde una vista común.
 
 ### 4.3.3. Evaluaciones según heurísticas
 
