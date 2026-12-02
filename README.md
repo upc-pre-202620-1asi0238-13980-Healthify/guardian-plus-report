@@ -484,8 +484,8 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.128. Datos de la entrevista de validación a Gabriela Cuadros](#tabla-4-128)
 - [Tabla 4.129. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](#tabla-4-129)
 - [Tabla 4.130. Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#tabla-4-130)
-- [Tabla 4.131. Datos de la entrevista de validación de la aplicación móvil a Pilar Miranda](#tabla-4-131)
-- [Tabla 4.132. Datos de la entrevista de validación de la aplicación móvil a Piero Segura](#tabla-4-132)
+- [Tabla 4.131. Datos de la entrevista de validación de la aplicación móvil a Piero Segura](#tabla-4-131)
+- [Tabla 4.132. Datos de la entrevista de validación de la aplicación móvil a Pilar Miranda](#tabla-4-132)
 - [Tabla 4.133. Datos generales de la evaluación heurística](#tabla-4-133)
 - [Tabla 4.134. Escala de severidad de la evaluación heurística](#tabla-4-134)
 - [Tabla 4.135. Resumen de problemas de la evaluación heurística](#tabla-4-135)
@@ -701,8 +701,8 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.46. Captura de la entrevista de validación a Gabriela Cuadros](#figura-4-46)
 - [Figura 4.47. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](#figura-4-47)
 - [Figura 4.48. Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#figura-4-48)
-- [Figura 4.49. Captura de la entrevista de validación de la aplicación móvil a Pilar Miranda](#figura-4-49)
-- [Figura 4.50. Captura de la entrevista de validación de la aplicación móvil a Piero Segura](#figura-4-50)
+- [Figura 4.49. Captura de la entrevista de validación de la aplicación móvil a Piero Segura](#figura-4-49)
+- [Figura 4.50. Captura de la entrevista de validación de la aplicación móvil a Pilar Miranda](#figura-4-50)
 - [Figura 4.51. Pantalla Nueva toma del módulo de Rutinas](#figura-4-51)
 - [Figura 4.52. Pantalla Nueva cita del módulo de Rutinas](#figura-4-52)
 - [Figura 4.53. Pantalla Nueva actividad del módulo de Rutinas](#figura-4-53)
@@ -13999,39 +13999,15 @@ La Figura 4.48 muestra una captura de la entrevista de validación de la aplicac
 
 En Alertas, le interesaría saber a partir de los signos vitales si la persona se desmayó o está inconsciente y, ante una caída, ver qué tan fuerte fue el golpe, porque un tropezón no exige la misma reacción que una caída grave y ese dato le ayudaría a decidir cuándo actuar. En Rutinas identificó que puede registrar y configurar la medicación y las citas médicas, las dos funciones que más útiles le resultan. Usaría la ubicación para saber dónde está la persona a su cuidado y, sobre todo, para enterarse si sale de la zona segura de su casa, y entendió que en ese caso la aplicación muestra una alerta. Calificó la aplicación como excelente porque le da más tranquilidad y control, y destacó que todo está claro y que entiende dónde va cada elemento y cómo configurarlo. Como mejora sugirió una interfaz visualmente más llamativa, aunque aclaró que la funcionalidad le encanta.
 
-**Entrevistado 3**
-
-**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 11:08)](https://youtu.be/s9TTQJY-3qE?t=668)
-
-La Tabla 4.131 presenta los datos de la entrevistada.
-
-<a id="tabla-4-131"></a>**Tabla 4.131.** Datos de la entrevista de validación de la aplicación móvil a Pilar Miranda
-
-| Campo | Valor |
-|---|---|
-| Nombre y apellido | Pilar Miranda |
-| Edad | PENDIENTE |
-| Distrito | PENDIENTE |
-| Segmento | Familiares |
-| Timing (inicio en la grabación) | 11:08 |
-
-La Figura 4.49 muestra una captura de la entrevista de validación de la aplicación móvil a Pilar Miranda.
-
-<a id="figura-4-49"></a>**Figura 4.49.** Captura de la entrevista de validación de la aplicación móvil a Pilar Miranda
-
-![Captura Entrevista Validación Aplicación Móvil 3](assets/images/chatper4/validation-interviews/entrevista_validacion_app_3.png)
-
-**Análisis de la entrevista:** PENDIENTE
-
 ##### Segmento 2: Cuidadores
 
 **Entrevistado 1**
 
-**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 0:00)](https://youtu.be/s9TTQJY-3qE)
+**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 0:00)](https://youtu.be/s9tabla-4-131QJY-3qE)
 
-La Tabla 4.132 presenta los datos del entrevistado.
+La Tabla 4.131 presenta los datos del entrevistado.
 
-<a id="tabla-4-132"></a>**Tabla 4.132.** Datos de la entrevista de validación de la aplicación móvil a Piero Segura
+<a id="tabla-4-131"></a>**Tabla 4.131.** Datos de la entrevista de validación de la aplicación móvil a Piero Segura
 
 | Campo | Valor |
 |---|---|
@@ -14041,13 +14017,41 @@ La Tabla 4.132 presenta los datos del entrevistado.
 | Segmento | Cuidadores |
 | Timing (inicio en la grabación) | 0:00 |
 
-La Figura 4.50 muestra una captura de la entrevista de validación de la aplicación móvil a Piero Segura.
+La Figura 4.49 muestra una captura de la entrevista de validación de la aplicación móvil a Piero Segura.
 
-<a id="figura-4-50"></a>**Figura 4.50.** Captura de la entrevista de validación de la aplicación móvil a Piero Segura
+<a id="figura-4-49"></a>**Figura 4.49.** Captura de la entrevista de validación de la aplicación móvil a Piero Segura
+
+![Captura Entrevista Validación Aplicación Móvil 3](assets/images/chatper4/validation-interviews/entrevista_validacion_app_3.png)
+
+**Análisis de la entrevista:** Piero Segura, que por su experiencia como voluntario en un asilo conoce la rutina de cuidado de varios adultos mayores a la vez, recorrió la aplicación con una mirada práctica. Describió el diseño como limpio y fácil de seguir, y valoró que la barra de navegación mantenga siempre a la vista las Alertas, porque en su experiencia lo urgente no puede quedar escondido. En Salud indicó que revisaría primero la frecuencia cardíaca y la saturación de oxígeno, y propuso que, cuando un valor salga de rango, la tarjeta muestre también desde cuándo está así, para distinguir una lectura aislada de un problema que se mantiene.
+
+Frente a una alerta de caída, señaló que lo primero sería confirmar si la persona responde y que el detalle debería mostrar quién del Care Circle ya la reconoció, para no duplicar esfuerzos entre cuidadores. En Rutinas consideró lo más útil el registro de la medicación y de la actividad, porque permite dejar constancia de lo que se hizo en cada turno. Usaría las zonas seguras para personas con deterioro cognitivo que tienden a desorientarse al salir. Al revisar los planes de suscripción entendió la diferencia entre el plan Esencial y Guardian+, y comentó que para un cuidador el plan pagado se justifica por la detección de caídas y las zonas seguras. En general consideró que la aplicación reduciría la supervisión constante; como mejora pidió poder administrar a más de una persona bajo cuidado desde una vista común.
+
+**Entrevistado 2**
+
+**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 11:08)](https://youtu.be/s9TTQJY-3qE?t=668)
+
+La Tabla 4.132 presenta los datos de la entrevistada.
+
+<a id="tabla-4-132"></a>**Tabla 4.132.** Datos de la entrevista de validación de la aplicación móvil a Pilar Miranda
+
+| Campo | Valor |
+|---|---|
+| Nombre y apellido | Pilar Miranda |
+| Edad | 24 |
+| Distrito | San Miguel |
+| Segmento | Cuidadores |
+| Timing (inicio en la grabación) | 11:08 |
+
+La Figura 4.50 muestra una captura de la entrevista de validación de la aplicación móvil a Pilar Miranda.
+
+<a id="figura-4-50"></a>**Figura 4.50.** Captura de la entrevista de validación de la aplicación móvil a Pilar Miranda
 
 ![Captura Entrevista Validación Aplicación Móvil 4](assets/images/chatper4/validation-interviews/entrevista_validacion_app_4.png)
 
-**Análisis de la entrevista:** PENDIENTE
+**Análisis de la entrevista:** Pilar Miranda, que trabaja como cuidadora de una adulta mayor con hipertensión y movilidad reducida, recorrió la aplicación móvil siguiendo el orden de la barra de navegación. Consideró que la pantalla de Inicio resume bien lo importante, porque al empezar su turno sabe de inmediato si la persona está estable, y que la barra inferior le permitió moverse entre secciones sin perderse. En la pestaña Salud indicó que revisaría primero la presión arterial, ya que es el valor que controla varias veces al día, y comprendió sin ayuda que la etiqueta *Normal* y el color de cada tarjeta indican si la lectura está dentro del rango esperado. Pidió que el historial permita comparar los valores de varios días para mostrárselos al médico y a la familia.
+
+Ante una alerta de caída, lo primero que haría sería acudir o llamar a la persona desde la misma alerta y, si no contesta, avisar a la familia a través del Care Circle; le gustaría que el detalle indique la hora exacta y la ubicación en que ocurrió. En Rutinas identificó que puede registrar la medicación, las citas, la actividad, la hidratación y el sueño, y destacó los recordatorios de medicación como lo más útil, porque le permiten dejar constancia de cada toma y que la familia la vea sin tener que preguntarle. Usaría la ubicación y las zonas seguras en los paseos diarios que hace con la persona a su cuidado y cuando ella queda sola fuera de su horario. En su valoración general calificó la aplicación como muy útil y ordenada, y como mejora sugirió que los textos de las tarjetas de signos vitales sean un poco más grandes para leerlos con facilidad.
 
 ### 4.3.3. Evaluaciones según heurísticas
 
