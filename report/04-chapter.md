@@ -3380,7 +3380,7 @@ En Alertas, le interesaría saber a partir de los signos vitales si la persona s
 
 **Entrevistado 1**
 
-**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 0:00)](https://youtu.be/s9tabla-4-131QJY-3qE)
+**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 0:00)](https://youtu.be/s9TTQJY-3qE)
 
 La Tabla 4.131 presenta los datos del entrevistado.
 
