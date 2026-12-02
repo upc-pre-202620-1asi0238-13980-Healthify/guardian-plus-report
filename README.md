@@ -480,7 +480,7 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.124. Datos de la entrevista de validación a Rocio Alvarado](#tabla-4-124)
 - [Tabla 4.125. Datos de la entrevista de validación a Junior Antenor](#tabla-4-125)
 - [Tabla 4.126. Datos de la entrevista de validación a Roxana Paola Diana](#tabla-4-126)
-- [Tabla 4.127. Datos de la entrevista de validación a Piero Segurda Cardenas](#tabla-4-127)
+- [Tabla 4.127. Datos de la entrevista de validación a Piero Segura Cárdenas](#tabla-4-127)
 - [Tabla 4.128. Datos de la entrevista de validación a Gabriela Cuadros](#tabla-4-128)
 - [Tabla 4.129. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](#tabla-4-129)
 - [Tabla 4.130. Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#tabla-4-130)
@@ -697,7 +697,7 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.42. Captura de la entrevista de validación a Rocio Alvarado](#figura-4-42)
 - [Figura 4.43. Captura de la entrevista de validación a Junior Antenor](#figura-4-43)
 - [Figura 4.44. Captura de la entrevista de validación a Roxana Paola Diana](#figura-4-44)
-- [Figura 4.45. Captura de la entrevista de validación a Piero Segurda Cardenas](#figura-4-45)
+- [Figura 4.45. Captura de la entrevista de validación a Piero Segura Cárdenas](#figura-4-45)
 - [Figura 4.46. Captura de la entrevista de validación a Gabriela Cuadros](#figura-4-46)
 - [Figura 4.47. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](#figura-4-47)
 - [Figura 4.48. Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#figura-4-48)
@@ -1380,7 +1380,7 @@ La Figura 2.7 muestra una captura de la entrevista realizada a Gabriela Cuadros 
 
 ![Captura Entrevista Cuidador 4](assets/images/chapterII/screenshots-entrevistas/entrevista_cuidador_4.png)
 
-**Resumen de la entrevista:** Gabriela Cuadro Curihuamán, de 21 años, es enfermera y trabaja en la Casa del Adulto Mayor de Santa Anita, donde se encarga de acompañar y supervisar a pacientes adultos mayores, apoyándolos en su alimentación, higiene, medicamentos y actividades diarias. Su principal preocupación cuando debe dejar solo a un paciente es que pueda sufrir una caída, sentirse mal o tener alguna emergencia sin recibir ayuda inmediata. Considera que un sistema de monitoreo mediante una aplicación y una pulsera sería muy útil para recibir alertas en su celular, conocer la ubicación, actividad, calidad del sueño y detectar caídas o comportamientos fuera de lo normal. También destaca la importancia de contar con recordatorios de medicamentos y un historial del estado del paciente. Señala que la supervisión constante puede ser agotadora y generar preocupación, por lo que la tecnología podría reducir su carga y brindarle mayor tranquilidad. Para confiar en el sistema, considera fundamental que sea preciso, confiable, fácil de usar, con botones grandes, información clara, poco peso, alertas rápidas y una batería que dure todo el día. Finalmente, estaría dispuesta a adquirir el servicio siempre que tenga un precio accesible y cumpla adecuadamente con estas funciones.
+**Resumen de la entrevista:** Gabriela Cuadros Curihuaman, de 21 años, es enfermera y trabaja en la Casa del Adulto Mayor de Santa Anita, donde se encarga de acompañar y supervisar a pacientes adultos mayores, apoyándolos en su alimentación, higiene, medicamentos y actividades diarias. Su principal preocupación cuando debe dejar solo a un paciente es que pueda sufrir una caída, sentirse mal o tener alguna emergencia sin recibir ayuda inmediata. Considera que un sistema de monitoreo mediante una aplicación y una pulsera sería muy útil para recibir alertas en su celular, conocer la ubicación, actividad, calidad del sueño y detectar caídas o comportamientos fuera de lo normal. También destaca la importancia de contar con recordatorios de medicamentos y un historial del estado del paciente. Señala que la supervisión constante puede ser agotadora y generar preocupación, por lo que la tecnología podría reducir su carga y brindarle mayor tranquilidad. Para confiar en el sistema, considera fundamental que sea preciso, confiable, fácil de usar, con botones grandes, información clara, poco peso, alertas rápidas y una batería que dure todo el día. Finalmente, estaría dispuesta a adquirir el servicio siempre que tenga un precio accesible y cumpla adecuadamente con estas funciones.
 
 ### 2.2.3. Análisis de entrevistas
 
@@ -1418,7 +1418,7 @@ En este segmento identificamos a **Rocío Alvarado**, **Junior Ayala Miranda**, 
 
 #### 2. Segmento: cuidadores 
 
-En este segmento podemos considerar a **Roxana Paola**, **Fernanda Llanos**, **Gabriela Curihuamán** y **Piero Segura**, por lo que tenemos una muestra de **4 entrevistados**. La Tabla 2.10 resume las características identificadas y la proporción de entrevistados que las mencionan.
+En este segmento podemos considerar a **Roxana Paola**, **Fernanda Llanos**, **Gabriela Cuadros** y **Piero Segura**, por lo que tenemos una muestra de **4 entrevistados**. La Tabla 2.10 resume las características identificadas y la proporción de entrevistados que las mencionan.
 
 <a id="tabla-2-10"></a>**Tabla 2.10.** Características identificadas en el segmento de cuidadores
 
@@ -13904,17 +13904,17 @@ La Figura 4.44 muestra una captura de la entrevista de validación a Roxana Paol
 
 La Tabla 4.127 presenta los datos del entrevistado.
 
-<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación a Piero Segurda Cardenas
+<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación a Piero Segura Cárdenas
 
 | Campo | Valor |
 |---|---|
-| Nombre y apellido | Piero Segurda Cardenas |
+| Nombre y apellido | Piero Segura Cárdenas |
 | Edad | 22 |
 | Distrito | Callao |
 
-La Figura 4.45 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
+La Figura 4.45 muestra una captura de la entrevista de validación a Piero Segura Cárdenas.
 
-<a id="figura-4-45"></a>**Figura 4.45.** Captura de la entrevista de validación a Piero Segurda Cardenas
+<a id="figura-4-45"></a>**Figura 4.45.** Captura de la entrevista de validación a Piero Segura Cárdenas
 
 ![Captura Entrevista Validación Cuidador 2](assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_2.png)
 

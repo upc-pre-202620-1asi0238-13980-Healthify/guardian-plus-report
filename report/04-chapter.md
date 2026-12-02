@@ -3281,17 +3281,17 @@ La Figura 4.44 muestra una captura de la entrevista de validación a Roxana Paol
 
 La Tabla 4.127 presenta los datos del entrevistado.
 
-<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación a Piero Segurda Cardenas
+<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación a Piero Segura Cárdenas
 
 | Campo | Valor |
 |---|---|
-| Nombre y apellido | Piero Segurda Cardenas |
+| Nombre y apellido | Piero Segura Cárdenas |
 | Edad | 22 |
 | Distrito | Callao |
 
-La Figura 4.45 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
+La Figura 4.45 muestra una captura de la entrevista de validación a Piero Segura Cárdenas.
 
-<a id="figura-4-45"></a>**Figura 4.45.** Captura de la entrevista de validación a Piero Segurda Cardenas
+<a id="figura-4-45"></a>**Figura 4.45.** Captura de la entrevista de validación a Piero Segura Cárdenas
 
 ![Captura Entrevista Validación Cuidador 2](../assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_2.png)
 
