@@ -1,40 +1,44 @@
-<div style="text-align: center; width: 100%;">
+<p align="center"><img src="assets/upc-logo.png" alt="Logo UPC" width="65"></p>
 
-<img src="assets/upc-logo.png" alt="UPC Logo" width="150"/>
+<p align="center"><strong>Universidad Peruana de Ciencias Aplicadas</strong></p>
+<p align="center"><strong>Carrera de Ingeniería de Software</strong></p>
 
-<h1>Universidad Peruana de Ciencias Aplicadas</h1>
+<br>
 
-<h2>Carrera de Ingeniería de Software</h2>
+<p align="center"><strong>1ACC0238</strong></p>
+<p align="center"><strong>Aplicaciones para Dispositivos Móviles</strong></p>
+<p align="center">NRC</p>
+<p align="center"><strong>13980</strong></p>
 
-<h2>1ACC0238</h2>
+<h2 align="center">Informe del Trabajo Final</h2>
 
-<p>Aplicaciones para Dispositivos Móviles</p>
+<p align="center">Docente</p>
+<p align="center"><strong>Mayta Guillermo, Jorge Luis</strong></p>
 
-<p>13980</p>
+<br>
 
-<p>Docente: <strong>Mayta Guillermo, Jorge Luis</strong></p>
+<p align="center">Equipo</p>
+<p align="center"><strong>Healthify</strong></p>
+<p align="center">Proyecto</p>
+<p align="center"><strong>Guardian+</strong></p>
 
-<p>Informe de Trabajo Final</p>
+<br>
 
-<p>Equipo: Healthify</p>
+<p align="center"><strong>Integrantes</strong></p>
 
-<p>Proyecto: Guardian+</p>
+<table align="center">
+  <tr><th>Código</th><th>Apellidos y nombres</th></tr>
+  <tr><td>u202411310</td><td>Azama Fukuda, Juan Pablo</td></tr>
+  <tr><td>u202421866</td><td>López Monroy, Rodrigo Alfredo</td></tr>
+  <tr><td>u20241d185</td><td>Luis Miranda, Diego Andres</td></tr>
+  <tr><td>u20241b843</td><td>Mechan Montenegro, Luciana Carolina</td></tr>
+  <tr><td>u202319404</td><td>Sanchez Cuadrado, Juan Antonio</td></tr>
+</table>
 
-<h2>Integrantes</h2>
+<br>
 
-<p>
-u202411310 - Azama Fukuda, Juan Pablo<br>
-u202421866 - López Monroy, Rodrigo Alfredo<br>
-u20241d185 - Luis Miranda, Diego Andres<br>
-u20241b843 - Mechan Montenegro, Luciana Carolina<br>
-u202319404 - Sanchez Cuadrado, Juan Antonio
-</p>
-
-<p>2026 - 2</p>
-
-<p><em>Noviembre, 2026</em></p>
-
-</div>
+<p align="center"><strong>Período 202620</strong></p>
+<p align="center"><strong>Diciembre 2026</strong></p>
 
 <div style="page-break-before: always; break-before: page;"></div>
 
