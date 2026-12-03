@@ -1,109 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="1920" height="1080" fill="#ffffff"/>
-<rect x="16.0" y="16.0" width="621.3" height="341.3" fill="#d3d3d3"/>
-<text x="42.0" y="65.0" fill="#111111" font-size="23" font-weight="800">
-<tspan x="42.0" dy="0">1  BUSINESS PROBLEM</tspan>
-</text>
-<text x="42.0" y="112.0" fill="#1a1a1a" font-size="21">
-<tspan x="42.0" dy="0">El cuidado de las personas</tspan>
-<tspan x="42.0" dy="28">vulnerables que requieren cuidado</tspan>
-<tspan x="42.0" dy="28">(adultos mayores, personas con</tspan>
-<tspan x="42.0" dy="28">discapacidad o en situación de</tspan>
-<tspan x="42.0" dy="28">dependencia) depende de la</tspan>
-<tspan x="42.0" dy="28">supervisión presencial; familiares</tspan>
-<tspan x="42.0" dy="28">y cuidadores no cuentan con una</tspan>
-<tspan x="42.0" dy="28">forma oportuna y centralizada de</tspan>
-<tspan x="42.0" dy="28">conocer su estado y reaccionar a</tspan>
-<tspan x="42.0" dy="28">distancia ante eventos críticos.</tspan>
-</text>
-<rect x="16.0" y="369.3" width="621.3" height="341.3" fill="#d3d3d3"/>
-<text x="42.0" y="418.3" fill="#111111" font-size="23" font-weight="800">
-<tspan x="42.0" dy="0">3  USERS</tspan>
-</text>
-<text x="42.0" y="465.3" fill="#1a1a1a" font-size="21">
-<tspan x="42.0" dy="0">Familiares (hijos, nietos u otros</tspan>
-<tspan x="42.0" dy="28">responsables que supervisan a</tspan>
-<tspan x="42.0" dy="28">distancia) y cuidadores</tspan>
-<tspan x="42.0" dy="28">(formales/informales, particulares</tspan>
-<tspan x="42.0" dy="28">o de instituciones). Sujeto</tspan>
-<tspan x="42.0" dy="28">monitoreado: la persona a su</tspan>
-<tspan x="42.0" dy="28">cuidado, con especial énfasis en</tspan>
-<tspan x="42.0" dy="28">adultos mayores (datos vía</tspan>
-<tspan x="42.0" dy="28">wearable).</tspan>
-</text>
-<rect x="16.0" y="722.7" width="621.3" height="341.3" fill="#d3d3d3"/>
-<text x="42.0" y="771.7" fill="#111111" font-size="23" font-weight="800">
-<tspan x="42.0" dy="0">6  HYPOTHESES</tspan>
-</text>
-<text x="42.0" y="818.7" fill="#1a1a1a" font-size="21">
-<tspan x="42.0" dy="0">H1–H4 (ver 1.2.2.3): alertas →</tspan>
-<tspan x="42.0" dy="28">respuesta, dashboard → uso</tspan>
-<tspan x="42.0" dy="28">recurrente, reportes →</tspan>
-<tspan x="42.0" dy="28">confianza/retención, comunicación</tspan>
-<tspan x="42.0" dy="28">→ capacidad de respuesta.</tspan>
-</text>
-<rect x="649.3" y="16.0" width="621.3" height="694.7" fill="#d3d3d3"/>
-<text x="675.3" y="65.0" fill="#111111" font-size="23" font-weight="800">
-<tspan x="675.3" dy="0">5  SOLUTIONS</tspan>
-<tspan x="675.3" dy="29">(FEATURES)</tspan>
-</text>
-<text x="675.3" y="141.0" fill="#1a1a1a" font-size="25">
-<tspan x="675.3" dy="0">Dashboard de indicadores,</tspan>
-<tspan x="675.3" dy="34">alertas/notificaciones en</tspan>
-<tspan x="675.3" dy="34">tiempo real, reportes e</tspan>
-<tspan x="675.3" dy="34">historial, comunicación</tspan>
-<tspan x="675.3" dy="34">directa con</tspan>
-<tspan x="675.3" dy="34">contactos/servicios, interfaz</tspan>
-<tspan x="675.3" dy="34">simple e intuitiva.</tspan>
-</text>
-<rect x="649.3" y="722.7" width="621.3" height="341.3" fill="#d3d3d3"/>
-<text x="675.3" y="771.7" fill="#111111" font-size="23" font-weight="800">
-<tspan x="675.3" dy="0">7  WHAT&#x27;S THE MOST</tspan>
-<tspan x="675.3" dy="29">IMPORTANT THING WE NEED TO</tspan>
-<tspan x="675.3" dy="29">LEARN FIRST?</tspan>
-</text>
-<text x="675.3" y="876.7" fill="#1a1a1a" font-size="21">
-<tspan x="675.3" dy="0">Si familiares/cuidadores confían</tspan>
-<tspan x="675.3" dy="28">en las alertas y el dashboard lo</tspan>
-<tspan x="675.3" dy="28">suficiente como para reaccionar a</tspan>
-<tspan x="675.3" dy="28">tiempo basándose en la información</tspan>
-<tspan x="675.3" dy="28">de la app.</tspan>
-</text>
-<rect x="1282.7" y="16.0" width="621.3" height="341.3" fill="#d3d3d3"/>
-<text x="1308.7" y="65.0" fill="#111111" font-size="23" font-weight="800">
-<tspan x="1308.7" dy="0">2  BUSINESS OUTCOMES</tspan>
-</text>
-<text x="1308.7" y="112.0" fill="#1a1a1a" font-size="21">
-<tspan x="1308.7" dy="0">Uso recurrente de la app (usuarios</tspan>
-<tspan x="1308.7" dy="28">activos diarios), alta tasa de</tspan>
-<tspan x="1308.7" dy="28">respuesta a alertas, buena</tspan>
-<tspan x="1308.7" dy="28">retención y conversión de gratuito</tspan>
-<tspan x="1308.7" dy="28">a premium.</tspan>
-</text>
-<rect x="1282.7" y="369.3" width="621.3" height="341.3" fill="#d3d3d3"/>
-<text x="1308.7" y="418.3" fill="#111111" font-size="23" font-weight="800">
-<tspan x="1308.7" dy="0">4  USER OUTCOMES &amp;</tspan>
-<tspan x="1308.7" dy="29">BENEFITS</tspan>
-</text>
-<text x="1308.7" y="494.3" fill="#1a1a1a" font-size="21">
-<tspan x="1308.7" dy="0">Familiares: menos incertidumbre y</tspan>
-<tspan x="1308.7" dy="28">tranquilidad. Cuidadores: labor</tspan>
-<tspan x="1308.7" dy="28">optimizada, monitoreo centralizado</tspan>
-<tspan x="1308.7" dy="28">y menor carga. Ambos: reacción</tspan>
-<tspan x="1308.7" dy="28">rápida ante emergencias.</tspan>
-</text>
-<rect x="1282.7" y="722.7" width="621.3" height="341.3" fill="#d3d3d3"/>
-<text x="1308.7" y="771.7" fill="#111111" font-size="23" font-weight="800">
-<tspan x="1308.7" dy="0">8  WHAT&#x27;S THE LEAST AMOUNT OF</tspan>
-<tspan x="1308.7" dy="29">WORK WE NEED TO DO TO LEARN</tspan>
-<tspan x="1308.7" dy="29">THE NEXT MOST IMPORTANT THING?</tspan>
-</text>
-<text x="1308.7" y="876.7" fill="#1a1a1a" font-size="21">
-<tspan x="1308.7" dy="0">Un MVP con dashboard y alertas</tspan>
-<tspan x="1308.7" dy="28">alimentado por datos simulados del</tspan>
-<tspan x="1308.7" dy="28">wearable, probado con un grupo</tspan>
-<tspan x="1308.7" dy="28">pequeño de familiares/cuidadores,</tspan>
-<tspan x="1308.7" dy="28">midiendo tiempo de respuesta y uso</tspan>
-<tspan x="1308.7" dy="28">de las alertas.</tspan>
-</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1380" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="1920" height="1380" fill="#FFFFFF"/>
+<rect x="24.0" y="24.0" width="613.3" height="335.0" rx="14" fill="#EAF6F1"/>
+<circle cx="74.0" cy="74.0" r="18" fill="#167A62"/>
+<text x="67.5" y="81.5" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+<text x="108.0" y="81.5" font-size="21" font-weight="700" fill="#167A62">BUSINESS PROBLEM</text>
+<text x="56.0" y="132.0" font-size="22" font-weight="400" fill="#123128">El cuidado de adultos mayores y de personas con</text>
+<text x="56.0" y="163.0" font-size="22" font-weight="400" fill="#123128">discapacidad o en situación de dependencia se</text>
+<text x="56.0" y="194.0" font-size="22" font-weight="400" fill="#123128">apoya en la supervisión presencial. Cuando la</text>
+<text x="56.0" y="225.0" font-size="22" font-weight="400" fill="#123128">persona queda sola, familiares y cuidadores no</text>
+<text x="56.0" y="256.0" font-size="22" font-weight="400" fill="#123128">tienen una forma oportuna y centralizada de</text>
+<text x="56.0" y="287.0" font-size="22" font-weight="400" fill="#123128">conocer su estado ni de enterarse a tiempo de una</text>
+<text x="56.0" y="318.0" font-size="22" font-weight="400" fill="#123128">caída o emergencia.</text>
+<rect x="1282.7" y="24.0" width="613.3" height="335.0" rx="14" fill="#EAF6F1"/>
+<circle cx="1332.7" cy="74.0" r="18" fill="#167A62"/>
+<text x="1326.2" y="81.5" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
+<text x="1366.7" y="81.5" font-size="21" font-weight="700" fill="#167A62">BUSINESS OUTCOMES</text>
+<circle cx="1319.7" cy="124.0" r="4.5" fill="#167A62"/>
+<text x="1336.7" y="132.0" font-size="22" font-weight="400" fill="#123128">Uso diario de la aplicación por familias y</text>
+<text x="1336.7" y="163.0" font-size="22" font-weight="400" fill="#123128">cuidadores.</text>
+<circle cx="1319.7" cy="196.0" r="4.5" fill="#167A62"/>
+<text x="1336.7" y="204.0" font-size="22" font-weight="400" fill="#123128">Alta tasa de respuesta a las alertas críticas.</text>
+<circle cx="1319.7" cy="237.0" r="4.5" fill="#167A62"/>
+<text x="1336.7" y="245.0" font-size="22" font-weight="400" fill="#123128">Retención semanal de las familias que la usan.</text>
+<circle cx="1319.7" cy="278.0" r="4.5" fill="#167A62"/>
+<text x="1336.7" y="286.0" font-size="22" font-weight="400" fill="#123128">Paso del plan Esencial al plan Guardian+.</text>
+<rect x="24.0" y="375.0" width="613.3" height="335.0" rx="14" fill="#EAF6F1"/>
+<circle cx="74.0" cy="425.0" r="18" fill="#167A62"/>
+<text x="67.5" y="432.5" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
+<text x="108.0" y="432.5" font-size="21" font-weight="700" fill="#167A62">USERS</text>
+<circle cx="61.0" cy="475.0" r="4.5" fill="#167A62"/>
+<text x="78.0" y="483.0" font-size="22" font-weight="400" fill="#123128">Familiares que supervisan a distancia: hijos,</text>
+<text x="78.0" y="514.0" font-size="22" font-weight="400" fill="#123128">nietos, hermanos u otros responsables.</text>
+<circle cx="61.0" cy="547.0" r="4.5" fill="#167A62"/>
+<text x="78.0" y="555.0" font-size="22" font-weight="400" fill="#123128">Cuidadores particulares o de instituciones, a</text>
+<text x="78.0" y="586.0" font-size="22" font-weight="400" fill="#123128">veces con varias personas a cargo.</text>
+<circle cx="61.0" cy="619.0" r="4.5" fill="#167A62"/>
+<text x="78.0" y="627.0" font-size="22" font-weight="400" fill="#123128">Persona bajo cuidado, que usa la pulsera, con</text>
+<text x="78.0" y="658.0" font-size="22" font-weight="400" fill="#123128">énfasis en adultos mayores.</text>
+<rect x="1282.7" y="375.0" width="613.3" height="335.0" rx="14" fill="#EAF6F1"/>
+<circle cx="1332.7" cy="425.0" r="18" fill="#167A62"/>
+<text x="1326.2" y="432.5" font-size="20" font-weight="700" fill="#FFFFFF">4</text>
+<text x="1366.7" y="432.5" font-size="21" font-weight="700" fill="#167A62">USER OUTCOMES &amp; BENEFITS</text>
+<circle cx="1319.7" cy="475.0" r="4.5" fill="#167A62"/>
+<text x="1336.7" y="483.0" font-size="22" font-weight="400" fill="#123128">Familiares: menos incertidumbre y más</text>
+<text x="1336.7" y="514.0" font-size="22" font-weight="400" fill="#123128">tranquilidad al no estar presentes.</text>
+<circle cx="1319.7" cy="547.0" r="4.5" fill="#167A62"/>
+<text x="1336.7" y="555.0" font-size="22" font-weight="400" fill="#123128">Cuidadores: menos supervisión manual y toda la</text>
+<text x="1336.7" y="586.0" font-size="22" font-weight="400" fill="#123128">información en un solo lugar.</text>
+<circle cx="1319.7" cy="619.0" r="4.5" fill="#167A62"/>
+<text x="1336.7" y="627.0" font-size="22" font-weight="400" fill="#123128">Ambos: reaccionar rápido ante una emergencia.</text>
+<rect x="653.3" y="24.0" width="613.3" height="686.0" rx="14" fill="#D3F8F0"/>
+<circle cx="703.3" cy="74.0" r="18" fill="#167A62"/>
+<text x="696.8" y="81.5" font-size="20" font-weight="700" fill="#FFFFFF">5</text>
+<text x="737.3" y="81.5" font-size="21" font-weight="700" fill="#167A62">SOLUTIONS (FEATURES)</text>
+<circle cx="690.3" cy="124.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="132.0" font-size="22" font-weight="400" fill="#123128">Signos vitales en vivo desde la pulsera: ritmo</text>
+<text x="707.3" y="163.0" font-size="22" font-weight="400" fill="#123128">cardíaco, presión, oxígeno, temperatura y</text>
+<text x="707.3" y="194.0" font-size="22" font-weight="400" fill="#123128">respiración.</text>
+<circle cx="690.3" cy="231.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="239.0" font-size="22" font-weight="400" fill="#123128">Alertas push a todo el Care Circle ante caídas,</text>
+<text x="707.3" y="270.0" font-size="22" font-weight="400" fill="#123128">SOS y valores fuera de rango, con escalamiento.</text>
+<circle cx="690.3" cy="307.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="315.0" font-size="22" font-weight="400" fill="#123128">Ubicación en tiempo real y zonas seguras.</text>
+<circle cx="690.3" cy="352.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="360.0" font-size="22" font-weight="400" fill="#123128">Recordatorios de medicación, citas médicas y</text>
+<text x="707.3" y="391.0" font-size="22" font-weight="400" fill="#123128">rutinas de bienestar.</text>
+<circle cx="690.3" cy="428.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="436.0" font-size="22" font-weight="400" fill="#123128">Historial y reportes de salud para compartir</text>
+<text x="707.3" y="467.0" font-size="22" font-weight="400" fill="#123128">con el médico.</text>
+<circle cx="690.3" cy="504.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="512.0" font-size="22" font-weight="400" fill="#123128">Llamada directa a la persona desde la alerta.</text>
+<circle cx="690.3" cy="549.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="557.0" font-size="22" font-weight="400" fill="#123128">Ajustes de idioma (español e inglés) y de</text>
+<text x="707.3" y="588.0" font-size="22" font-weight="400" fill="#123128">tamaño de texto.</text>
+<circle cx="690.3" cy="625.0" r="4.5" fill="#167A62"/>
+<text x="707.3" y="633.0" font-size="22" font-weight="400" fill="#123128">Planes Esencial y Guardian+.</text>
+<rect x="24.0" y="726.0" width="900.0" height="630.0" rx="14" fill="#EAF6F1"/>
+<circle cx="74.0" cy="776.0" r="18" fill="#167A62"/>
+<text x="67.5" y="783.5" font-size="20" font-weight="700" fill="#FFFFFF">6</text>
+<text x="108.0" y="783.5" font-size="21" font-weight="700" fill="#167A62">HYPOTHESES</text>
+<text x="56.0" y="834.0" font-size="22" font-weight="700" fill="#167A62">H1</text>
+<text x="108.0" y="834.0" font-size="22" font-weight="400" fill="#123128">Si el Care Circle recibe alertas en tiempo real ante caídas o eventos</text>
+<text x="108.0" y="865.0" font-size="22" font-weight="400" fill="#123128">críticos, responderá más rápido.</text>
+<text x="108.0" y="896.0" font-size="22" fill="#123128"><tspan font-weight="700" fill="#167A62">Meta:</tspan> la alerta llega en menos de 5 s y alguien actúa en menos de 5 min</text>
+<text x="108.0" y="927.0" font-size="22" font-weight="400" fill="#123128">en el 80 % de los casos.</text>
+<text x="56.0" y="970.0" font-size="22" font-weight="700" fill="#167A62">H2</text>
+<text x="108.0" y="970.0" font-size="22" font-weight="400" fill="#123128">Si los cuidadores tienen un dashboard central, usarán la aplicación</text>
+<text x="108.0" y="1001.0" font-size="22" font-weight="400" fill="#123128">cada día.</text>
+<text x="108.0" y="1032.0" font-size="22" fill="#123128"><tspan font-weight="700" fill="#167A62">Meta:</tspan> el 60 % de los cuidadores la usa a diario y la consulta 3 o más</text>
+<text x="108.0" y="1063.0" font-size="22" font-weight="400" fill="#123128">veces al día.</text>
+<text x="56.0" y="1106.0" font-size="22" font-weight="700" fill="#167A62">H3</text>
+<text x="108.0" y="1106.0" font-size="22" font-weight="400" fill="#123128">Si las familias acceden a reportes e historial, confiarán más y</text>
+<text x="108.0" y="1137.0" font-size="22" font-weight="400" fill="#123128">seguirán usándola.</text>
+<text x="108.0" y="1168.0" font-size="22" fill="#123128"><tspan font-weight="700" fill="#167A62">Meta:</tspan> retención semanal de 70 % o más en la cuarta semana.</text>
+<text x="56.0" y="1211.0" font-size="22" font-weight="700" fill="#167A62">H4</text>
+<text x="108.0" y="1211.0" font-size="22" font-weight="400" fill="#123128">Si pueden llamar desde la misma alerta, más alertas críticas serán</text>
+<text x="108.0" y="1242.0" font-size="22" font-weight="400" fill="#123128">atendidas.</text>
+<text x="108.0" y="1273.0" font-size="22" fill="#123128"><tspan font-weight="700" fill="#167A62">Meta:</tspan> el 90 % de las alertas críticas se atiende y el primer contacto</text>
+<text x="108.0" y="1304.0" font-size="22" font-weight="400" fill="#123128">ocurre en menos de 5 min.</text>
+<rect x="940.0" y="726.0" width="956.0" height="307.0" rx="14" fill="#EAF6F1"/>
+<circle cx="990.0" cy="776.0" r="18" fill="#167A62"/>
+<text x="983.5" y="783.5" font-size="20" font-weight="700" fill="#FFFFFF">7</text>
+<text x="1024.0" y="783.5" font-size="21" font-weight="700" fill="#167A62">WHAT'S THE MOST IMPORTANT THING WE NEED TO LEARN FIRST?</text>
+<text x="972.0" y="834.0" font-size="22" font-weight="400" fill="#123128">Si familiares y cuidadores confían en las alertas y en los datos de la aplicación</text>
+<text x="972.0" y="865.0" font-size="22" font-weight="400" fill="#123128">lo suficiente como para actuar a tiempo sin estar presentes.</text>
+<rect x="940.0" y="1049.0" width="956.0" height="307.0" rx="14" fill="#EAF6F1"/>
+<circle cx="990.0" cy="1099.0" r="18" fill="#167A62"/>
+<text x="983.5" y="1106.5" font-size="20" font-weight="700" fill="#FFFFFF">8</text>
+<text x="1024.0" y="1106.5" font-size="21" font-weight="700" fill="#167A62">WHAT'S THE LEAST AMOUNT OF WORK WE NEED TO DO TO LEARN THE</text>
+<text x="1024.0" y="1132.5" font-size="21" font-weight="700" fill="#167A62">NEXT MOST IMPORTANT THING?</text>
+<text x="972.0" y="1183.0" font-size="22" font-weight="400" fill="#123128">Una prueba piloto de cuatro semanas con familias y cuidadores usando la</text>
+<text x="972.0" y="1214.0" font-size="22" font-weight="400" fill="#123128">aplicación con el IoT Simulator. Los registros de alertas miden H1 y H4, y los</text>
+<text x="972.0" y="1245.0" font-size="22" font-weight="400" fill="#123128">registros de uso miden H2 y H3.</text>
 </svg>
