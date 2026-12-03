@@ -1,40 +1,44 @@
-<div style="text-align: center; width: 100%;">
+<p align="center"><img src="../assets/upc-logo.png" alt="Logo UPC" width="65"></p>
 
-<img src="../assets/upc-logo.png" alt="UPC Logo" width="150"/>
+<p align="center"><strong>Universidad Peruana de Ciencias Aplicadas</strong></p>
+<p align="center"><strong>Carrera de Ingeniería de Software</strong></p>
 
-<h1>Universidad Peruana de Ciencias Aplicadas</h1>
+<br>
 
-<h2>Carrera de Ingeniería de Software</h2>
+<p align="center"><strong>1ACC0238</strong></p>
+<p align="center"><strong>Aplicaciones para Dispositivos Móviles</strong></p>
+<p align="center">NRC</p>
+<p align="center"><strong>13980</strong></p>
 
-<h2>1ACC0238</h2>
+<h2 align="center">Informe del Trabajo Final</h2>
 
-<p>Aplicaciones para Dispositivos Móviles</p>
+<p align="center">Docente</p>
+<p align="center"><strong>Mayta Guillermo, Jorge Luis</strong></p>
 
-<p>13980</p>
+<br>
 
-<p>Docente: <strong>Mayta Guillermo, Jorge Luis</strong></p>
+<p align="center">Equipo</p>
+<p align="center"><strong>Healthify</strong></p>
+<p align="center">Proyecto</p>
+<p align="center"><strong>Guardian+</strong></p>
 
-<p>Informe de Trabajo Final</p>
+<br>
 
-<p>Equipo: Healthify</p>
+<p align="center"><strong>Integrantes</strong></p>
 
-<p>Proyecto: Guardian+</p>
+<table align="center">
+  <tr><th>Código</th><th>Apellidos y nombres</th></tr>
+  <tr><td>u202411310</td><td>Azama Fukuda, Juan Pablo</td></tr>
+  <tr><td>u202421866</td><td>López Monroy, Rodrigo Alfredo</td></tr>
+  <tr><td>u20241d185</td><td>Luis Miranda, Diego Andres</td></tr>
+  <tr><td>u20241b843</td><td>Mechan Montenegro, Luciana Carolina</td></tr>
+  <tr><td>u202319404</td><td>Sanchez Cuadrado, Juan Antonio</td></tr>
+</table>
 
-<h2>Integrantes</h2>
+<br>
 
-<p>
-u202411310 - Azama Fukuda, Juan Pablo<br>
-u202421866 - López Monroy, Rodrigo Alfredo<br>
-u20241d185 - Luis Miranda, Diego Andres<br>
-u20241b843 - Mechan Montenegro, Luciana Carolina<br>
-u202319404 - Sanchez Cuadrado, Juan Antonio
-</p>
-
-<p>2026 - 2</p>
-
-<p><em>Noviembre, 2026</em></p>
-
-</div>
+<p align="center"><strong>Período 202620</strong></p>
+<p align="center"><strong>Diciembre 2026</strong></p>
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -46,7 +50,7 @@ u202319404 - Sanchez Cuadrado, Juan Antonio
 | 2.0 | 05/10/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó el Capítulo III con la guía de estilos, la arquitectura de información, el diseño de la Landing Page y el prototipado de la aplicación móvil. Se agregó el Capítulo IV con la configuración del entorno de desarrollo, la gestión del código fuente, la configuración del despliegue y la implementación del Sprint 1. Asimismo, se corrigieron las User Stories y la coherencia de los Bounded Contexts del Capítulo II según la retroalimentación del AV1 |
 | 3.0 | 10/10/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se atendieron las observaciones de la revisión previa a la entrega. En formato: cada capítulo inicia en una nueva página, se homologó la presentación de los integrantes y de los Bounded Contexts, se agregó texto introductorio a cada sección y se numeraron y referenciaron las figuras y tablas, con sus índices. En Domain-Driven Design: se mejoró la presentación del EventStorming, del Domain Message Flow Modelling, de los Bounded Context Canvases (V5) y del Context Mapping según las guías de DDD Crew. Asimismo, se completaron las evidencias de ejecución y de documentación de los Web Services del Sprint 1, las entrevistas de validación y las conclusiones |
 | 4.0 | 13/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | En la aplicación en Kotlin se completaron 7 de las 9 User Stories comprometidas en el Sprint 2 (26 de 31 Story Points), con US10 en progreso y US20 sin iniciar, y la aplicación en Flutter alcanzó 18 de las 47 pantallas de la versión en Kotlin (38 %). De la misma manera, se agregó el Sprint 2 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación y despliegue de los Web Services, y los insights de colaboración del equipo. Asimismo, se agregaron las entrevistas de validación de la aplicación móvil, los videos de evidencia de ejecución, el video About-the-Product, la primera versión del video About-the-Team, se alineó la documentación del Bounded Context Subscriptions con el backend y se actualizaron el Student Outcome y los Project Report Collaboration Insights para el AV2 |
-| 5.0 | 30/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó el Sprint 3 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación y despliegue, y los insights de colaboración del equipo. En el Sprint 3 se completaron los 18 elementos comprometidos (69 Story Points), la aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %) y se integraron los pagos con Stripe en modo de prueba. Asimismo, se atendieron las observaciones de la revisión del AV2: se diferenció la arquitectura objetivo de la implementada, se registraron en el Product Backlog las Technical Stories del trabajo técnico, se diferenció la velocidad prevista de los puntos completados, se agregaron a las hipótesis sus valores de referencia y metas y se reemplazaron los diagramas de contenedores y componentes por versiones legibles. También se actualizaron el Student Outcome y los Project Report Collaboration Insights para el TB2 |
+| 5.0 | 30/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó el Sprint 3 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación de servicios y despliegue, y los insights de colaboración del equipo. En el Sprint 3 se completaron los 18 elementos comprometidos (69 Story Points, frente a una velocidad prevista de 45), la aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %) y se integraron los pagos con Stripe en modo de prueba. En el Product Backlog se asignaron al Sprint 3 la Technical Story TS01, el Spike SP02 y las User Stories que estaban previstas para un Sprint 4, y las tareas de los Sprint Backlogs 1 y 2 se registraron como completadas. Asimismo, se atendieron las observaciones de la revisión del AV2: se diferenció la arquitectura objetivo de la implementada, se registraron en el Product Backlog las Technical Stories del trabajo técnico, se diferenció la velocidad prevista de los puntos completados, se agregaron a las hipótesis sus valores de referencia y metas, se reemplazaron los diagramas de contenedores, componentes y Profile por versiones legibles y se agregó la evidencia de cada hallazgo de la evaluación heurística en las aplicaciones. También se actualizó la arquitectura y el diseño de Subscriptions con la integración de Stripe, se agregaron la aplicación en Flutter y Stripe al Technology Stack, se actualizaron las conclusiones y recomendaciones, y se completaron el Student Outcome y los Project Report Collaboration Insights para el TB2 |
 
 # Project Report Collaboration Insights
 
@@ -474,22 +478,27 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.118. Procesos de integración incorporados en el Sprint 3](04-chapter.md#tabla-4-118)
 - [Tabla 4.119. Despliegue de los Web Services en el Sprint 3](04-chapter.md#tabla-4-119)
 - [Tabla 4.120. Pasos del despliegue del Sprint 3](04-chapter.md#tabla-4-120)
-- [Tabla 4.121. Video de las entrevistas de validación](04-chapter.md#tabla-4-121)
-- [Tabla 4.122. Datos de la entrevista de validación a Rocio Alvarado](04-chapter.md#tabla-4-122)
-- [Tabla 4.123. Datos de la entrevista de validación a Junior Antenor](04-chapter.md#tabla-4-123)
-- [Tabla 4.124. Datos de la entrevista de validación a Roxana Paola Diana](04-chapter.md#tabla-4-124)
-- [Tabla 4.125. Datos de la entrevista de validación a Piero Segurda Cardenas](04-chapter.md#tabla-4-125)
-- [Tabla 4.126. Datos de la entrevista de validación a Gabriela Cuadros](04-chapter.md#tabla-4-126)
-- [Tabla 4.127. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](04-chapter.md#tabla-4-127)
-- [Tabla 4.128. Datos generales de la evaluación heurística](04-chapter.md#tabla-4-128)
-- [Tabla 4.129. Escala de severidad de la evaluación heurística](04-chapter.md#tabla-4-129)
-- [Tabla 4.130. Resumen de problemas de la evaluación heurística](04-chapter.md#tabla-4-130)
+- [Tabla 4.121. Distribución de las aplicaciones móviles con Firebase App Distribution](04-chapter.md#tabla-4-121)
+- [Tabla 4.122. Pasos de la distribución de las aplicaciones móviles](04-chapter.md#tabla-4-122)
+- [Tabla 4.123. Video de las entrevistas de validación](04-chapter.md#tabla-4-123)
+- [Tabla 4.124. Datos de la entrevista de validación a Rocio Alvarado](04-chapter.md#tabla-4-124)
+- [Tabla 4.125. Datos de la entrevista de validación a Junior Antenor](04-chapter.md#tabla-4-125)
+- [Tabla 4.126. Datos de la entrevista de validación a Roxana Paola Diana](04-chapter.md#tabla-4-126)
+- [Tabla 4.127. Datos de la entrevista de validación a Piero Segura Cárdenas](04-chapter.md#tabla-4-127)
+- [Tabla 4.128. Datos de la entrevista de validación a Gabriela Cuadros](04-chapter.md#tabla-4-128)
+- [Tabla 4.129. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](04-chapter.md#tabla-4-129)
+- [Tabla 4.130. Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado](04-chapter.md#tabla-4-130)
+- [Tabla 4.131. Datos de la entrevista de validación de la aplicación móvil a Piero Segura](04-chapter.md#tabla-4-131)
+- [Tabla 4.132. Datos de la entrevista de validación de la aplicación móvil a Pilar Miranda](04-chapter.md#tabla-4-132)
+- [Tabla 4.133. Datos generales de la evaluación heurística](04-chapter.md#tabla-4-133)
+- [Tabla 4.134. Escala de severidad de la evaluación heurística](04-chapter.md#tabla-4-134)
+- [Tabla 4.135. Resumen de problemas de la evaluación heurística](04-chapter.md#tabla-4-135)
 
 **Conclusiones**
 
-- [Tabla 4.131. Video About-the-Product](04-chapter.md#tabla-4-131)
-- [Tabla 4.132. Pauta de secuencias del video About-the-Team](04-chapter.md#tabla-4-132)
-- [Tabla 4.133. Video About-the-Team](04-chapter.md#tabla-4-133)
+- [Tabla 4.136. Video About-the-Product](04-chapter.md#tabla-4-136)
+- [Tabla 4.137. Pauta de secuencias del video About-the-Team](04-chapter.md#tabla-4-137)
+- [Tabla 4.138. Video About-the-Team](04-chapter.md#tabla-4-138)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -681,33 +690,40 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.31. Insights del repositorio de la aplicación en Flutter](04-chapter.md#figura-4-31)
 - [Figura 4.32. Reunión de Sprint Planning 3 en Google Meet y Miro](04-chapter.md#figura-4-32)
 - [Figura 4.33. Tablero del Sprint 3 en ClickUp](04-chapter.md#figura-4-33)
-- [Figura 4.34. Insights del repositorio de los Web Services en el Sprint 3](04-chapter.md#figura-4-34)
-- [Figura 4.35. Insights del repositorio de la aplicación móvil en el Sprint 3](04-chapter.md#figura-4-35)
-- [Figura 4.36. Insights del repositorio de la aplicación en Flutter en el Sprint 3](04-chapter.md#figura-4-36)
-- [Figura 4.37. Video de las entrevistas de validación del Landing Page](04-chapter.md#figura-4-37)
-- [Figura 4.38. Captura de la entrevista de validación a Rocio Alvarado](04-chapter.md#figura-4-38)
-- [Figura 4.39. Captura de la entrevista de validación a Junior Antenor](04-chapter.md#figura-4-39)
-- [Figura 4.40. Captura de la entrevista de validación a Roxana Paola Diana](04-chapter.md#figura-4-40)
-- [Figura 4.41. Captura de la entrevista de validación a Piero Segurda Cardenas](04-chapter.md#figura-4-41)
-- [Figura 4.42. Captura de la entrevista de validación a Gabriela Cuadros](04-chapter.md#figura-4-42)
-- [Figura 4.43. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](04-chapter.md#figura-4-43)
-- [Figura 4.44. Pantalla Nueva toma del módulo de Rutinas](04-chapter.md#figura-4-44)
-- [Figura 4.45. Pantalla Nueva cita del módulo de Rutinas](04-chapter.md#figura-4-45)
-- [Figura 4.46. Pantalla Nueva actividad del módulo de Rutinas](04-chapter.md#figura-4-46)
-- [Figura 4.47. Formulario Nueva toma en la versión implementada](04-chapter.md#figura-4-47)
-- [Figura 4.48. Pantalla Contactos de emergencia](04-chapter.md#figura-4-48)
-- [Figura 4.49. Pantalla Contactos de emergencia en la versión implementada](04-chapter.md#figura-4-49)
-- [Figura 4.50. Panel Buscar y filtrar del módulo de Salud](04-chapter.md#figura-4-50)
-- [Figura 4.51. Panel Buscar y filtrar en la versión implementada](04-chapter.md#figura-4-51)
-- [Figura 4.52. Pantalla Exportar expediente](04-chapter.md#figura-4-52)
-- [Figura 4.53. Exportar expediente en la versión implementada en Kotlin](04-chapter.md#figura-4-53)
-- [Figura 4.54. Pantalla Sueño del módulo de Rutinas](04-chapter.md#figura-4-54)
-- [Figura 4.55. Pantalla Sueño en la versión implementada](04-chapter.md#figura-4-55)
+- [Figura 4.34. Guardian+ K y Guardian+ F instaladas en el emulador](04-chapter.md#figura-4-34)
+- [Figura 4.35. Versiones de Guardian+ K publicadas en Firebase App Distribution](04-chapter.md#figura-4-35)
+- [Figura 4.36. Creación del vínculo de invitación del grupo Equipo Guardian+](04-chapter.md#figura-4-36)
+- [Figura 4.37. Invitación de Firebase App Distribution para el equipo](04-chapter.md#figura-4-37)
+- [Figura 4.38. Insights del repositorio de los Web Services en el Sprint 3](04-chapter.md#figura-4-38)
+- [Figura 4.39. Insights del repositorio de la aplicación móvil en el Sprint 3](04-chapter.md#figura-4-39)
+- [Figura 4.40. Insights del repositorio de la aplicación en Flutter en el Sprint 3](04-chapter.md#figura-4-40)
+- [Figura 4.41. Video de las entrevistas de validación del Landing Page](04-chapter.md#figura-4-41)
+- [Figura 4.42. Captura de la entrevista de validación a Rocio Alvarado](04-chapter.md#figura-4-42)
+- [Figura 4.43. Captura de la entrevista de validación a Junior Antenor](04-chapter.md#figura-4-43)
+- [Figura 4.44. Captura de la entrevista de validación a Roxana Paola Diana](04-chapter.md#figura-4-44)
+- [Figura 4.45. Captura de la entrevista de validación a Piero Segura Cárdenas](04-chapter.md#figura-4-45)
+- [Figura 4.46. Captura de la entrevista de validación a Gabriela Cuadros](04-chapter.md#figura-4-46)
+- [Figura 4.47. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](04-chapter.md#figura-4-47)
+- [Figura 4.48. Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado](04-chapter.md#figura-4-48)
+- [Figura 4.49. Captura de la entrevista de validación de la aplicación móvil a Piero Segura](04-chapter.md#figura-4-49)
+- [Figura 4.50. Captura de la entrevista de validación de la aplicación móvil a Pilar Miranda](04-chapter.md#figura-4-50)
+- [Figura 4.51. Pantalla Nueva toma del módulo de Rutinas](04-chapter.md#figura-4-51)
+- [Figura 4.52. Pantalla Nueva cita del módulo de Rutinas](04-chapter.md#figura-4-52)
+- [Figura 4.53. Pantalla Nueva actividad del módulo de Rutinas](04-chapter.md#figura-4-53)
+- [Figura 4.54. Formulario Nueva toma en la versión implementada](04-chapter.md#figura-4-54)
+- [Figura 4.55. Pantalla Contactos de emergencia](04-chapter.md#figura-4-55)
+- [Figura 4.56. Pantalla Contactos de emergencia en la versión implementada](04-chapter.md#figura-4-56)
+- [Figura 4.57. Panel Buscar y filtrar del módulo de Salud](04-chapter.md#figura-4-57)
+- [Figura 4.58. Panel Buscar y filtrar en la versión implementada](04-chapter.md#figura-4-58)
+- [Figura 4.59. Pantalla Exportar expediente](04-chapter.md#figura-4-59)
+- [Figura 4.60. Exportar expediente en la versión implementada en Kotlin](04-chapter.md#figura-4-60)
+- [Figura 4.61. Pantalla Sueño del módulo de Rutinas](04-chapter.md#figura-4-61)
+- [Figura 4.62. Pantalla Sueño en la versión implementada](04-chapter.md#figura-4-62)
 
 **Conclusiones**
 
-- [Figura 4.56. Video About-the-Product de Guardian+](04-chapter.md#figura-4-56)
-- [Figura 4.57. Video About-the-Team de Guardian+](04-chapter.md#figura-4-57)
+- [Figura 4.63. Video About-the-Product de Guardian+](04-chapter.md#figura-4-63)
+- [Figura 4.64. Video About-the-Team de Guardian+](04-chapter.md#figura-4-64)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -767,7 +783,7 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 <br>
 <em>AV2:</em> Amplié y apliqué mis conocimientos en desarrollo móvil nativo y multiplataforma utilizando Kotlin con Jetpack Compose y Flutter para implementar el frontend de Guardian+. Asimismo, refiné los Bounded Contexts de Profile y Subscriptions en el backend con Spring Boot, mejorando la lógica de negocio, la organización por capas y la integración con servicios REST. También actualicé la documentación técnica para mantener la coherencia entre los modelos arquitectónicos y la implementación, aplicando GitFlow para gestionar los cambios.
 <br>
-<em>TB2:</em> Como líder de Profile & Subscriptions y de Payments, investigué la pasarela de pagos Stripe (SP02) y la integré en los Web Services: el catálogo de planes, la creación del PaymentIntent para el pago y la renovación, y los webhooks validados con su firma y registrados una sola vez para no procesar dos veces el mismo evento. También implementé el endpoint de consulta y filtrado de incidentes de TS01 con paginación, y en Flutter la capa de datos de IAM, el perfil, las preferencias y el estado de la suscripción con el paquete flutter_stripe.
+<em>TB2:</em> Como líder de Profile & Subscriptions y de Payments, investigué e integré Stripe (SP02) en los Web Services de Guardian+, aplicando conceptos de PaymentIntent, webhooks, validación de firmas e idempotencia de eventos. Implementé el catálogo de planes, los pagos de activación y renovación de suscripciones, y el endpoint de consulta y filtrado de incidentes de TS01 con paginación. En Flutter desarrollé la capa de datos de IAM, Profile y Subscriptions e integré los pagos mediante flutter_stripe. Asimismo, amplié la integración existente en Kotlin con Jetpack Compose, incorporando la persistencia de confirmaciones pendientes, la verificación de beneficios, la personalización de PaymentSheet y la internacionalización en español e inglés. Reforcé mis conocimientos de GitFlow y pruebas de regresión al integrar los cambios de planes desarrollados por el equipo, incorporando 22 pruebas unitarias y alcanzando 126 pruebas aprobadas en mi rama de integración.
 </td>
 <td><em>AV1:</em> Como equipo notamos que avanzar con Guardian+ nos obligó a reforzar conceptos que no dominábamos del todo, sobre todo en Domain-Driven Design estratégico y táctico, y en notaciones de arquitectura (C4, Structurizr, PlantUML) que terminamos aplicando directamente sobre nuestro propio backend en vez de quedarnos solo con la teoría vista en clase.<br><br>
 <em>TB1:</em> Como equipo pasamos del diseño a la implementación y eso nos llevó a actualizar conocimientos en frentes muy distintos: arquitectura de información, guía de estilos y prototipado en Figma para la aplicación móvil; Spring Boot, JPA y pruebas con JUnit y Mockito para los Web Services; Kotlin con Jetpack Compose para la app; y un simulador IoT en Python para reemplazar la pulsera física. Aplicar el modelo táctico de DDD en código real nos mostró que el diseño del AV1 necesitaba ajustes, por lo que tuvimos que volver a la documentación y alinearla con lo implementado en cada Bounded Context.<br><br>
@@ -811,7 +827,7 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 <br>
 <em>AV2:</em> Durante esta entrega comprendí la importancia de mantener un aprendizaje continuo al trabajar con Kotlin y Flutter, tecnologías que me exigieron investigar nuevas formas de desarrollar interfaces, gestionar estados y consumir APIs. Además, el refinamiento de Profile y Subscriptions me permitió reconocer que las decisiones de arquitectura deben revisarse y mejorarse conforme evoluciona el proyecto. Esta experiencia fortaleció mi aprendizaje autónomo, mi capacidad para resolver problemas y mi interés por seguir profundizando en desarrollo móvil y backend.
 <br>
-<em>TB2:</em> Integrar una pasarela de pagos real me hizo ver que los temas de seguridad, como la validación de las firmas, la idempotencia de los eventos y el manejo de las claves, no se aprenden en un solo curso y cambian con cada proveedor. También comprendí que una investigación técnica como SP02 debe terminar en una prueba de concepto verificable y no solo en un reporte. Esta experiencia me motivó a seguir profundizando en el desarrollo backend y en las buenas prácticas de seguridad.
+<em>TB2:</em> Integrar Stripe me permitió reconocer que el desarrollo de soluciones de software exige actualizar constantemente los conocimientos sobre seguridad, servicios externos y procesamiento de pagos. Tuve que consultar documentación técnica, comprender el ciclo de vida de las transacciones y distinguir entre un pago completado en la aplicación y una suscripción confirmada por el backend. Trabajar con Kotlin y Flutter también me mostró que una misma lógica de negocio requiere diferentes estrategias de implementación según la plataforma. Asimismo, resolver conflictos de integración sin afectar las funcionalidades de mis compañeros me permitió valorar las pruebas de regresión y la revisión continua del código. Esta experiencia reafirmó la importancia del aprendizaje autónomo y de mantenerme actualizado en arquitectura de software, desarrollo móvil, integración de servicios y seguridad durante mi carrera profesional.
 </td>
 <td><em>AV1:</em> Como equipo reconocimos que, incluso contando con experiencia previa en DDD y en herramientas de arquitectura, cada nuevo dominio de negocio nos exige volver a investigar, adaptar y refinar esos conceptos en lugar de aplicarlos de forma mecánica, ya sea al diseñar bounded contexts desde cero, al mantener coherencia entre los artefactos elaborados como equipo o al actualizar el Ubiquitous Language conforme avanza el proyecto. Esto nos confirma que el aprendizaje técnico no termina al dominar una herramienta por primera vez, sino que es un proceso continuo que se repite en cada proyecto, y que a lo largo de nuestra carrera profesional deberemos seguir actualizando tanto nuestros conocimientos técnicos como nuestras habilidades blandas.<br><br>
 <em>TB1:</em> Como equipo comprobamos que implementar una solución real exige seguir aprendiendo después de haber terminado el diseño: tecnologías nuevas para varios de nosotros, como Jetpack Compose o el despliegue en la nube, la integración de ramas con GitFlow sin afectar el trabajo de los demás y la planificación del Sprint según la capacidad real del equipo. También notamos que las versiones de frameworks y las condiciones de los servicios en la nube cambian con rapidez, por lo que cada decisión técnica deberá volver a investigarse en futuros proyectos. Esto confirma que el aprendizaje continuo es parte del trabajo profesional y no una etapa que termina con el curso.<br><br>
