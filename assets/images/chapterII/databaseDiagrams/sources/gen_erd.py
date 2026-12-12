@@ -2,6 +2,8 @@
 """Genera el Physical Schema ERD de Guardian+ y los zoom por bounded context."""
 import subprocess, sys, os
 
+import utils.transport
+import utils.session
 # (columna, tipo, marca)  marca: PK | FK | UQ | FK/UQ | ''
 SCHEMA = {
  "IAM": {
