@@ -1,40 +1,44 @@
-<div style="text-align: center; width: 100%;">
+<p align="center"><img src="assets/upc-logo.png" alt="Logo UPC" width="65"></p>
 
-<img src="assets/upc-logo.png" alt="UPC Logo" width="150"/>
+<p align="center"><strong>Universidad Peruana de Ciencias Aplicadas</strong></p>
+<p align="center"><strong>Carrera de Ingeniería de Software</strong></p>
 
-<h1>Universidad Peruana de Ciencias Aplicadas</h1>
+<br>
 
-<h2>Carrera de Ingeniería de Software</h2>
+<p align="center"><strong>1ACC0238</strong></p>
+<p align="center"><strong>Aplicaciones para Dispositivos Móviles</strong></p>
+<p align="center">NRC</p>
+<p align="center"><strong>13980</strong></p>
 
-<h2>1ACC0238</h2>
+<h2 align="center">Informe del Trabajo Final</h2>
 
-<p>Aplicaciones para Dispositivos Móviles</p>
+<p align="center">Docente</p>
+<p align="center"><strong>Mayta Guillermo, Jorge Luis</strong></p>
 
-<p>13980</p>
+<br>
 
-<p>Docente: <strong>Mayta Guillermo, Jorge Luis</strong></p>
+<p align="center">Equipo</p>
+<p align="center"><strong>Healthify</strong></p>
+<p align="center">Proyecto</p>
+<p align="center"><strong>Guardian+</strong></p>
 
-<p>Informe de Trabajo Final</p>
+<br>
 
-<p>Equipo: Healthify</p>
+<p align="center"><strong>Integrantes</strong></p>
 
-<p>Proyecto: Guardian+</p>
+<table align="center">
+  <tr><th>Código</th><th>Apellidos y nombres</th></tr>
+  <tr><td>u202411310</td><td>Azama Fukuda, Juan Pablo</td></tr>
+  <tr><td>u202421866</td><td>López Monroy, Rodrigo Alfredo</td></tr>
+  <tr><td>u20241d185</td><td>Luis Miranda, Diego Andres</td></tr>
+  <tr><td>u20241b843</td><td>Mechan Montenegro, Luciana Carolina</td></tr>
+  <tr><td>u202319404</td><td>Sanchez Cuadrado, Juan Antonio</td></tr>
+</table>
 
-<h2>Integrantes</h2>
+<br>
 
-<p>
-u202411310 - Azama Fukuda, Juan Pablo<br>
-u202421866 - López Monroy, Rodrigo Alfredo<br>
-u20241d185 - Luis Miranda, Diego Andres<br>
-u20241b843 - Mechan Montenegro, Luciana Carolina<br>
-u202319404 - Sanchez Cuadrado, Juan Antonio
-</p>
-
-<p>2026 - 2</p>
-
-<p><em>Noviembre, 2026</em></p>
-
-</div>
+<p align="center"><strong>Período 202620</strong></p>
+<p align="center"><strong>Diciembre 2026</strong></p>
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -46,7 +50,7 @@ u202319404 - Sanchez Cuadrado, Juan Antonio
 | 2.0 | 05/10/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó el Capítulo III con la guía de estilos, la arquitectura de información, el diseño de la Landing Page y el prototipado de la aplicación móvil. Se agregó el Capítulo IV con la configuración del entorno de desarrollo, la gestión del código fuente, la configuración del despliegue y la implementación del Sprint 1. Asimismo, se corrigieron las User Stories y la coherencia de los Bounded Contexts del Capítulo II según la retroalimentación del AV1 |
 | 3.0 | 10/10/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se atendieron las observaciones de la revisión previa a la entrega. En formato: cada capítulo inicia en una nueva página, se homologó la presentación de los integrantes y de los Bounded Contexts, se agregó texto introductorio a cada sección y se numeraron y referenciaron las figuras y tablas, con sus índices. En Domain-Driven Design: se mejoró la presentación del EventStorming, del Domain Message Flow Modelling, de los Bounded Context Canvases (V5) y del Context Mapping según las guías de DDD Crew. Asimismo, se completaron las evidencias de ejecución y de documentación de los Web Services del Sprint 1, las entrevistas de validación y las conclusiones |
 | 4.0 | 13/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | En la aplicación en Kotlin se completaron 7 de las 9 User Stories comprometidas en el Sprint 2 (26 de 31 Story Points), con US10 en progreso y US20 sin iniciar, y la aplicación en Flutter alcanzó 18 de las 47 pantallas de la versión en Kotlin (38 %). De la misma manera, se agregó el Sprint 2 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación y despliegue de los Web Services, y los insights de colaboración del equipo. Asimismo, se agregaron las entrevistas de validación de la aplicación móvil, los videos de evidencia de ejecución, el video About-the-Product, la primera versión del video About-the-Team, se alineó la documentación del Bounded Context Subscriptions con el backend y se actualizaron el Student Outcome y los Project Report Collaboration Insights para el AV2 |
-| 5.0 | 30/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó el Sprint 3 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación y despliegue, y los insights de colaboración del equipo. En el Sprint 3 se completaron los 18 elementos comprometidos (69 Story Points), la aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %) y se integraron los pagos con Stripe en modo de prueba. Asimismo, se atendieron las observaciones de la revisión del AV2: se diferenció la arquitectura objetivo de la implementada, se registraron en el Product Backlog las Technical Stories del trabajo técnico, se diferenció la velocidad prevista de los puntos completados, se agregaron a las hipótesis sus valores de referencia y metas y se reemplazaron los diagramas de contenedores y componentes por versiones legibles. También se actualizaron el Student Outcome y los Project Report Collaboration Insights para el TB2 |
+| 5.0 | 30/11/2026 | u202411310 - Azama Fukuda, Juan Pablo<br>u20241b843 - Mechan Montenegro, Luciana Carolina<br>u20241d185 - Luis Miranda, Diego Andres<br>u202421866 - López Monroy, Rodrigo Alfredo<br>u202319404 - Sanchez Cuadrado, Juan Antonio | Se agregó el Sprint 3 al Capítulo IV con el Sprint Planning, la matriz de líderes y colaboradores, el Sprint Backlog, las evidencias de desarrollo, pruebas, ejecución, documentación de servicios y despliegue, y los insights de colaboración del equipo. En el Sprint 3 se completaron los 18 elementos comprometidos (69 Story Points, frente a una velocidad prevista de 45), la aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %) y se integraron los pagos con Stripe en modo de prueba. En el Product Backlog se asignaron al Sprint 3 la Technical Story TS01, el Spike SP02 y las User Stories que estaban previstas para un Sprint 4, y las tareas de los Sprint Backlogs 1 y 2 se registraron como completadas. Asimismo, se atendieron las observaciones de la revisión del AV2: se diferenció la arquitectura objetivo de la implementada, se registraron en el Product Backlog las Technical Stories del trabajo técnico, se diferenció la velocidad prevista de los puntos completados, se agregaron a las hipótesis sus valores de referencia y metas, se reemplazaron los diagramas de contenedores, componentes y Profile por versiones legibles y se agregó la evidencia de cada hallazgo de la evaluación heurística en las aplicaciones. También se actualizó la arquitectura y el diseño de Subscriptions con la integración de Stripe, se agregaron la aplicación en Flutter y Stripe al Technology Stack, se actualizaron las conclusiones y recomendaciones, y se completaron el Student Outcome y los Project Report Collaboration Insights para el TB2 |
 
 # Project Report Collaboration Insights
 
@@ -474,22 +478,27 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Tabla 4.118. Procesos de integración incorporados en el Sprint 3](#tabla-4-118)
 - [Tabla 4.119. Despliegue de los Web Services en el Sprint 3](#tabla-4-119)
 - [Tabla 4.120. Pasos del despliegue del Sprint 3](#tabla-4-120)
-- [Tabla 4.121. Video de las entrevistas de validación](#tabla-4-121)
-- [Tabla 4.122. Datos de la entrevista de validación a Rocio Alvarado](#tabla-4-122)
-- [Tabla 4.123. Datos de la entrevista de validación a Junior Antenor](#tabla-4-123)
-- [Tabla 4.124. Datos de la entrevista de validación a Roxana Paola Diana](#tabla-4-124)
-- [Tabla 4.125. Datos de la entrevista de validación a Piero Segurda Cardenas](#tabla-4-125)
-- [Tabla 4.126. Datos de la entrevista de validación a Gabriela Cuadros](#tabla-4-126)
-- [Tabla 4.127. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](#tabla-4-127)
-- [Tabla 4.128. Datos generales de la evaluación heurística](#tabla-4-128)
-- [Tabla 4.129. Escala de severidad de la evaluación heurística](#tabla-4-129)
-- [Tabla 4.130. Resumen de problemas de la evaluación heurística](#tabla-4-130)
+- [Tabla 4.121. Distribución de las aplicaciones móviles con Firebase App Distribution](#tabla-4-121)
+- [Tabla 4.122. Pasos de la distribución de las aplicaciones móviles](#tabla-4-122)
+- [Tabla 4.123. Video de las entrevistas de validación](#tabla-4-123)
+- [Tabla 4.124. Datos de la entrevista de validación a Rocio Alvarado](#tabla-4-124)
+- [Tabla 4.125. Datos de la entrevista de validación a Junior Antenor](#tabla-4-125)
+- [Tabla 4.126. Datos de la entrevista de validación a Roxana Paola Diana](#tabla-4-126)
+- [Tabla 4.127. Datos de la entrevista de validación a Piero Segura Cárdenas](#tabla-4-127)
+- [Tabla 4.128. Datos de la entrevista de validación a Gabriela Cuadros](#tabla-4-128)
+- [Tabla 4.129. Datos de la entrevista de validación de la aplicación móvil a Lucía Infante](#tabla-4-129)
+- [Tabla 4.130. Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#tabla-4-130)
+- [Tabla 4.131. Datos de la entrevista de validación de la aplicación móvil a Piero Segura](#tabla-4-131)
+- [Tabla 4.132. Datos de la entrevista de validación de la aplicación móvil a Pilar Miranda](#tabla-4-132)
+- [Tabla 4.133. Datos generales de la evaluación heurística](#tabla-4-133)
+- [Tabla 4.134. Escala de severidad de la evaluación heurística](#tabla-4-134)
+- [Tabla 4.135. Resumen de problemas de la evaluación heurística](#tabla-4-135)
 
 **Conclusiones**
 
-- [Tabla 4.131. Video About-the-Product](#tabla-4-131)
-- [Tabla 4.132. Pauta de secuencias del video About-the-Team](#tabla-4-132)
-- [Tabla 4.133. Video About-the-Team](#tabla-4-133)
+- [Tabla 4.136. Video About-the-Product](#tabla-4-136)
+- [Tabla 4.137. Pauta de secuencias del video About-the-Team](#tabla-4-137)
+- [Tabla 4.138. Video About-the-Team](#tabla-4-138)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -681,33 +690,40 @@ Las siguientes capturas muestran los insights del repositorio del informe, con l
 - [Figura 4.31. Insights del repositorio de la aplicación en Flutter](#figura-4-31)
 - [Figura 4.32. Reunión de Sprint Planning 3 en Google Meet y Miro](#figura-4-32)
 - [Figura 4.33. Tablero del Sprint 3 en ClickUp](#figura-4-33)
-- [Figura 4.34. Insights del repositorio de los Web Services en el Sprint 3](#figura-4-34)
-- [Figura 4.35. Insights del repositorio de la aplicación móvil en el Sprint 3](#figura-4-35)
-- [Figura 4.36. Insights del repositorio de la aplicación en Flutter en el Sprint 3](#figura-4-36)
-- [Figura 4.37. Video de las entrevistas de validación del Landing Page](#figura-4-37)
-- [Figura 4.38. Captura de la entrevista de validación a Rocio Alvarado](#figura-4-38)
-- [Figura 4.39. Captura de la entrevista de validación a Junior Antenor](#figura-4-39)
-- [Figura 4.40. Captura de la entrevista de validación a Roxana Paola Diana](#figura-4-40)
-- [Figura 4.41. Captura de la entrevista de validación a Piero Segurda Cardenas](#figura-4-41)
-- [Figura 4.42. Captura de la entrevista de validación a Gabriela Cuadros](#figura-4-42)
-- [Figura 4.43. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](#figura-4-43)
-- [Figura 4.44. Pantalla Nueva toma del módulo de Rutinas](#figura-4-44)
-- [Figura 4.45. Pantalla Nueva cita del módulo de Rutinas](#figura-4-45)
-- [Figura 4.46. Pantalla Nueva actividad del módulo de Rutinas](#figura-4-46)
-- [Figura 4.47. Formulario Nueva toma en la versión implementada](#figura-4-47)
-- [Figura 4.48. Pantalla Contactos de emergencia](#figura-4-48)
-- [Figura 4.49. Pantalla Contactos de emergencia en la versión implementada](#figura-4-49)
-- [Figura 4.50. Panel Buscar y filtrar del módulo de Salud](#figura-4-50)
-- [Figura 4.51. Panel Buscar y filtrar en la versión implementada](#figura-4-51)
-- [Figura 4.52. Pantalla Exportar expediente](#figura-4-52)
-- [Figura 4.53. Exportar expediente en la versión implementada en Kotlin](#figura-4-53)
-- [Figura 4.54. Pantalla Sueño del módulo de Rutinas](#figura-4-54)
-- [Figura 4.55. Pantalla Sueño en la versión implementada](#figura-4-55)
+- [Figura 4.34. Guardian+ K y Guardian+ F instaladas en el emulador](#figura-4-34)
+- [Figura 4.35. Versiones de Guardian+ K publicadas en Firebase App Distribution](#figura-4-35)
+- [Figura 4.36. Creación del vínculo de invitación del grupo Equipo Guardian+](#figura-4-36)
+- [Figura 4.37. Invitación de Firebase App Distribution para el equipo](#figura-4-37)
+- [Figura 4.38. Insights del repositorio de los Web Services en el Sprint 3](#figura-4-38)
+- [Figura 4.39. Insights del repositorio de la aplicación móvil en el Sprint 3](#figura-4-39)
+- [Figura 4.40. Insights del repositorio de la aplicación en Flutter en el Sprint 3](#figura-4-40)
+- [Figura 4.41. Video de las entrevistas de validación del Landing Page](#figura-4-41)
+- [Figura 4.42. Captura de la entrevista de validación a Rocio Alvarado](#figura-4-42)
+- [Figura 4.43. Captura de la entrevista de validación a Junior Antenor](#figura-4-43)
+- [Figura 4.44. Captura de la entrevista de validación a Roxana Paola Diana](#figura-4-44)
+- [Figura 4.45. Captura de la entrevista de validación a Piero Segura Cárdenas](#figura-4-45)
+- [Figura 4.46. Captura de la entrevista de validación a Gabriela Cuadros](#figura-4-46)
+- [Figura 4.47. Captura de la entrevista de validación de la aplicación móvil a Lucía Infante](#figura-4-47)
+- [Figura 4.48. Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado](#figura-4-48)
+- [Figura 4.49. Captura de la entrevista de validación de la aplicación móvil a Piero Segura](#figura-4-49)
+- [Figura 4.50. Captura de la entrevista de validación de la aplicación móvil a Pilar Miranda](#figura-4-50)
+- [Figura 4.51. Pantalla Nueva toma del módulo de Rutinas](#figura-4-51)
+- [Figura 4.52. Pantalla Nueva cita del módulo de Rutinas](#figura-4-52)
+- [Figura 4.53. Pantalla Nueva actividad del módulo de Rutinas](#figura-4-53)
+- [Figura 4.54. Formulario Nueva toma en la versión implementada](#figura-4-54)
+- [Figura 4.55. Pantalla Contactos de emergencia](#figura-4-55)
+- [Figura 4.56. Pantalla Contactos de emergencia en la versión implementada](#figura-4-56)
+- [Figura 4.57. Panel Buscar y filtrar del módulo de Salud](#figura-4-57)
+- [Figura 4.58. Panel Buscar y filtrar en la versión implementada](#figura-4-58)
+- [Figura 4.59. Pantalla Exportar expediente](#figura-4-59)
+- [Figura 4.60. Exportar expediente en la versión implementada en Kotlin](#figura-4-60)
+- [Figura 4.61. Pantalla Sueño del módulo de Rutinas](#figura-4-61)
+- [Figura 4.62. Pantalla Sueño en la versión implementada](#figura-4-62)
 
 **Conclusiones**
 
-- [Figura 4.56. Video About-the-Product de Guardian+](#figura-4-56)
-- [Figura 4.57. Video About-the-Team de Guardian+](#figura-4-57)
+- [Figura 4.63. Video About-the-Product de Guardian+](#figura-4-63)
+- [Figura 4.64. Video About-the-Team de Guardian+](#figura-4-64)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -767,7 +783,7 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 <br>
 <em>AV2:</em> Amplié y apliqué mis conocimientos en desarrollo móvil nativo y multiplataforma utilizando Kotlin con Jetpack Compose y Flutter para implementar el frontend de Guardian+. Asimismo, refiné los Bounded Contexts de Profile y Subscriptions en el backend con Spring Boot, mejorando la lógica de negocio, la organización por capas y la integración con servicios REST. También actualicé la documentación técnica para mantener la coherencia entre los modelos arquitectónicos y la implementación, aplicando GitFlow para gestionar los cambios.
 <br>
-<em>TB2:</em> Como líder de Profile & Subscriptions y de Payments, investigué la pasarela de pagos Stripe (SP02) y la integré en los Web Services: el catálogo de planes, la creación del PaymentIntent para el pago y la renovación, y los webhooks validados con su firma y registrados una sola vez para no procesar dos veces el mismo evento. También implementé el endpoint de consulta y filtrado de incidentes de TS01 con paginación, y en Flutter la capa de datos de IAM, el perfil, las preferencias y el estado de la suscripción con el paquete flutter_stripe.
+<em>TB2:</em> Como líder de Profile & Subscriptions y de Payments, investigué e integré Stripe (SP02) en los Web Services de Guardian+, aplicando conceptos de PaymentIntent, webhooks, validación de firmas e idempotencia de eventos. Implementé el catálogo de planes, los pagos de activación y renovación de suscripciones, y el endpoint de consulta y filtrado de incidentes de TS01 con paginación. En Flutter desarrollé la capa de datos de IAM, Profile y Subscriptions e integré los pagos mediante flutter_stripe. Asimismo, amplié la integración existente en Kotlin con Jetpack Compose, incorporando la persistencia de confirmaciones pendientes, la verificación de beneficios, la personalización de PaymentSheet y la internacionalización en español e inglés. Reforcé mis conocimientos de GitFlow y pruebas de regresión al integrar los cambios de planes desarrollados por el equipo, incorporando 22 pruebas unitarias y alcanzando 126 pruebas aprobadas en mi rama de integración.
 </td>
 <td><em>AV1:</em> Como equipo notamos que avanzar con Guardian+ nos obligó a reforzar conceptos que no dominábamos del todo, sobre todo en Domain-Driven Design estratégico y táctico, y en notaciones de arquitectura (C4, Structurizr, PlantUML) que terminamos aplicando directamente sobre nuestro propio backend en vez de quedarnos solo con la teoría vista en clase.<br><br>
 <em>TB1:</em> Como equipo pasamos del diseño a la implementación y eso nos llevó a actualizar conocimientos en frentes muy distintos: arquitectura de información, guía de estilos y prototipado en Figma para la aplicación móvil; Spring Boot, JPA y pruebas con JUnit y Mockito para los Web Services; Kotlin con Jetpack Compose para la app; y un simulador IoT en Python para reemplazar la pulsera física. Aplicar el modelo táctico de DDD en código real nos mostró que el diseño del AV1 necesitaba ajustes, por lo que tuvimos que volver a la documentación y alinearla con lo implementado en cada Bounded Context.<br><br>
@@ -811,7 +827,7 @@ En el siguiente cuadro se describen las acciones realizadas y enunciados de conc
 <br>
 <em>AV2:</em> Durante esta entrega comprendí la importancia de mantener un aprendizaje continuo al trabajar con Kotlin y Flutter, tecnologías que me exigieron investigar nuevas formas de desarrollar interfaces, gestionar estados y consumir APIs. Además, el refinamiento de Profile y Subscriptions me permitió reconocer que las decisiones de arquitectura deben revisarse y mejorarse conforme evoluciona el proyecto. Esta experiencia fortaleció mi aprendizaje autónomo, mi capacidad para resolver problemas y mi interés por seguir profundizando en desarrollo móvil y backend.
 <br>
-<em>TB2:</em> Integrar una pasarela de pagos real me hizo ver que los temas de seguridad, como la validación de las firmas, la idempotencia de los eventos y el manejo de las claves, no se aprenden en un solo curso y cambian con cada proveedor. También comprendí que una investigación técnica como SP02 debe terminar en una prueba de concepto verificable y no solo en un reporte. Esta experiencia me motivó a seguir profundizando en el desarrollo backend y en las buenas prácticas de seguridad.
+<em>TB2:</em> Integrar Stripe me permitió reconocer que el desarrollo de soluciones de software exige actualizar constantemente los conocimientos sobre seguridad, servicios externos y procesamiento de pagos. Tuve que consultar documentación técnica, comprender el ciclo de vida de las transacciones y distinguir entre un pago completado en la aplicación y una suscripción confirmada por el backend. Trabajar con Kotlin y Flutter también me mostró que una misma lógica de negocio requiere diferentes estrategias de implementación según la plataforma. Asimismo, resolver conflictos de integración sin afectar las funcionalidades de mis compañeros me permitió valorar las pruebas de regresión y la revisión continua del código. Esta experiencia reafirmó la importancia del aprendizaje autónomo y de mantenerme actualizado en arquitectura de software, desarrollo móvil, integración de servicios y seguridad durante mi carrera profesional.
 </td>
 <td><em>AV1:</em> Como equipo reconocimos que, incluso contando con experiencia previa en DDD y en herramientas de arquitectura, cada nuevo dominio de negocio nos exige volver a investigar, adaptar y refinar esos conceptos en lugar de aplicarlos de forma mecánica, ya sea al diseñar bounded contexts desde cero, al mantener coherencia entre los artefactos elaborados como equipo o al actualizar el Ubiquitous Language conforme avanza el proyecto. Esto nos confirma que el aprendizaje técnico no termina al dominar una herramienta por primera vez, sino que es un proceso continuo que se repite en cada proyecto, y que a lo largo de nuestra carrera profesional deberemos seguir actualizando tanto nuestros conocimientos técnicos como nuestras habilidades blandas.<br><br>
 <em>TB1:</em> Como equipo comprobamos que implementar una solución real exige seguir aprendiendo después de haber terminado el diseño: tecnologías nuevas para varios de nosotros, como Jetpack Compose o el despliegue en la nube, la integración de ramas con GitFlow sin afectar el trabajo de los demás y la planificación del Sprint según la capacidad real del equipo. También notamos que las versiones de frameworks y las condiciones de los servicios en la nube cambian con rapidez, por lo que cada decisión técnica deberá volver a investigarse en futuros proyectos. Esto confirma que el aprendizaje continuo es parte del trabajo profesional y no una etapa que termina con el curso.<br><br>
@@ -1059,11 +1075,11 @@ A partir de los supuestos anteriores se formularon las siguientes hipótesis, ca
 - **H3:** Creemos que incrementaremos la confianza y la retención si los familiares obtienen mayor tranquilidad mediante reportes e historial del estado de la persona a su cuidado. *Métrica:* número de reportes revisados y tasa de retención semanal.
 - **H4:** Creemos que elevaremos la capacidad de respuesta si los familiares y cuidadores pueden actuar de inmediato mediante comunicación directa integrada en la app. *Métrica:* tasa de respuesta a las alertas y tiempo hasta el primer contacto.
 
-La Tabla 1.2 presenta, para cada hipótesis, la línea base de la que se parte, la meta que el equipo espera alcanzar y el resultado obtenido al cierre del Sprint 2.
+La Tabla 1.2 presenta, para cada hipótesis, la línea base de la que se parte, la meta que el equipo espera alcanzar y el resultado obtenido al cierre del Sprint 3.
 
 <a id="tabla-1-2"></a>**Tabla 1.2.** Línea base, meta y resultado de las hipótesis Lean UX
 
-| Hipótesis | Métrica | Línea base | Meta | Resultado al Sprint 2 |
+| Hipótesis | Métrica | Línea base | Meta | Resultado al Sprint 3 |
 |---|---|---|---|---|
 | H1 | Tiempo entre el evento detectado y la primera acción del responsable | Sin Guardian+, el responsable se entera del evento por una llamada o al volver a casa (sección 2.2.3); no existe un tiempo medido. | La alerta llega al Care Circle en menos de 5 segundos y el responsable actúa en menos de 5 minutos en el 80 % de las alertas. | Parcial. En las pruebas con el IoT Simulator la alerta llega como notificación push a todo el Care Circle (US25), pero el tiempo no se midió y no hay datos de usuarios reales. |
 | H2 | Usuarios activos diarios y consultas al dashboard | La aplicación todavía no tiene usuarios activos. | El 60 % de los cuidadores usa la aplicación cada día y consulta el dashboard al menos 3 veces al día. | No medido. La aplicación aún no se usa con cuidadores reales. |
@@ -1368,7 +1384,7 @@ La Figura 2.7 muestra una captura de la entrevista realizada a Gabriela Cuadros 
 
 ![Captura Entrevista Cuidador 4](assets/images/chapterII/screenshots-entrevistas/entrevista_cuidador_4.png)
 
-**Resumen de la entrevista:** Gabriela Cuadro Curihuamán, de 21 años, es enfermera y trabaja en la Casa del Adulto Mayor de Santa Anita, donde se encarga de acompañar y supervisar a pacientes adultos mayores, apoyándolos en su alimentación, higiene, medicamentos y actividades diarias. Su principal preocupación cuando debe dejar solo a un paciente es que pueda sufrir una caída, sentirse mal o tener alguna emergencia sin recibir ayuda inmediata. Considera que un sistema de monitoreo mediante una aplicación y una pulsera sería muy útil para recibir alertas en su celular, conocer la ubicación, actividad, calidad del sueño y detectar caídas o comportamientos fuera de lo normal. También destaca la importancia de contar con recordatorios de medicamentos y un historial del estado del paciente. Señala que la supervisión constante puede ser agotadora y generar preocupación, por lo que la tecnología podría reducir su carga y brindarle mayor tranquilidad. Para confiar en el sistema, considera fundamental que sea preciso, confiable, fácil de usar, con botones grandes, información clara, poco peso, alertas rápidas y una batería que dure todo el día. Finalmente, estaría dispuesta a adquirir el servicio siempre que tenga un precio accesible y cumpla adecuadamente con estas funciones.
+**Resumen de la entrevista:** Gabriela Cuadros Curihuaman, de 21 años, es enfermera y trabaja en la Casa del Adulto Mayor de Santa Anita, donde se encarga de acompañar y supervisar a pacientes adultos mayores, apoyándolos en su alimentación, higiene, medicamentos y actividades diarias. Su principal preocupación cuando debe dejar solo a un paciente es que pueda sufrir una caída, sentirse mal o tener alguna emergencia sin recibir ayuda inmediata. Considera que un sistema de monitoreo mediante una aplicación y una pulsera sería muy útil para recibir alertas en su celular, conocer la ubicación, actividad, calidad del sueño y detectar caídas o comportamientos fuera de lo normal. También destaca la importancia de contar con recordatorios de medicamentos y un historial del estado del paciente. Señala que la supervisión constante puede ser agotadora y generar preocupación, por lo que la tecnología podría reducir su carga y brindarle mayor tranquilidad. Para confiar en el sistema, considera fundamental que sea preciso, confiable, fácil de usar, con botones grandes, información clara, poco peso, alertas rápidas y una batería que dure todo el día. Finalmente, estaría dispuesta a adquirir el servicio siempre que tenga un precio accesible y cumpla adecuadamente con estas funciones.
 
 ### 2.2.3. Análisis de entrevistas
 
@@ -1406,7 +1422,7 @@ En este segmento identificamos a **Rocío Alvarado**, **Junior Ayala Miranda**, 
 
 #### 2. Segmento: cuidadores 
 
-En este segmento podemos considerar a **Roxana Paola**, **Fernanda Llanos**, **Gabriela Curihuamán** y **Piero Segura**, por lo que tenemos una muestra de **4 entrevistados**. La Tabla 2.10 resume las características identificadas y la proporción de entrevistados que las mencionan.
+En este segmento podemos considerar a **Roxana Paola**, **Fernanda Llanos**, **Gabriela Cuadros** y **Piero Segura**, por lo que tenemos una muestra de **4 entrevistados**. La Tabla 2.10 resume las características identificadas y la proporción de entrevistados que las mencionan.
 
 <a id="tabla-2-10"></a>**Tabla 2.10.** Características identificadas en el segmento de cuidadores
 
@@ -13665,31 +13681,85 @@ El despliegue se realizó en los pasos de la Tabla 4.120:
 
 La clave publicable de Stripe se configura fuera del repositorio en las dos aplicaciones: en Kotlin, en `local.properties` mediante `stripe.publishable.key`, y en Flutter, en un archivo local de definiciones que se pasa al compilar. Así, cada integrante compila con la clave de prueba del equipo sin publicarla en GitHub. Las notificaciones push siguen usando el proyecto de Firebase `guardian-plus-1f1dd` configurado en el Sprint 2.
 
+##### Mobile Application — Firebase App Distribution
+
+Al cierre del Sprint 3 las dos aplicaciones se distribuyeron a los testers mediante Firebase App Distribution, en el mismo proyecto `guardian-plus-1f1dd` que ya usaban para las notificaciones push. Este servicio entrega versiones de prueba a un grupo cerrado sin pasar por Google Play: cada tester recibe la invitación, instala la aplicación Firebase App Tester y desde ella descarga cada versión y sus actualizaciones. Para distinguir las dos implementaciones en un mismo dispositivo, cada una muestra el escudo de Guardian+ con una insignia propia y un nombre visible diferente. La Tabla 4.121 resume la distribución.
+
+<a id="tabla-4-121"></a>**Tabla 4.121.** Distribución de las aplicaciones móviles con Firebase App Distribution
+
+| Aspecto | Detalle |
+|---|---|
+| **Servicio** | Firebase App Distribution, proyecto `guardian-plus-1f1dd` |
+| **Aplicación en Kotlin** | `com.healthify.guardianplus`, nombre visible *Guardian+ K* e insignia morada con la letra K. Versiones 1.0 (1) y 1.0 (2) |
+| **Aplicación en Flutter** | `com.example.guardian_plus_app`, nombre visible *Guardian+ F* e insignia azul con la letra F. Versión 1.0.0 (1) |
+| **Origen de los APK** | Rama `develop` de cada repositorio con el ícono de la rama `chore/app-icon`, compilados en modo debug con la clave publicable de Stripe en modo de prueba |
+| **Grupo de testers** | *Equipo Guardian+* (alias `equipo-guardian`), que recibe todas las versiones de ambas aplicaciones |
+| **Acceso de los testers** | Vínculo de invitación asociado al grupo: quien lo abre inicia sesión con su cuenta de Google y queda inscrito, por lo que basta un solo enlace para las dos aplicaciones: [appdistribution.firebase.dev/i/33d945244ff4f478](https://appdistribution.firebase.dev/i/33d945244ff4f478) |
+| **Herramienta** | Firebase CLI (`firebase-tools`), autenticada con la cuenta propietaria del proyecto |
+
+La distribución se realizó en los pasos de la Tabla 4.122:
+
+<a id="tabla-4-122"></a>**Tabla 4.122.** Pasos de la distribución de las aplicaciones móviles
+
+| Step | Acción | Resultado |
+|---|---|---|
+| **1** | Ícono adaptativo con el escudo de Guardian+ sobre el verde `#1E7D65`, la insignia de cada implementación y los nombres visibles *Guardian+ K* y *Guardian+ F*, en la rama `chore/app-icon` de cada repositorio. | Las dos aplicaciones se distinguen en el launcher del emulador y del dispositivo (Figura 4.34). |
+| **2** | Compilación de los APK con `./gradlew assembleDebug` en Kotlin y `flutter build apk --debug --dart-define-from-file=dart_defines/local.json` en Flutter, e instalación con `adb install -r` en el emulador. | Las aplicaciones se actualizan sin perder las sesiones iniciadas. |
+| **3** | Verificación de que las dos aplicaciones ya estaban registradas en el proyecto de Firebase desde el Sprint 2, con sus identificadores de aplicación. | No fue necesario registrar aplicaciones nuevas. |
+| **4** | Activación de App Distribution en la consola de Firebase y creación del grupo con `firebase appdistribution:group:create "Equipo Guardian+" equipo-guardian`. | Grupo de testers disponible para ambas aplicaciones. |
+| **5** | Carga de cada APK con `firebase appdistribution:distribute`, indicando el identificador de la aplicación, el grupo `equipo-guardian` y las notas de la versión. | Versiones Guardian+ K 1.0 (1) y Guardian+ F 1.0.0 (1) publicadas el 1 de diciembre de 2026. |
+| **6** | Creación en la consola del vínculo de invitación asociado al grupo *Equipo Guardian+* (Figura 4.36). | Los testers se inscriben por su cuenta y acceden a las versiones ya publicadas de las dos aplicaciones (Figura 4.37). |
+| **7** | Corrección del ícono de la aplicación en Kotlin, que App Tester mostraba como una letra genérica porque sus íconos de respaldo estaban en formato WebP: se reemplazaron por PNG y el `versionCode` pasó a 2. | Versión Guardian+ K 1.0 (2) publicada como actualización, con el ícono correcto. |
+
+Las dos aplicaciones instaladas en el emulador se muestran en la Figura 4.34.
+
+<a id="figura-4-34"></a>**Figura 4.34.** Guardian+ K y Guardian+ F instaladas en el emulador
+
+<img src="assets/images/chatper4/sprint3/app-distribution-emulator.png" alt="Guardian+ K y Guardian+ F en el emulador" width="300">
+
+La Figura 4.35 muestra las dos versiones de Guardian+ K publicadas en Firebase App Distribution, con sus notas y el seguimiento de testers invitados, que aceptaron y descargaron cada versión. El correo de contacto se ocultó en la captura.
+
+<a id="figura-4-35"></a>**Figura 4.35.** Versiones de Guardian+ K publicadas en Firebase App Distribution
+
+![app-distribution-releases](assets/images/chatper4/sprint3/app-distribution-releases.png)
+
+El vínculo de invitación se creó asociado al grupo *Equipo Guardian+*, como se muestra en la Figura 4.36. El enlace generado es el que figura en la Tabla 4.121.
+
+<a id="figura-4-36"></a>**Figura 4.36.** Creación del vínculo de invitación del grupo Equipo Guardian+
+
+![app-distribution-invite-link](assets/images/chatper4/sprint3/app-distribution-invite-link.png)
+
+Al abrir el vínculo de invitación, el tester visualiza las dos aplicaciones a las que obtiene acceso, como se muestra en la Figura 4.37.
+
+<a id="figura-4-37"></a>**Figura 4.37.** Invitación de Firebase App Distribution para el equipo
+
+![app-distribution-invite](assets/images/chatper4/sprint3/app-distribution-invite.png)
+
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
 Durante el Sprint 3 el equipo trabajó en los repositorios de los Web Services, de la aplicación en Kotlin, de la aplicación en Flutter y del IoT Simulator mediante ramas por funcionalidad integradas con Pull Requests. A continuación se muestran las analíticas de colaboración (Pulse) del último mes de cada repositorio, del 30 de octubre al 30 de noviembre de 2026, que incluyen también las últimas integraciones del Sprint 2.
 
-**Backend (Web Services):** 8 pull requests fusionados por 5 integrantes y 4 abiertos, con 47 commits de 5 autores en `develop` y 55 en todas las ramas. El volumen es menor que en el Sprint 2 porque el backend ya cubría todos los Bounded Contexts y el trabajo se centró en Stripe, TS01 y la sincronización de pulseras. La Figura 4.34 muestra los insights del repositorio de los Web Services.
+**Backend (Web Services):** 8 pull requests fusionados por 5 integrantes y 4 abiertos, con 47 commits de 5 autores en `develop` y 55 en todas las ramas. El volumen es menor que en el Sprint 2 porque el backend ya cubría todos los Bounded Contexts y el trabajo se centró en Stripe, TS01 y la sincronización de pulseras. La Figura 4.38 muestra los insights del repositorio de los Web Services.
 
-<a id="figura-4-34"></a>**Figura 4.34.** Insights del repositorio de los Web Services en el Sprint 3
+<a id="figura-4-38"></a>**Figura 4.38.** Insights del repositorio de los Web Services en el Sprint 3
 
 ![backend-insights](assets/images/chatper4/sprint3/insights/backend-insights.png)
 
-**Mobile App (Kotlin):** 14 pull requests fusionados por 4 integrantes, con 52 commits de 4 autores en `develop` y 53 en todas las ramas. La mayor parte corresponde al cierre del Sprint 2; en el Sprint 3 la aplicación en Kotlin recibió la integración con Stripe. La Figura 4.35 muestra los insights del repositorio de la aplicación móvil.
+**Mobile App (Kotlin):** 14 pull requests fusionados por 4 integrantes, con 52 commits de 4 autores en `develop` y 53 en todas las ramas. La mayor parte corresponde al cierre del Sprint 2; en el Sprint 3 la aplicación en Kotlin recibió la integración con Stripe. La Figura 4.39 muestra los insights del repositorio de la aplicación móvil.
 
-<a id="figura-4-35"></a>**Figura 4.35.** Insights del repositorio de la aplicación móvil en el Sprint 3
+<a id="figura-4-39"></a>**Figura 4.39.** Insights del repositorio de la aplicación móvil en el Sprint 3
 
 ![mobile-app-insights](assets/images/chatper4/sprint3/insights/mobile-app-insights.png)
 
-**Mobile App (Flutter):** 19 pull requests fusionados por los 5 integrantes, con 196 commits en `develop` y 198 en todas las ramas. Fue el repositorio con más actividad del Sprint, porque cada integrante implementó en Flutter el Bounded Context que lideraba. Pulse muestra 6 autores porque un grupo de commits de Mobility & Geofencing se subió con una cuenta distinta; el Pull Request [#11](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/11) volvió a registrarlos con la cuenta de su autor. La Figura 4.36 muestra los insights del repositorio de la aplicación en Flutter.
+**Mobile App (Flutter):** 19 pull requests fusionados por los 5 integrantes, con 196 commits en `develop` y 198 en todas las ramas. Fue el repositorio con más actividad del Sprint, porque cada integrante implementó en Flutter el Bounded Context que lideraba. Pulse muestra 6 autores porque un grupo de commits de Mobility & Geofencing se subió con una cuenta distinta; el Pull Request [#11](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app-flutter/pull/11) volvió a registrarlos con la cuenta de su autor. La Figura 4.40 muestra los insights del repositorio de la aplicación en Flutter.
 
-<a id="figura-4-36"></a>**Figura 4.36.** Insights del repositorio de la aplicación en Flutter en el Sprint 3
+<a id="figura-4-40"></a>**Figura 4.40.** Insights del repositorio de la aplicación en Flutter en el Sprint 3
 
 ![flutter-app-insights](assets/images/chatper4/sprint3/insights/flutter-app-insights.png)
 
 ## 4.3. Validation Interviews
 
-En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y la entrevista de validación de la aplicación móvil del Sprint 2, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
+En esta sección se presentan las entrevistas de validación del Landing Page realizadas con familiares y cuidadores y las entrevistas de validación de la aplicación móvil, junto con su diseño y su registro, y la evaluación heurística del prototipo de la aplicación móvil.
 
 ### 4.3.1. Diseño de Entrevistas
 
@@ -13745,15 +13815,15 @@ Para cada tarea se registra si el participante la completó sin ayuda, con ayuda
 
 A continuación se presenta el registro de las entrevistas de validación del Landing Page, incluyendo la ficha de cada entrevistado, la captura de pantalla correspondiente y el análisis de sus respuestas.
 
-El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.37 muestra una captura del video.
+El video de las entrevistas de validación del Landing Page se encuentra publicado en SharePoint. La Figura 4.41 muestra una captura del video.
 
-<a id="figura-4-37"></a>**Figura 4.37.** Video de las entrevistas de validación del Landing Page
+<a id="figura-4-41"></a>**Figura 4.41.** Video de las entrevistas de validación del Landing Page
 
 ![Video de las entrevistas de validación](assets/images/chatper4/validation-interviews/validation-interviews-video.png)
 
-La Tabla 4.121 presenta el enlace al video de las entrevistas de validación.
+La Tabla 4.123 presenta el enlace al video de las entrevistas de validación.
 
-<a id="tabla-4-121"></a>**Tabla 4.121.** Video de las entrevistas de validación
+<a id="tabla-4-123"></a>**Tabla 4.123.** Video de las entrevistas de validación
 
 | Recurso | Enlace |
 |---|---|
@@ -13765,9 +13835,9 @@ La Tabla 4.121 presenta el enlace al video de las entrevistas de validación.
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241b843_upc_edu_pe/IQBKYPpWt5CVTKNKT1KQHr26Aaz4_Jr5SuOov7l5OLCPyUE?e=EdUJcA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.122 presenta los datos de la entrevistada.
+La Tabla 4.124 presenta los datos de la entrevistada.
 
-<a id="tabla-4-122"></a>**Tabla 4.122.** Datos de la entrevista de validación a Rocio Alvarado
+<a id="tabla-4-124"></a>**Tabla 4.124.** Datos de la entrevista de validación a Rocio Alvarado
 
 | Campo | Valor |
 |---|---|
@@ -13775,9 +13845,9 @@ La Tabla 4.122 presenta los datos de la entrevistada.
 | Edad | 22 |
 | Distrito | Jesus María |
 
-La Figura 4.38 muestra una captura de la entrevista de validación a Rocio Alvarado.
+La Figura 4.42 muestra una captura de la entrevista de validación a Rocio Alvarado.
 
-<a id="figura-4-38"></a>**Figura 4.38.** Captura de la entrevista de validación a Rocio Alvarado
+<a id="figura-4-42"></a>**Figura 4.42.** Captura de la entrevista de validación a Rocio Alvarado
 
 ![Captura Entrevista Validación Familiar 1](assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_1.png)
 
@@ -13789,9 +13859,9 @@ Sobre el resto de secciones, indicó que la pantalla de Inicio de la app refleja
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQABOx69dgUqQJVteesEI7SjAdyRmsIZdNLA461ekIXLgtg?e=7FNzjH)
 
-La Tabla 4.123 presenta los datos del entrevistado.
+La Tabla 4.125 presenta los datos del entrevistado.
 
-<a id="tabla-4-123"></a>**Tabla 4.123.** Datos de la entrevista de validación a Junior Antenor
+<a id="tabla-4-125"></a>**Tabla 4.125.** Datos de la entrevista de validación a Junior Antenor
 
 | Campo | Valor |
 |---|---|
@@ -13799,9 +13869,9 @@ La Tabla 4.123 presenta los datos del entrevistado.
 | Edad | 33 |
 | Distrito | San Juan Bautista |
 
-La Figura 4.39 muestra una captura de la entrevista de validación a Junior Antenor.
+La Figura 4.43 muestra una captura de la entrevista de validación a Junior Antenor.
 
-<a id="figura-4-39"></a>**Figura 4.39.** Captura de la entrevista de validación a Junior Antenor
+<a id="figura-4-43"></a>**Figura 4.43.** Captura de la entrevista de validación a Junior Antenor
 
 ![Captura Entrevista Validación Familiar 1](assets/images/chatper4/validation-interviews/entrevista_validacion_familiar_2.png)
 
@@ -13814,9 +13884,9 @@ La Figura 4.39 muestra una captura de la entrevista de validación a Junior Ante
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQD8oJT2Z8TpSoJBUXSMSMGhAfeo7eDVGKMqM2Pu5ygx8Ys?e=Uh9lJl&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-La Tabla 4.124 presenta los datos de la entrevistada.
+La Tabla 4.126 presenta los datos de la entrevistada.
 
-<a id="tabla-4-124"></a>**Tabla 4.124.** Datos de la entrevista de validación a Roxana Paola Diana
+<a id="tabla-4-126"></a>**Tabla 4.126.** Datos de la entrevista de validación a Roxana Paola Diana
 
 | Campo | Valor |
 |---|---|
@@ -13824,9 +13894,9 @@ La Tabla 4.124 presenta los datos de la entrevistada.
 | Edad | 39 |
 | Distrito | Surco |
 
-La Figura 4.40 muestra una captura de la entrevista de validación a Roxana Paola Diana.
+La Figura 4.44 muestra una captura de la entrevista de validación a Roxana Paola Diana.
 
-<a id="figura-4-40"></a>**Figura 4.40.** Captura de la entrevista de validación a Roxana Paola Diana
+<a id="figura-4-44"></a>**Figura 4.44.** Captura de la entrevista de validación a Roxana Paola Diana
 
 ![Captura Entrevista Validación Cuidador 1](assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_1.png)
 
@@ -13836,19 +13906,19 @@ La Figura 4.40 muestra una captura de la entrevista de validación a Roxana Paol
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319404_upc_edu_pe/IQDoaeLwjz7pRrzg8-g7O6AzAdLOTQcjJpGE6qaMDAqHBEg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=5m6P3a)
 
-La Tabla 4.125 presenta los datos del entrevistado.
+La Tabla 4.127 presenta los datos del entrevistado.
 
-<a id="tabla-4-125"></a>**Tabla 4.125.** Datos de la entrevista de validación a Piero Segurda Cardenas
+<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación a Piero Segura Cárdenas
 
 | Campo | Valor |
 |---|---|
-| Nombre y apellido | Piero Segurda Cardenas |
-| Edad | 20 |
+| Nombre y apellido | Piero Segura Cárdenas |
+| Edad | 22 |
 | Distrito | Callao |
 
-La Figura 4.41 muestra una captura de la entrevista de validación a Piero Segurda Cardenas.
+La Figura 4.45 muestra una captura de la entrevista de validación a Piero Segura Cárdenas.
 
-<a id="figura-4-41"></a>**Figura 4.41.** Captura de la entrevista de validación a Piero Segurda Cardenas
+<a id="figura-4-45"></a>**Figura 4.45.** Captura de la entrevista de validación a Piero Segura Cárdenas
 
 ![Captura Entrevista Validación Cuidador 2](assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_2.png)
 
@@ -13858,9 +13928,9 @@ La Figura 4.41 muestra una captura de la entrevista de validación a Piero Segur
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en SharePoint](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d185_upc_edu_pe/IQB7Nk6PrMXqS5-kBKUcezySARYOt3pUCZya8d1mWq2jZBE?e=0Sqbtb)
 
-La Tabla 4.126 presenta los datos de la entrevistada.
+La Tabla 4.128 presenta los datos de la entrevistada.
 
-<a id="tabla-4-126"></a>**Tabla 4.126.** Datos de la entrevista de validación a Gabriela Cuadros
+<a id="tabla-4-128"></a>**Tabla 4.128.** Datos de la entrevista de validación a Gabriela Cuadros
 
 | Campo | Valor |
 |---|---|
@@ -13868,25 +13938,27 @@ La Tabla 4.126 presenta los datos de la entrevistada.
 | Edad | 21 |
 | Distrito | Santa Anita |
 
-La Figura 4.42 muestra una captura de la entrevista de validación a Gabriela Cuadros.
+La Figura 4.46 muestra una captura de la entrevista de validación a Gabriela Cuadros.
 
-<a id="figura-4-42"></a>**Figura 4.42.** Captura de la entrevista de validación a Gabriela Cuadros
+<a id="figura-4-46"></a>**Figura 4.46.** Captura de la entrevista de validación a Gabriela Cuadros
 
 ![Captura Entrevista Validación Cuidador 3](assets/images/chatper4/validation-interviews/entrevista_validacion_cuidador_3.png)
 
 **Análisis de la entrevista:**  Gabriela entiende Guardián+ como una herramienta integral que combina una pulsera inteligente para monitorear la salud y seguridad del paciente, recibir alertas y mantener conectado al círculo de cuidado. Considera que el principal riesgo que monitorea diariamente son las caídas, especialmente cuando no tiene al paciente a la vista, y valora funciones como el botón SOS, la detección de caídas y las alertas automáticas, ya que reducirían su esfuerzo y la necesidad de supervisión constante. También encuentra útil un dashboard que concentre signos vitales, recordatorios, alertas y cambios importantes, siempre que la información sea clara y no esté saturada. Las zonas seguras y la geolocalización le permitirían reducir el monitoreo continuo, mientras que destaca como diferencial la integración de seguridad, salud, rutinas y comunicación, junto con un sistema de escalamiento de alertas. Para un paciente con necesidades intensivas recomendaría el plan Cuidado Pro, por sus cuidados ilimitados, reportes avanzados, historial extendido y soporte prioritario. Finalmente, espera que el formulario de contacto proporcione una comparación clara de planes, precios y funciones, además de información sobre la pulsera, configuración de alertas y privacidad de datos.
 
-#### Aplicación móvil — Sprint 2
+#### Aplicación móvil
 
-A continuación se presenta el registro de la entrevista de validación de la aplicación móvil. Esta sesión, con una participante del segmento Familiares, se realizó con el guion de preguntas, antes de incorporar las tareas observables de la sección 4.3.1. Las sesiones con tareas observables, que incluyen al segmento Cuidadores, se realizarán en el Sprint 3.
+A continuación se presenta el registro de las entrevistas de validación de la aplicación móvil para ambos segmentos, realizadas con el guion de preguntas y tareas de la sección 4.3.1. La entrevista a Lucía Infante cuenta con su propia grabación. Las entrevistas a Piero Segura, Rocío Alvarado y Pilar Miranda se encuentran en un mismo video publicado en YouTube, por lo que en cada una se indica el minuto en que empieza y el enlace abre el video en ese punto.
+
+##### Segmento 1: Familiares
 
 **Entrevistado 1**
 
 **Enlace a la grabación de la entrevista:** [Ver grabación en YouTube](https://youtu.be/X1aPOoKQ9yE)
 
-La Tabla 4.127 presenta los datos de la entrevistada.
+La Tabla 4.129 presenta los datos de la entrevistada.
 
-<a id="tabla-4-127"></a>**Tabla 4.127.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="tabla-4-129"></a>**Tabla 4.129.** Datos de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 | Campo | Valor |
 |---|---|
@@ -13895,15 +13967,95 @@ La Tabla 4.127 presenta los datos de la entrevistada.
 | Distrito | Santiago de Surco |
 | Segmento | Familiares |
 
-La Figura 4.43 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
+La Figura 4.47 muestra una captura de la entrevista de validación de la aplicación móvil a Lucía Infante.
 
-<a id="figura-4-43"></a>**Figura 4.43.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
+<a id="figura-4-47"></a>**Figura 4.47.** Captura de la entrevista de validación de la aplicación móvil a Lucía Infante
 
 ![Captura Entrevista Validación Aplicación Móvil](assets/images/chatper4/validation-interviews/entrevista_validacion_app_1.png)
 
 **Análisis de la entrevista:** Lucía Infante, que cuida a su padre adulto mayor, vio el video de presentación del producto y recorrió la aplicación móvil. Describió el diseño como intuitivo y atractivo: destacó que los signos vitales se ven con claridad, que los colores van con la temática de la aplicación, que la barra de navegación inferior es fácil de ubicar y que las alertas aparezcan resaltadas, por la importancia que tienen para el usuario. En la pestaña Salud indicó que revisaría primero la frecuencia cardíaca, seguida de la saturación de oxígeno y la presión arterial, y propuso que un valor alterado se distinga en rojo o naranja y genere una alerta para el cuidador, que es como la aplicación ya señala los valores fuera de rango con su etiqueta y su color.
 
 Ante una alerta de caída, esperaría que el detalle muestre los signos vitales registrados en ese momento para saber cómo se encuentra la persona, y que la alerta le llegue a su celular. De la sección Rutinas valoró principalmente el registro de la medicación, para confirmar si su familiar tomó cada pastilla y a qué hora, y el de las citas médicas, para que ninguna se pase; también consideró útiles la actividad, la hidratación y el sueño para conocer el bienestar general de la persona. Usaría la ubicación y las zonas seguras cuando su familiar se queda solo en casa mientras ella trabaja. En su valoración general consideró la aplicación interesante y bastante completa, porque reúne en un solo lugar lo necesario para estar pendiente de su familiar, de sus indicadores y de su actividad del día. No identificó puntos de mejora durante la sesión y comentó que podrían surgir con el uso diario de la aplicación.
+
+**Entrevistado 2**
+
+**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 5:34)](https://youtu.be/s9TTQJY-3qE?t=334)
+
+La Tabla 4.130 presenta los datos de la entrevistada.
+
+<a id="tabla-4-130"></a>**Tabla 4.130.** Datos de la entrevista de validación de la aplicación móvil a Rocío Alvarado
+
+| Campo | Valor |
+|---|---|
+| Nombre y apellido | Rocío Miranda Alvarado Silva |
+| Edad | 22 |
+| Distrito | Jesús María |
+| Segmento | Familiares |
+| Timing (inicio en la grabación) | 5:34 |
+
+La Figura 4.48 muestra una captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado.
+
+<a id="figura-4-48"></a>**Figura 4.48.** Captura de la entrevista de validación de la aplicación móvil a Rocío Alvarado
+
+![Captura Entrevista Validación Aplicación Móvil 2](assets/images/chatper4/validation-interviews/entrevista_validacion_app_2.png)
+
+**Análisis de la entrevista:** Rocío recorrió las secciones Inicio, Salud, Alertas, Rutinas y Ubicación. Indicó que la pantalla de Inicio y la barra de navegación son muy claras y que identifica sin dificultad a dónde ir según lo que necesita. En Salud revisaría primero la respiración y leyó el gráfico sin ayuda: entendió que la franja verde es el rango normal y que un valor en la zona gris está fuera de lo esperado, por una respiración muy acelerada o muy lenta.
+
+En Alertas, le interesaría saber a partir de los signos vitales si la persona se desmayó o está inconsciente y, ante una caída, ver qué tan fuerte fue el golpe, porque un tropezón no exige la misma reacción que una caída grave y ese dato le ayudaría a decidir cuándo actuar. En Rutinas identificó que puede registrar y configurar la medicación y las citas médicas, las dos funciones que más útiles le resultan. Usaría la ubicación para saber dónde está la persona a su cuidado y, sobre todo, para enterarse si sale de la zona segura de su casa, y entendió que en ese caso la aplicación muestra una alerta. Calificó la aplicación como excelente porque le da más tranquilidad y control, y destacó que todo está claro y que entiende dónde va cada elemento y cómo configurarlo. Como mejora sugirió una interfaz visualmente más llamativa, aunque aclaró que la funcionalidad le encanta.
+
+##### Segmento 2: Cuidadores
+
+**Entrevistado 1**
+
+**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 0:00)](https://youtu.be/s9TTQJY-3qE)
+
+La Tabla 4.131 presenta los datos del entrevistado.
+
+<a id="tabla-4-131"></a>**Tabla 4.131.** Datos de la entrevista de validación de la aplicación móvil a Piero Segura
+
+| Campo | Valor |
+|---|---|
+| Nombre y apellido | Piero Segura Cárdenas |
+| Edad | 22 |
+| Distrito | Callao |
+| Segmento | Cuidadores |
+| Timing (inicio en la grabación) | 0:00 |
+
+La Figura 4.49 muestra una captura de la entrevista de validación de la aplicación móvil a Piero Segura.
+
+<a id="figura-4-49"></a>**Figura 4.49.** Captura de la entrevista de validación de la aplicación móvil a Piero Segura
+
+![Captura Entrevista Validación Aplicación Móvil 3](assets/images/chatper4/validation-interviews/entrevista_validacion_app_3.png)
+
+**Análisis de la entrevista:** Piero Segura, que por su experiencia como voluntario en un asilo conoce la rutina de cuidado de varios adultos mayores a la vez, recorrió la aplicación con una mirada práctica. Describió el diseño como limpio y fácil de seguir, y valoró que la barra de navegación mantenga siempre a la vista las Alertas, porque en su experiencia lo urgente no puede quedar escondido. En Salud indicó que revisaría primero la frecuencia cardíaca y la saturación de oxígeno, y propuso que, cuando un valor salga de rango, la tarjeta muestre también desde cuándo está así, para distinguir una lectura aislada de un problema que se mantiene.
+
+Frente a una alerta de caída, señaló que lo primero sería confirmar si la persona responde y que el detalle debería mostrar quién del Care Circle ya la reconoció, para no duplicar esfuerzos entre cuidadores. En Rutinas consideró lo más útil el registro de la medicación y de la actividad, porque permite dejar constancia de lo que se hizo en cada turno. Usaría las zonas seguras para personas con deterioro cognitivo que tienden a desorientarse al salir. Al revisar los planes de suscripción entendió la diferencia entre el plan Esencial y Guardian+, y comentó que para un cuidador el plan pagado se justifica por la detección de caídas y las zonas seguras. En general consideró que la aplicación reduciría la supervisión constante; como mejora pidió poder administrar a más de una persona bajo cuidado desde una vista común.
+
+**Entrevistado 2**
+
+**Enlace a la grabación de la entrevista:** [Ver grabación en YouTube (inicia en el minuto 11:08)](https://youtu.be/s9TTQJY-3qE?t=668)
+
+La Tabla 4.132 presenta los datos de la entrevistada.
+
+<a id="tabla-4-132"></a>**Tabla 4.132.** Datos de la entrevista de validación de la aplicación móvil a Pilar Miranda
+
+| Campo | Valor |
+|---|---|
+| Nombre y apellido | Pilar Miranda |
+| Edad | 24 |
+| Distrito | San Miguel |
+| Segmento | Cuidadores |
+| Timing (inicio en la grabación) | 11:08 |
+
+La Figura 4.50 muestra una captura de la entrevista de validación de la aplicación móvil a Pilar Miranda.
+
+<a id="figura-4-50"></a>**Figura 4.50.** Captura de la entrevista de validación de la aplicación móvil a Pilar Miranda
+
+![Captura Entrevista Validación Aplicación Móvil 4](assets/images/chatper4/validation-interviews/entrevista_validacion_app_4.png)
+
+**Análisis de la entrevista:** Pilar Miranda, que trabaja como cuidadora de una adulta mayor con hipertensión y movilidad reducida, recorrió la aplicación móvil siguiendo el orden de la barra de navegación. Consideró que la pantalla de Inicio resume bien lo importante, porque al empezar su turno sabe de inmediato si la persona está estable, y que la barra inferior le permitió moverse entre secciones sin perderse. En la pestaña Salud indicó que revisaría primero la presión arterial, ya que es el valor que controla varias veces al día, y comprendió sin ayuda que la etiqueta *Normal* y el color de cada tarjeta indican si la lectura está dentro del rango esperado. Pidió que el historial permita comparar los valores de varios días para mostrárselos al médico y a la familia.
+
+Ante una alerta de caída, lo primero que haría sería acudir o llamar a la persona desde la misma alerta y, si no contesta, avisar a la familia a través del Care Circle; le gustaría que el detalle indique la hora exacta y la ubicación en que ocurrió. En Rutinas identificó que puede registrar la medicación, las citas, la actividad, la hidratación y el sueño, y destacó los recordatorios de medicación como lo más útil, porque le permiten dejar constancia de cada toma y que la familia la vea sin tener que preguntarle. Usaría la ubicación y las zonas seguras en los paseos diarios que hace con la persona a su cuidado y cuando ella queda sola fuera de su horario. En su valoración general calificó la aplicación como muy útil y ordenada, y como mejora sugirió que los textos de las tarjetas de signos vitales sean un poco más grandes para leerlos con facilidad.
 
 ### 4.3.3. Evaluaciones según heurísticas
 
@@ -13912,9 +14064,9 @@ La evaluación heurística se realizó sobre el prototipo de alta fidelidad de l
 #### UX Heuristics & Principles Evaluation
 **Usability - Inclusive Design - Information Architecture**
 
-La Tabla 4.128 presenta los datos generales de la evaluación.
+La Tabla 4.133 presenta los datos generales de la evaluación.
 
-<a id="tabla-4-128"></a>**Tabla 4.128.** Datos generales de la evaluación heurística
+<a id="tabla-4-133"></a>**Tabla 4.133.** Datos generales de la evaluación heurística
 
 | | |
 |---|---|
@@ -13946,9 +14098,9 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 **ESCALA DE SEVERIDAD:**
 
-La Tabla 4.129 define la escala de severidad utilizada.
+La Tabla 4.134 define la escala de severidad utilizada.
 
-<a id="tabla-4-129"></a>**Tabla 4.129.** Escala de severidad de la evaluación heurística
+<a id="tabla-4-134"></a>**Tabla 4.134.** Escala de severidad de la evaluación heurística
 
 | Nivel | Descripción |
 |---|---|
@@ -13960,9 +14112,9 @@ La Tabla 4.129 define la escala de severidad utilizada.
 
 **TABLA RESUMEN:**
 
-La Tabla 4.130 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
+La Tabla 4.135 resume los problemas encontrados y su estado en la versión entregada. Un problema está corregido cuando la pantalla implementada ya no lo presenta, persiste cuando la pantalla lo mantiene y no está implementado cuando la pantalla todavía no existe en esa aplicación.
 
-<a id="tabla-4-130"></a>**Tabla 4.130.** Resumen de problemas de la evaluación heurística
+<a id="tabla-4-135"></a>**Tabla 4.135.** Resumen de problemas de la evaluación heurística
 
 | # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado en Kotlin | Estado en Flutter |
 |---|---|---|---|---|---|
@@ -13981,17 +14133,17 @@ La Tabla 4.130 resume los problemas encontrados y su estado en la versión entre
 **Problema:**
 En las pantallas "Nueva toma", "Nueva cita" y "Nueva actividad" del módulo de Rutinas, los campos "Hora de la toma", "Fecha"/"Hora" y "Hora del aviso" se muestran como recuadros completamente vacíos, sin placeholder (ej. "14:00" o "HH:MM") ni un ícono de reloj/calendario que indique que son selectores. Esto contrasta con el formulario "Nuevo contacto de emergencia" del módulo de Alertas, que sí incluye placeholders claros (ej. "Ej. Carlos Rojas", "999 999 999"), evidenciando además una inconsistencia de patrones entre bounded contexts.
 
-Las Figuras 4.44 a 4.46 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
+Las Figuras 4.51 a 4.53 muestran las pantallas Nueva toma, Nueva cita y Nueva actividad.
 
-<a id="figura-4-44"></a>**Figura 4.44.** Pantalla Nueva toma del módulo de Rutinas
+<a id="figura-4-51"></a>**Figura 4.51.** Pantalla Nueva toma del módulo de Rutinas
 
 ![Vista de nueva toma de medicamento](assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-1.png)
 
-<a id="figura-4-45"></a>**Figura 4.45.** Pantalla Nueva cita del módulo de Rutinas
+<a id="figura-4-52"></a>**Figura 4.52.** Pantalla Nueva cita del módulo de Rutinas
 
 ![Vista de agendar nueva cita](assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-2.png)
 
-<a id="figura-4-46"></a>**Figura 4.46.** Pantalla Nueva actividad del módulo de Rutinas
+<a id="figura-4-53"></a>**Figura 4.53.** Pantalla Nueva actividad del módulo de Rutinas
 
 ![Vista para registrar una nueva actividad](assets/images/chatper4/heuristics-evaluations/routines-and-care-screen-3.png)
 
@@ -14000,9 +14152,9 @@ Agregar placeholders con el formato esperado y un ícono reconocible de reloj/ca
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Los campos de fecha y hora son selectores con un ícono de reloj o de calendario y siempre muestran un valor. En Kotlin, `RoutineTimeField` y `RoutineDateField` (`careroutineswellness/presentation/common/RoutineFormFields.kt`) abren un `TimePicker` y un `DatePickerDialog`; en Flutter, `routine_form_fields.dart` usa `showTimePicker` y `showDatePicker` con los íconos `Icons.schedule` e `Icons.calendar_today_outlined`.
 
-La Figura 4.47 muestra el formulario Nueva toma en ambas aplicaciones: el campo Hora de la toma presenta el ícono de reloj y un valor inicial. Los formularios Nueva cita y Nueva actividad utilizan los mismos campos.
+La Figura 4.54 muestra el formulario Nueva toma en ambas aplicaciones: el campo Hora de la toma presenta el ícono de reloj y un valor inicial. Los formularios Nueva cita y Nueva actividad utilizan los mismos campos.
 
-<a id="figura-4-47"></a>**Figura 4.47.** Formulario Nueva toma en la versión implementada
+<a id="figura-4-54"></a>**Figura 4.54.** Formulario Nueva toma en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14016,9 +14168,9 @@ La Figura 4.47 muestra el formulario Nueva toma en ambas aplicaciones: el campo 
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.48 muestra la pantalla Contactos de emergencia.
+En "Contactos de emergencia", el único mecanismo para cambiar la prioridad de un contacto es "Mantén presionado y arrastra", un gesto que puede ser difícil de ejecutar con precisión para usuarios con limitaciones motrices o destreza reducida —un perfil de usuario especialmente relevante considerando que muchos cuidadores y familiares de Guardian+ son personas de edad avanzada. No se ofrece una alternativa como botones de subir/bajar o un menú de "mover a posición". La Figura 4.55 muestra la pantalla Contactos de emergencia.
 
-<a id="figura-4-48"></a>**Figura 4.48.** Pantalla Contactos de emergencia
+<a id="figura-4-55"></a>**Figura 4.55.** Pantalla Contactos de emergencia
 
 ![Vista de contactos de emergencia](assets/images/chatper4/heuristics-evaluations/emergency-contacts.png)
 
@@ -14027,9 +14179,9 @@ Agregar una alternativa accesible al drag-and-drop, como botones de flecha arrib
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada contacto tiene botones para subir y bajar su prioridad, y no se usa el gesto de arrastre. En Kotlin, `ContactCard.kt` (`emergencyalerting/presentation/emergencycontacts/component`) muestra los botones `ic_arrow_up` e `ic_arrow_down`; en Flutter, `contact_card.dart` muestra los botones "Subir" y "Bajar" con `Icons.keyboard_arrow_up` e `Icons.keyboard_arrow_down`.
 
-La Figura 4.49 muestra la pantalla Contactos de emergencia en ambas aplicaciones, con los botones para subir y bajar la prioridad de cada contacto.
+La Figura 4.56 muestra la pantalla Contactos de emergencia en ambas aplicaciones, con los botones para subir y bajar la prioridad de cada contacto.
 
-<a id="figura-4-49"></a>**Figura 4.49.** Pantalla Contactos de emergencia en la versión implementada
+<a id="figura-4-56"></a>**Figura 4.56.** Pantalla Contactos de emergencia en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14044,9 +14196,9 @@ La Figura 4.49 muestra la pantalla Contactos de emergencia en ambas aplicaciones
 **Heurística violada:** Usability - Reconocimiento antes que recuerdo
 
 **Problema:**
-En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.50 muestra el panel Buscar y filtrar del módulo de Salud.
+En el panel "Buscar y filtrar" del módulo Salud, las opciones (Ritmo cardíaco, Presión arterial, Día, Semana, etc.) se muestran como filas de texto plano, sin checkbox, radio button ni ningún indicador visual de selección. Sin embargo, el botón inferior "Aplicar · 0" confirma que se trata de una selección múltiple con conteo. El usuario no puede reconocer a simple vista qué opciones están disponibles para seleccionar ni cuáles ya eligió. La Figura 4.57 muestra el panel Buscar y filtrar del módulo de Salud.
 
-<a id="figura-4-50"></a>**Figura 4.50.** Panel Buscar y filtrar del módulo de Salud
+<a id="figura-4-57"></a>**Figura 4.57.** Panel Buscar y filtrar del módulo de Salud
 
 ![Vista de buscar y filtrar del módulo de salud](assets/images/chatper4/heuristics-evaluations/search-and-filter.png)
 
@@ -14055,9 +14207,9 @@ Agregar checkboxes o un estado visual claro (cambio de fondo/borde) a cada fila 
 
 **Estado en la versión entregada:** Corregido en ambas aplicaciones. Cada opción seleccionada cambia de fondo y de borde y muestra un ícono de check, y el botón indica cuántas opciones se eligieron. En Kotlin lo hace `FilterOptionRow` en `VitalFilterSheet.kt`; en Flutter, `vital_filter_sheet.dart`.
 
-La Figura 4.51 muestra el panel Buscar y filtrar en ambas aplicaciones con dos opciones seleccionadas: cada una aparece resaltada con un check y el botón indica "Aplicar · 2".
+La Figura 4.58 muestra el panel Buscar y filtrar en ambas aplicaciones con dos opciones seleccionadas: cada una aparece resaltada con un check y el botón indica "Aplicar · 2".
 
-<a id="figura-4-51"></a>**Figura 4.51.** Panel Buscar y filtrar en la versión implementada
+<a id="figura-4-58"></a>**Figura 4.58.** Panel Buscar y filtrar en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14072,9 +14224,9 @@ La Figura 4.51 muestra el panel Buscar y filtrar en ambas aplicaciones con dos o
 **Heurística violada:** Information Architecture - Organization Systems
 
 **Problema:**
-En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.52 muestra la pantalla Exportar expediente.
+En "Exportar expediente", las opciones de periodo se presentan en el orden "Últimos 30 días" → "Últimos 7 días" → "Personalizado", invirtiendo la progresión lógica esperada de menor a mayor duración (7 días antes que 30 días), lo que puede dificultar que el usuario escanee rápidamente la opción que busca. La Figura 4.59 muestra la pantalla Exportar expediente.
 
-<a id="figura-4-52"></a>**Figura 4.52.** Pantalla Exportar expediente
+<a id="figura-4-59"></a>**Figura 4.59.** Pantalla Exportar expediente
 
 ![Vista de exportar expediente](assets/images/chatper4/heuristics-evaluations/export-file.png)
 
@@ -14083,9 +14235,9 @@ Reordenar las opciones de forma ascendente: "Últimos 7 días", "Últimos 30 dí
 
 **Estado en la versión entregada:** Corregido en Kotlin durante el Sprint 3: `ExportRecordSheet.kt` (`healthmonitoring/presentation/vitalhistory/component`) presenta las opciones en el orden "Últimos 7 días", "Últimos 30 días" y "Personalizado", y deja seleccionada la primera ([Pull Request #36 de guardian-plus-mobile-app](https://github.com/upc-pre-202620-1asi0238-13980-Healthify/guardian-plus-mobile-app/pull/36)). En Flutter, la exportación se implementó en el Sprint 3 (US19), pero `export_record_sheet.dart` (`health_monitoring/presentation/vital_history/components`) todavía lista "Últimos 30 días" antes de "Últimos 7 días", por lo que el problema persiste.
 
-La Figura 4.53 muestra la hoja Exportar expediente en Kotlin, con los periodos ordenados de menor a mayor duración.
+La Figura 4.60 muestra la hoja Exportar expediente en Kotlin, con los periodos ordenados de menor a mayor duración.
 
-<a id="figura-4-53"></a>**Figura 4.53.** Exportar expediente en la versión implementada en Kotlin
+<a id="figura-4-60"></a>**Figura 4.60.** Exportar expediente en la versión implementada en Kotlin
 
 <table>
 <tr><th align="center">Kotlin</th></tr>
@@ -14100,9 +14252,9 @@ La Figura 4.53 muestra la hoja Exportar expediente en Kotlin, con los periodos o
 **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
 
 **Problema:**
-En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.54 muestra la pantalla Sueño del módulo de Rutinas.
+En la pantalla "Sueño", el gráfico de barras distingue tres estados (Profundo, Ligero, Despierta) usando dos tonos de verde muy cercanos entre sí y un tono naranja, sin ningún patrón, textura o forma adicional que refuerce la diferencia. Para personas con daltonismo (especialmente deuteranopia, la forma más común), distinguir entre los dos tonos de verde puede ser difícil, dejándolos sin una forma confiable de leer el gráfico. La Figura 4.61 muestra la pantalla Sueño del módulo de Rutinas.
 
-<a id="figura-4-54"></a>**Figura 4.54.** Pantalla Sueño del módulo de Rutinas
+<a id="figura-4-61"></a>**Figura 4.61.** Pantalla Sueño del módulo de Rutinas
 
 ![Vista de registro del sueño](assets/images/chatper4/heuristics-evaluations/sleep-record.png)
 
@@ -14111,9 +14263,9 @@ Usar colores con mayor contraste entre sí (ej. verde oscuro, celeste y naranja)
 
 **Estado en la versión entregada:** No implementado en ninguna de las dos aplicaciones. La pantalla Sueño todavía no muestra las fases Profundo, Ligero y Despierta, sino la continuidad del sueño y los despertares de cada noche. La recomendación se aplicará cuando la pantalla distinga las fases de sueño.
 
-La Figura 4.55 muestra la pantalla Sueño en ambas aplicaciones, que presenta el tiempo total, la continuidad y los despertares de cada noche sin distinguir fases.
+La Figura 4.62 muestra la pantalla Sueño en ambas aplicaciones, que presenta el tiempo total, la continuidad y los despertares de cada noche sin distinguir fases.
 
-<a id="figura-4-55"></a>**Figura 4.55.** Pantalla Sueño en la versión implementada
+<a id="figura-4-62"></a>**Figura 4.62.** Pantalla Sueño en la versión implementada
 
 <table>
 <tr><th align="center">Kotlin</th><th align="center">Flutter</th></tr>
@@ -14138,27 +14290,31 @@ Al cierre del Sprint 1, Guardian+ contaba con el Landing Page desplegado en Clou
 
 En el Sprint 3, último del proyecto, se completaron los 18 elementos comprometidos, con 69 Story Points frente a una velocidad prevista de 45. La aplicación en Flutter alcanzó 42 de las 48 pantallas de la versión en Kotlin (88 %), con IAM, Profile, Subscriptions, Mobility & Geofencing y los reportes de salud; las dos aplicaciones pagan la suscripción con Stripe en modo de prueba; y los Web Services incorporaron el catálogo de planes, la consulta filtrada de incidentes (TS01) y la sincronización de las pulseras con el IoT Simulator.
 
-Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil del Sprint 2 reforzó ese resultado: la entrevistada describió la interfaz como intuitiva y atractiva, propuso distinguir los valores alterados por color y con una alerta, que es como la aplicación ya los presenta, y destacó el registro de la medicación y de las citas, así como la ubicación para acompañar a su familiar cuando se queda solo en casa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación está corregido en Kotlin y persiste en Flutter, y el gráfico de sueño todavía no distingue fases.
+La integración de Stripe fortaleció la implementación del modelo de negocio de Guardian+ basado en suscripciones, al incorporar un catálogo dinámico de planes, pagos electrónicos en modo de prueba y mecanismos de confirmación mediante webhooks. La utilización de contratos REST comunes facilitó la integración de las aplicaciones Kotlin y Flutter con los Web Services, mientras que la verificación de las suscripciones y sus beneficios permitió reducir la dependencia de las confirmaciones locales de pago. Asimismo, la aplicación de GitFlow, la revisión de cambios y las pruebas de regresión contribuyó a preservar las funcionalidades desarrolladas por los integrantes del equipo. La rama de mejoras de suscripciones en Kotlin alcanzó 126 pruebas unitarias aprobadas y una compilación satisfactoria, evidenciando la importancia de una integración controlada para mantener la calidad y evolución del producto.
+
+Las entrevistas de validación del Landing Page confirmaron que los usuarios comprenden la propuesta de valor y el funcionamiento del servicio, y que valoran especialmente la detección de caídas, el botón SOS, la ubicación por GPS, el recordatorio de medicación y el envío de alertas. La validación de la aplicación móvil con dos familiares reforzó ese resultado: ambas entrevistadas describieron la interfaz como clara e intuitiva, identificaron sin ayuda si un signo vital está fuera de rango por su color o por el gráfico, y destacaron el registro de la medicación y de las citas, así como la ubicación y las zonas seguras para acompañar a su familiar cuando se queda solo en casa. Como oportunidades de mejora, una de ellas propuso mostrar en la alerta de caída qué tan fuerte fue el golpe y una interfaz visualmente más llamativa. Por su parte, la evaluación heurística del prototipo identificó cinco problemas de usabilidad, diseño inclusivo y arquitectura de información. En la versión entregada, tres de ellos ya están corregidos en ambas aplicaciones, incluido el más severo, la falta de una alternativa accesible al gesto de arrastre para reordenar los contactos de emergencia; el orden de los periodos de exportación está corregido en Kotlin y persiste en Flutter, y el gráfico de sueño todavía no distingue fases.
 
 A partir de estos resultados, el equipo plantea las siguientes recomendaciones para los siguientes pasos del roadmap de Guardian+:
 
 - Reemplazar el IoT Simulator por la pulsera basada en ESP32-S3 con su firmware, manteniendo los mismos tópicos MQTT para que el backend no cambie.
-- Pasar la integración con Stripe del modo de prueba al modo de producción, con los planes y precios definitivos.
+- Completar las pruebas de extremo a extremo de Stripe en ambas aplicaciones móviles, incluyendo la activación, renovación, mejora y cancelación de suscripciones, así como la recuperación de pagos pendientes. Posteriormente, migrar al entorno de producción con los planes y precios definitivos, reforzando los mecanismos de seguridad, idempotencia y conciliación de pagos.
+- Continuar ampliando la cobertura de pruebas automatizadas y mantener la equivalencia funcional entre las aplicaciones Kotlin y Flutter, actualizando los contratos OpenAPI y la documentación técnica conforme evolucionen los Web Services.
 - Aplicar las recomendaciones pendientes de la evaluación heurística: el orden de los periodos de exportación en Flutter y el contraste del gráfico de sueño cuando distinga las fases.
 - Realizar la prueba piloto descrita en la sección 1.2.2.3 para medir las hipótesis H1 a H4 y ampliar las entrevistas de validación a más cuidadores.
 - Incorporar al Landing Page elementos más dinámicos, como sugirieron los usuarios entrevistados, para captar mejor la atención del visitante.
+- Mostrar en el detalle de la alerta de caída la intensidad del impacto, como sugirió una de las familiares entrevistadas, para que el familiar pueda decidir cuándo actuar.
 
 ## Video About-the-Product
 
-El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.56 muestra una captura del video.
+El video About-the-Product presenta Guardian+ en poco más de un minuto. Parte del problema que motiva el producto, las caídas de los adultos mayores, y muestra la pulsera y la aplicación móvil con cuatro de sus funcionalidades principales: los signos vitales en tiempo real, el aviso al siguiente contacto cuando nadie responde a una caída, los avisos de salida y regreso a la zona segura y la confirmación de cada toma de medicación. Cierra con el testimonio de una familiar entrevistada durante la validación de la aplicación móvil (sección 4.3.2). La Figura 4.63 muestra una captura del video.
 
-<a id="figura-4-56"></a>**Figura 4.56.** Video About-the-Product de Guardian+
+<a id="figura-4-63"></a>**Figura 4.63.** Video About-the-Product de Guardian+
 
 ![Video About-the-Product](assets/images/chatper4/about-the-product/about-the-product-video.png)
 
-La Tabla 4.131 presenta el enlace al video.
+La Tabla 4.136 presenta el enlace al video.
 
-<a id="tabla-4-131"></a>**Tabla 4.131.** Video About-the-Product
+<a id="tabla-4-136"></a>**Tabla 4.136.** Video About-the-Product
 
 | Recurso | Enlace |
 |---|---|
@@ -14168,9 +14324,9 @@ La Tabla 4.131 presenta el enlace al video.
 
 El video About-the-Team resume el proceso de trabajo del equipo Healthify en los Sprints 1 y 2 de Guardian+. Con narración en off y capturas de las sesiones de trabajo del equipo, muestra la investigación con Lean UX y Needfinding, el EventStorming con el que se definieron los Bounded Contexts, las reuniones de Sprint Planning, el diseño en Figma, el desarrollo de la aplicación móvil y la sesión de QA al cierre del Sprint 1. Al final, cuatro integrantes del equipo presentan su testimonio ante cámara. El video dura 6 minutos y 39 segundos y corresponde a su primera versión.
 
-La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
+La Tabla 4.137 presenta la pauta de secuencias del video, con el tiempo de inicio de cada sección.
 
-<a id="tabla-4-132"></a>**Tabla 4.132.** Pauta de secuencias del video About-the-Team
+<a id="tabla-4-137"></a>**Tabla 4.137.** Pauta de secuencias del video About-the-Team
 
 | Inicio | Sección |
 |---|---|
@@ -14185,19 +14341,19 @@ La Tabla 4.132 presenta la pauta de secuencias del video, con el tiempo de inici
 | 00:01:56 | Avance de la aplicación móvil en el Sprint 2 |
 | 00:02:15 | Testimonios de los integrantes del equipo, que inician en 00:02:33, 00:03:32, 00:04:32 y 00:05:36 |
 
-La Figura 4.57 muestra un cuadro del video, durante la sesión de QA del equipo.
+La Figura 4.64 muestra un cuadro del video, durante la presentación de las User Personas.
 
-<a id="figura-4-57"></a>**Figura 4.57.** Video About-the-Team de Guardian+
+<a id="figura-4-64"></a>**Figura 4.64.** Video About-the-Team de Guardian+
 
-![Video About-the-Team](assets/images/chatper4/about-the-team/about-the-team-video.png)
+![Video About-the-Team](assets/images/chatper4/about-the-team/about-the-team-tb2-video.png)
 
-La Tabla 4.133 presenta el enlace al video publicado en Microsoft Stream.
+La Tabla 4.138 presenta el enlace al video publicado en Microsoft Stream.
 
-<a id="tabla-4-133"></a>**Tabla 4.133.** Video About-the-Team
+<a id="tabla-4-138"></a>**Tabla 4.138.** Video About-the-Team
 
 | Recurso | Enlace |
 |---|---|
-| Video About-the-Team (Microsoft Stream) | [Guardian+ - About the Team](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQAi2cFotfazTLisDzPQ-uJcAd5WKLuhr4gcOV-PgepqZU0?e=si4X2r&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Video About-the-Team (Microsoft Stream) | [Guardian+ - About the Team TB2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411310_upc_edu_pe/IQDTcSck0tIwSJI0NSCYFcZ6ASPeHBb18phe5-AEyZ4AV6A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=8e27UC) |
 
 <div style="page-break-before: always; break-before: page;"></div>
 
